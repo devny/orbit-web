@@ -2,19 +2,19 @@
 @import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap");
 
 :root {
-  --bg: #fff5f1;
-  --surface: #fffdfb;
-  --surface-soft: #fff8f4;
-  --surface-strong: #3d2c2b;
-  --text: #2b1f21;
-  --muted: #9a7e7a;
-  --muted-strong: #6f5857;
-  --line: #f1ddd5;
-  --line-strong: #e8c8bb;
-  --primary: #f47d6d;
-  --primary-strong: #ea6656;
-  --positive: #6e9f72;
-  --accent: #f9b28b;
+  --bg: #fcf7f4;
+  --surface: #fffdfc;
+  --surface-soft: #fff9f6;
+  --surface-strong: #372a29;
+  --text: #241b1d;
+  --muted: #8f7775;
+  --muted-strong: #685457;
+  --line: #ecdfd9;
+  --line-strong: #dfc8bf;
+  --primary: #df7567;
+  --primary-strong: #ce6657;
+  --positive: #69906d;
+  --accent: #f2a990;
   --danger: #d14343;
   --lilac: #f0e8ff;
   --mint: #eef7df;
@@ -47,8 +47,8 @@ body {
   font-family: "SUIT", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   color: var(--text);
   background:
-    radial-gradient(circle at top right, rgba(244, 125, 109, 0.16), transparent 28%),
-    radial-gradient(circle at top left, rgba(255, 225, 230, 0.8), transparent 30%),
+    radial-gradient(circle at top right, rgba(223, 117, 103, 0.11), transparent 28%),
+    radial-gradient(circle at top left, rgba(249, 229, 232, 0.72), transparent 30%),
     linear-gradient(180deg, #fffdfa 0%, var(--bg) 100%);
 }
 
@@ -69,14 +69,14 @@ a {
 .container {
   width: min(760px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 18px 0 96px;
+  padding: 14px 0 96px;
 }
 
 .topbar {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 248, 244, 0.88);
+  background: rgba(252, 247, 244, 0.86);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(241, 221, 213, 0.95);
 }
@@ -180,37 +180,24 @@ a {
 
 .hero {
   position: relative;
-  padding: 26px;
+  padding: 24px;
   border-radius: var(--radius-2xl);
   background:
-    radial-gradient(circle at top right, rgba(255, 225, 230, 0.9), transparent 30%),
-    radial-gradient(circle at bottom left, rgba(238, 247, 223, 0.86), transparent 26%),
-    linear-gradient(180deg, #fffdfa 0%, #fff5f0 100%);
+    radial-gradient(circle at top right, rgba(249, 229, 232, 0.66), transparent 28%),
+    linear-gradient(180deg, #fffdfc 0%, #fff7f4 100%);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 12px 34px rgba(42, 29, 31, 0.045);
   overflow: hidden;
 }
 
 .hero::before {
-  content: "";
+  content: none;
   position: absolute;
-  right: -54px;
-  top: -54px;
-  width: 160px;
-  height: 160px;
-  border-radius: 999px;
-  background: rgba(255, 209, 214, 0.7);
 }
 
 .hero::after {
-  content: "";
+  content: none;
   position: absolute;
-  left: -38px;
-  bottom: -48px;
-  width: 140px;
-  height: 140px;
-  border-radius: 999px;
-  background: rgba(240, 232, 255, 0.65);
 }
 
 .hero-header,
@@ -254,22 +241,22 @@ a {
 }
 
 .proof-strip-pastel .proof-item:nth-child(1) {
-  background: linear-gradient(180deg, #fff5ee 0%, #fffdfb 100%);
+  background: linear-gradient(180deg, #fff8f5 0%, #fffdfc 100%);
 }
 
 .proof-strip-pastel .proof-item:nth-child(2) {
-  background: linear-gradient(180deg, #eef7df 0%, #fffdfb 100%);
+  background: linear-gradient(180deg, #f7fbf1 0%, #fffdfc 100%);
 }
 
 .proof-strip-pastel .proof-item:nth-child(3) {
-  background: linear-gradient(180deg, #f2ebff 0%, #fffdfb 100%);
+  background: linear-gradient(180deg, #fbf7ff 0%, #fffdfc 100%);
 }
 
 .proof-item {
-  padding: 14px 16px;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.82);
+  padding: 13px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(236, 223, 217, 0.95);
+  background: rgba(255, 255, 255, 0.9);
 }
 
 .proof-item strong {
@@ -314,23 +301,23 @@ a {
   align-items: center;
   padding: 7px 12px;
   border-radius: 999px;
-  background: #fff0eb;
-  color: #c05f50;
+  background: #fff4ef;
+  color: #bb6459;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 
 .badge.dark {
-  background: #fff3ec;
-  color: #9b6458;
+  background: #fff7f3;
+  color: #886361;
 }
 
 .h1 {
   margin: 12px 0 0;
   font-family: "Gowun Batang", serif;
-  font-size: clamp(32px, 7vw, 46px);
-  line-height: 1.16;
+  font-size: clamp(31px, 7vw, 44px);
+  line-height: 1.18;
   letter-spacing: -0.04em;
   font-weight: 700;
 }
@@ -352,9 +339,9 @@ a {
 }
 
 .p {
-  margin: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.7;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
   color: var(--muted-strong);
 }
 
@@ -364,11 +351,11 @@ a {
   max-width: 100%;
   padding: 10px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(241, 221, 213, 0.9);
-  font-size: 13px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(236, 223, 217, 0.9);
+  font-size: 12px;
   font-weight: 700;
-  color: #8f6460;
+  color: #8a6763;
 }
 
 .hero-price {
@@ -386,10 +373,16 @@ a {
 }
 
 .price-sub {
-  padding-bottom: 8px;
+  padding-bottom: 6px;
   color: var(--muted);
   font-size: 14px;
   font-weight: 600;
+}
+
+.hero-caption {
+  margin-top: -4px;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .hero-board {
@@ -478,11 +471,11 @@ a {
 }
 
 .note-card {
-  padding: 16px;
-  border-radius: 18px;
+  padding: 15px 16px;
+  border-radius: 16px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 12px 26px rgba(84, 79, 56, 0.06);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 8px 20px rgba(84, 79, 56, 0.04);
 }
 
 .note-card strong {
@@ -550,14 +543,14 @@ a {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
-  padding: 24px;
+  box-shadow: 0 10px 28px rgba(42, 29, 31, 0.04);
+  padding: 20px;
 }
 
 .card-shop {
   background:
-    radial-gradient(circle at top right, rgba(255, 232, 219, 0.58), transparent 35%),
-    linear-gradient(180deg, #fffdfa 0%, #fff8f4 100%);
+    radial-gradient(circle at top right, rgba(255, 239, 233, 0.56), transparent 35%),
+    linear-gradient(180deg, #fffdfc 0%, #fff8f5 100%);
 }
 
 .card-soft {
@@ -607,23 +600,42 @@ a {
 .product-shelf {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .product-tile {
-  padding: 18px;
-  border-radius: 22px;
+  padding: 16px;
+  border-radius: 18px;
   border: 1px solid var(--line);
-  background: linear-gradient(180deg, #fffefc 0%, #fff5ef 100%);
-  box-shadow: 0 14px 26px rgba(140, 97, 87, 0.06);
+  background: linear-gradient(180deg, #fffefd 0%, #fff8f6 100%);
+  box-shadow: 0 10px 24px rgba(140, 97, 87, 0.045);
 }
 
 .product-tile:nth-child(2) {
-  background: linear-gradient(180deg, #fff7fb 0%, #fffdfb 100%);
+  background: linear-gradient(180deg, #fff8fb 0%, #fffdfc 100%);
 }
 
 .product-tile:nth-child(3) {
-  background: linear-gradient(180deg, #f5faeb 0%, #fffdfb 100%);
+  background: linear-gradient(180deg, #f8fbf3 0%, #fffdfc 100%);
+}
+
+.product-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.product-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(236, 223, 217, 0.95);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
 }
 
 .product-tag {
@@ -631,28 +643,28 @@ a {
   align-items: center;
   padding: 6px 10px;
   border-radius: 999px;
-  background: #fff0eb;
-  color: #c05f50;
+  background: #fff4ef;
+  color: #bc6559;
   font-size: 11px;
   font-weight: 800;
 }
 
 .product-tile h3 {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   font-family: "Gowun Batang", serif;
-  font-size: 22px;
-  line-height: 1.35;
+  font-size: 20px;
+  line-height: 1.32;
 }
 
 .product-tile p {
-  margin: 10px 0 0;
-  font-size: 14px;
-  line-height: 1.7;
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--muted-strong);
 }
 
 .product-meta {
-  margin-top: 14px;
+  margin-top: 12px;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -660,7 +672,7 @@ a {
 }
 
 .product-meta strong {
-  font-size: 26px;
+  font-size: 24px;
   letter-spacing: -0.05em;
 }
 
@@ -851,7 +863,7 @@ a {
 .button {
   background: var(--primary);
   color: #fff;
-  box-shadow: 0 14px 28px rgba(244, 125, 109, 0.28);
+  box-shadow: 0 12px 24px rgba(223, 117, 103, 0.22);
 }
 
 .button:hover {
@@ -865,8 +877,8 @@ a {
 }
 
 .button-secondary {
-  background: #fff7f3;
-  color: #7e5c58;
+  background: rgba(255, 255, 255, 0.78);
+  color: #6f5a59;
   border: 1px solid var(--line);
 }
 
@@ -1046,8 +1058,8 @@ a {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 8px;
-  font-size: 13px;
+  margin-top: 2px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -1117,7 +1129,7 @@ input[type="radio"] {
 
   .hero,
   .card {
-    padding: 18px;
+    padding: 16px;
   }
 
   .hero-header,
@@ -1136,8 +1148,8 @@ input[type="radio"] {
   }
 
   .hero-mobile {
-    padding: 18px;
-    border-radius: 28px;
+    padding: 18px 16px;
+    border-radius: 24px;
   }
 
   .hero-layout,
@@ -1164,12 +1176,12 @@ input[type="radio"] {
   }
 
   .h1 {
-    font-size: 31px;
-    line-height: 1.22;
+    font-size: 29px;
+    line-height: 1.24;
   }
 
   .price-main {
-    font-size: 46px;
+    font-size: 44px;
   }
 
   .hero-price {
@@ -1192,26 +1204,27 @@ input[type="radio"] {
 
   .product-shelf-mobile {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(84%, 1fr);
-    overflow-x: auto;
-    padding-bottom: 6px;
-    scroll-snap-type: x proximity;
-  }
-
-  .product-shelf-mobile .product-tile {
-    scroll-snap-align: start;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .product-tile,
   .sample-card,
   .editorial-card,
   .note-card {
-    border-radius: 24px;
+    border-radius: 18px;
   }
 
-  .board-grid {
-    grid-template-columns: 1fr 1fr;
+  .product-tile {
+    padding: 15px;
+  }
+
+  .product-tile h3 {
+    font-size: 18px;
+  }
+
+  .product-meta strong {
+    font-size: 22px;
   }
 
   .sample-panel-mobile,
@@ -1234,11 +1247,11 @@ input[type="radio"] {
     z-index: 30;
     margin: 0;
     padding: 10px;
-    border-radius: 22px;
-    background: rgba(255, 248, 244, 0.92);
-    border: 1px solid rgba(241, 221, 213, 0.95);
+    border-radius: 18px;
+    background: rgba(252, 247, 244, 0.92);
+    border: 1px solid rgba(236, 223, 217, 0.95);
     backdrop-filter: blur(14px);
-    box-shadow: 0 20px 32px rgba(87, 53, 50, 0.12);
+    box-shadow: 0 16px 28px rgba(87, 53, 50, 0.1);
   }
 
   .auth-actions,
