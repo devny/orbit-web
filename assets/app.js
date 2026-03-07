@@ -2,6 +2,13 @@
   var App = {
     storageKey: "orbit_order_v1",
     reportKey: "orbit_report_v1",
+    eventKey: "orbit_events_v1",
+
+    products: {
+      "today-990": { id: "today-990", name: "오늘의 사주 리포트", price: 990 },
+      "match-990": { id: "match-990", name: "궁합 리포트", price: 990 },
+      "month-1900": { id: "month-1900", name: "월간 리포트", price: 1900 },
+    },
 
     track: function (event, payload) {
       var item = {
@@ -10,9 +17,9 @@
         timestamp: new Date().toISOString(),
       };
       try {
-        var history = JSON.parse(localStorage.getItem("orbit_events_v1") || "[]");
+        var history = JSON.parse(localStorage.getItem(this.eventKey) || "[]");
         history.push(item);
-        localStorage.setItem("orbit_events_v1", JSON.stringify(history));
+        localStorage.setItem(this.eventKey, JSON.stringify(history));
       } catch (e) {
         // ignore telemetry storage failures
       }
@@ -21,6 +28,18 @@
 
     getParams: function () {
       return new URLSearchParams(window.location.search);
+    },
+
+    productById: function (productId) {
+      return this.products[productId] || this.products["today-990"];
+    },
+
+    formatPrice: function (value) {
+      return Number(value || 0).toLocaleString("ko-KR") + "원";
+    },
+
+    createOrderId: function () {
+      return "ORD-" + Date.now();
     },
 
     loadOrder: function () {
@@ -35,25 +54,331 @@
       localStorage.setItem(this.storageKey, JSON.stringify(data));
     },
 
+    loadReport: function () {
+      try {
+        return JSON.parse(localStorage.getItem(this.reportKey) || "null");
+      } catch (e) {
+        return null;
+      }
+    },
+
+    saveReport: function (report) {
+      localStorage.setItem(this.reportKey, JSON.stringify(report));
+    },
+
     clearOrder: function () {
       localStorage.removeItem(this.storageKey);
       localStorage.removeItem(this.reportKey);
     },
 
+    checksum: function (seed) {
+      var s = (seed || "").replace(/\D/g, "");
+      var sum = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        sum += Number(s[i]) * (i + 3);
+      }
+      return sum;
+    },
+
+    generateReport: function (order) {
+      var base = this.checksum(order.input.birthDate + (order.input.birthTime || ""));
+      var cycle = (base % 7) + 1;
+      var scores = {
+        "연애": 52 + ((base + 11) % 43),
+        "금전": 48 + ((base + 17) % 45),
+        "직장": 50 + ((base + 23) % 44),
+        "관계": 46 + ((base + 29) % 47),
+      };
+
+      var summaries = [
+        "오늘은 속도보다 정확성이 성과를 만듭니다.",
+        "작은 정리가 큰 효율을 만드는 흐름입니다.",
+        "감정 반응보다 사실 확인이 좋은 결과를 만듭니다.",
+      ];
+      var guides = [
+        "오전에는 정리, 오후에는 실행 순서로 움직이면 좋습니다.",
+        "메시지는 짧고 명확하게 전달하면 오해를 줄일 수 있습니다.",
+        "결정 전 체크리스트를 한번 더 확인하면 실수를 줄일 수 있습니다.",
+      ];
+      var cautions = [
+        "확인되지 않은 정보로 판단을 서두르지 않는 것이 좋습니다.",
+        "일정 과밀 상태에서는 우선순위를 3개 이내로 줄이세요.",
+        "감정이 흔들릴 때는 즉답보다 보류가 유리합니다.",
+      ];
+
+      return {
+        orderId: order.id,
+        createdAt: new Date().toISOString(),
+        summary: summaries[base % summaries.length],
+        cycle: cycle,
+        scores: scores,
+        guide: guides[base % guides.length],
+        caution: cautions[base % cautions.length],
+        details:
+          "오늘의 흐름은 기본기에 집중할수록 안정적입니다. 중요한 대화에서는 결론을 먼저 전달하고, 이유를 덧붙이면 이해도가 높아집니다. 금전 판단은 즉흥 결정보다 기록 기반 검토가 유리합니다.",
+      };
+    },
+
+    renderScores: function (container, scores) {
+      var html = Object.keys(scores)
+        .map(function (label) {
+          var value = scores[label];
+          return [
+            '<div class="score-row">',
+            '<strong>' + label + "</strong>",
+            '<div class="score-bar"><span style="width:' + value + '%"></span></div>',
+            '<span>' + value + "</span>",
+            "</div>",
+          ].join("");
+        })
+        .join("");
+      container.innerHTML = html;
+    },
+
     initLanding: function () {
-      this.track("view_landing", { page: "landing" });
       var params = this.getParams();
       if (params.get("reset") === "1") {
         this.clearOrder();
+      }
+      this.track("view_landing", { page: "landing" });
+
+      var startButton = document.getElementById("startToday");
+      if (startButton) {
+        startButton.addEventListener("click", function () {
+          App.track("click_primary_cta", { productId: "today-990" });
+        });
+      }
+
+      var sampleButton = document.getElementById("sampleReport");
+      if (sampleButton) {
+        sampleButton.addEventListener("click", function () {
+          App.track("view_sample_report", {});
+        });
+      }
+    },
+
+    initOrder: function () {
+      var params = this.getParams();
+      var product = this.productById(params.get("product") || "today-990");
+      var productName = document.getElementById("productName");
+      var productPrice = document.getElementById("productPrice");
+      var form = document.getElementById("orderForm");
+      var errorEl = document.getElementById("birthDateError");
+
+      if (!form) {
+        return;
+      }
+
+      this.track("start_input", { productId: product.id });
+
+      if (productName) {
+        productName.textContent = product.name;
+      }
+      if (productPrice) {
+        productPrice.textContent = this.formatPrice(product.price);
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var birthDate = (document.getElementById("birthDate").value || "").trim();
+        var birthTime = (document.getElementById("birthTime").value || "").trim();
+        var gender = (document.getElementById("gender").value || "").trim();
+        var name = (document.getElementById("name").value || "").trim();
+
+        if (!birthDate) {
+          if (errorEl) {
+            errorEl.classList.add("visible");
+          }
+          App.track("input_validation_error", { field: "birthDate" });
+          return;
+        }
+
+        if (errorEl) {
+          errorEl.classList.remove("visible");
+        }
+
+        var order = {
+          id: App.createOrderId(),
+          productId: product.id,
+          productName: product.name,
+          amount: product.price,
+          paymentStatus: "pending",
+          createdAt: new Date().toISOString(),
+          input: {
+            birthDate: birthDate,
+            birthTime: birthTime,
+            gender: gender,
+            name: name,
+          },
+        };
+
+        App.saveOrder(order);
+        App.track("submit_input", { productId: product.id, hasBirthTime: !!birthTime });
+        window.location.href = "checkout.html";
+      });
+    },
+
+    initCheckout: function () {
+      var order = this.loadOrder();
+      if (!order) {
+        window.location.href = "order.html";
+        return;
+      }
+
+      this.track("view_checkout", { orderId: order.id, productId: order.productId });
+
+      var orderIdEl = document.getElementById("checkoutOrderId");
+      var productEl = document.getElementById("checkoutProduct");
+      var amountEl = document.getElementById("checkoutAmount");
+      var payButton = document.getElementById("payButton");
+      var payFail = document.getElementById("simulateFail");
+      var failBox = document.getElementById("failBox");
+
+      if (orderIdEl) {
+        orderIdEl.textContent = order.id;
+      }
+      if (productEl) {
+        productEl.textContent = order.productName;
+      }
+      if (amountEl) {
+        amountEl.textContent = this.formatPrice(order.amount);
+      }
+      if (payButton) {
+        payButton.textContent = this.formatPrice(order.amount) + " 결제하기";
+      }
+
+      if (!payButton) {
+        return;
+      }
+
+      payButton.addEventListener("click", function () {
+        var method = document.querySelector('input[name="method"]:checked');
+        var methodValue = method ? method.value : "card";
+
+        App.track("click_pay", { orderId: order.id, method: methodValue });
+
+        if (payFail && payFail.checked) {
+          if (failBox) {
+            failBox.style.display = "block";
+          }
+          App.track("purchase_fail", { orderId: order.id, reason: "simulated" });
+          return;
+        }
+
+        order.paymentStatus = "paid";
+        order.paymentMethod = methodValue;
+        order.paidAt = new Date().toISOString();
+        App.saveOrder(order);
+
+        var report = App.generateReport(order);
+        App.saveReport(report);
+
+        App.track("purchase_success", { orderId: order.id, amount: order.amount });
+        window.location.href = "report.html?orderId=" + encodeURIComponent(order.id);
+      });
+    },
+
+    initReport: function () {
+      var params = this.getParams();
+      var sample = params.get("sample") === "1";
+
+      var summary = document.getElementById("summaryText");
+      var scoreContainer = document.getElementById("scoreRows");
+      var guide = document.getElementById("guideText");
+      var caution = document.getElementById("cautionText");
+      var details = document.getElementById("detailText");
+      var orderMeta = document.getElementById("orderMeta");
+
+      if (sample) {
+        this.track("view_report", { mode: "sample" });
+        if (orderMeta) {
+          orderMeta.textContent = "샘플 리포트";
+        }
+        var sampleReport = {
+          summary: "오늘은 균형 잡힌 리듬이 중요한 날입니다.",
+          scores: { "연애": 74, "금전": 67, "직장": 82, "관계": 71 },
+          guide: "중요한 대화는 핵심부터 전달하면 효율이 좋습니다.",
+          caution: "확정되지 않은 약속은 문서로 한번 더 확인하세요.",
+          details: "샘플 리포트입니다. 실제 결제 후에는 입력 정보 기반 분석 리포트가 표시됩니다.",
+        };
+        summary.textContent = sampleReport.summary;
+        this.renderScores(scoreContainer, sampleReport.scores);
+        guide.textContent = sampleReport.guide;
+        caution.textContent = sampleReport.caution;
+        details.textContent = sampleReport.details;
+        return;
+      }
+
+      var order = this.loadOrder();
+      var report = this.loadReport();
+      if (!order || !report || order.paymentStatus !== "paid") {
+        window.location.href = "index.html";
+        return;
+      }
+
+      this.track("view_report", { mode: "paid", orderId: order.id, productId: order.productId });
+
+      if (orderMeta) {
+        orderMeta.textContent = order.id + " · " + order.productName;
+      }
+
+      summary.textContent = report.summary;
+      this.renderScores(scoreContainer, report.scores);
+      guide.textContent = report.guide;
+      caution.textContent = report.caution;
+      details.textContent = report.details;
+
+      var upsellMatch = document.getElementById("upsellMatch");
+      var upsellMonth = document.getElementById("upsellMonth");
+      if (upsellMatch) {
+        upsellMatch.addEventListener("click", function () {
+          App.track("click_upsell", { type: "match-990", source: "report" });
+        });
+      }
+      if (upsellMonth) {
+        upsellMonth.addEventListener("click", function () {
+          App.track("click_upsell", { type: "month-1900", source: "report" });
+        });
+      }
+
+      var reported = false;
+      window.addEventListener("scroll", function () {
+        if (reported) {
+          return;
+        }
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = docHeight > 0 ? scrollTop / docHeight : 0;
+        if (ratio >= 0.75) {
+          reported = true;
+          App.track("scroll_depth_report", { depth: 75, orderId: order.id });
+        }
+      });
+    },
+
+    route: function () {
+      var pathname = window.location.pathname;
+
+      if (pathname === "/" || pathname.endsWith("index.html")) {
+        this.initLanding();
+        return;
+      }
+      if (pathname.endsWith("order.html")) {
+        this.initOrder();
+        return;
+      }
+      if (pathname.endsWith("checkout.html")) {
+        this.initCheckout();
+        return;
+      }
+      if (pathname.endsWith("report.html")) {
+        this.initReport();
       }
     },
   };
 
   window.App = App;
-
   document.addEventListener("DOMContentLoaded", function () {
-    if (window.location.pathname === "/" || window.location.pathname.endsWith("index.html")) {
-      App.initLanding();
-    }
+    App.route();
   });
 })();

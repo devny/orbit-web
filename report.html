@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>리포트 | 리포트운세 990</title>
+    <title>결과 리포트 | 리포트운세 990</title>
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
   <body>
@@ -14,13 +14,57 @@
           <a href="support.html" class="top-link">고객지원</a>
         </div>
       </header>
-      <main class="container">
+
+      <main class="container stack">
         <section class="card stack">
-          <h1 class="h2">결과 리포트</h1>
-          <p class="p">다음 커밋에서 카드형 리포트 렌더링 기능이 구현됩니다.</p>
+          <div class="progress"><span style="width: 100%"></span></div>
+          <h1 class="h2">오늘의 리포트</h1>
+          <p id="orderMeta" class="hint">주문 정보를 불러오는 중</p>
         </section>
+
+        <section class="card stack">
+          <span class="badge">카드 1 · 총평</span>
+          <h2 class="h2" id="summaryText">총평을 불러오는 중입니다.</h2>
+        </section>
+
+        <section class="card stack">
+          <span class="badge">카드 2 · 영역 점수</span>
+          <div id="scoreRows" class="report-score"></div>
+        </section>
+
+        <section class="card stack">
+          <span class="badge">카드 3 · 행동 가이드</span>
+          <p id="guideText" class="p"></p>
+        </section>
+
+        <section class="card stack">
+          <span class="badge">카드 4 · 주의 포인트</span>
+          <p id="cautionText" class="p"></p>
+        </section>
+
+        <section class="card stack">
+          <span class="badge">카드 5 · 상세 해설</span>
+          <p id="detailText" class="p"></p>
+        </section>
+
+        <section class="card stack">
+          <h2 class="h2">다음 리포트 보기</h2>
+          <div class="button-row">
+            <a id="upsellMatch" class="button-secondary" style="display:flex;align-items:center;justify-content:center" href="order.html?product=match-990">궁합 리포트 990원</a>
+            <a id="upsellMonth" class="button-secondary" style="display:flex;align-items:center;justify-content:center" href="order.html?product=month-1900">월간 리포트 1,900원</a>
+            <a class="button" style="display:flex;align-items:center;justify-content:center" href="index.html?reset=1">처음부터 다시 시작</a>
+          </div>
+        </section>
+
+        <footer class="footer-links">
+          <a href="policies/terms.html">이용약관</a>
+          <a href="policies/privacy.html">개인정보처리방침</a>
+          <a href="policies/refund.html">환불정책</a>
+          <a href="support.html">문의/사업자정보</a>
+        </footer>
       </main>
     </div>
+
     <script src="assets/app.js" defer></script>
   </body>
 </html>

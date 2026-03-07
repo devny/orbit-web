@@ -14,13 +14,49 @@
           <a href="support.html" class="top-link">고객지원</a>
         </div>
       </header>
-      <main class="container">
+
+      <main class="container stack">
         <section class="card stack">
+          <div class="progress"><span style="width: 66%"></span></div>
           <h1 class="h2">결제</h1>
-          <p class="p">다음 커밋에서 결제 성공/실패 분기와 리포트 이동 기능이 구현됩니다.</p>
+          <p class="p">결제 완료 후 즉시 결과를 확인할 수 있습니다.</p>
         </section>
+
+        <section class="card stack">
+          <div>
+            <span class="label">주문번호</span>
+            <strong id="checkoutOrderId">-</strong>
+          </div>
+          <div>
+            <span class="label">상품</span>
+            <strong id="checkoutProduct">-</strong>
+          </div>
+          <div>
+            <span class="label">결제금액</span>
+            <strong id="checkoutAmount">-</strong>
+          </div>
+          <p class="hint">제공 범위: 총평/영역점수/행동가이드/주의포인트/상세해설</p>
+        </section>
+
+        <section class="card stack">
+          <h2 class="h2">결제 수단</h2>
+          <label><input type="radio" name="method" value="card" checked /> 신용/체크카드</label>
+          <label><input type="radio" name="method" value="kakaopay" /> 카카오페이</label>
+          <label><input type="radio" name="method" value="naverpay" /> 네이버페이</label>
+          <label><input id="simulateFail" type="checkbox" /> 결제 실패 시뮬레이션(테스트)</label>
+          <div id="failBox" class="error" style="display: none">결제가 실패했습니다. 결제 수단을 확인 후 다시 시도해 주세요.</div>
+          <button id="payButton" class="button" type="button">990원 결제하기</button>
+        </section>
+
+        <footer class="footer-links">
+          <a href="policies/terms.html">이용약관</a>
+          <a href="policies/privacy.html">개인정보처리방침</a>
+          <a href="policies/refund.html">환불정책</a>
+          <a href="support.html">문의/사업자정보</a>
+        </footer>
       </main>
     </div>
+
     <script src="assets/app.js" defer></script>
   </body>
 </html>

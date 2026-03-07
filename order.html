@@ -14,13 +14,61 @@
           <a href="support.html" class="top-link">고객지원</a>
         </div>
       </header>
-      <main class="container">
+
+      <main class="container stack">
         <section class="card stack">
+          <div class="progress"><span style="width: 33%"></span></div>
           <h1 class="h2">정보 입력</h1>
-          <p class="p">다음 커밋에서 입력 검증과 결제 연결 기능이 구현됩니다.</p>
+          <p class="p">정확한 해석을 위해 필요한 최소 정보만 입력합니다.</p>
+          <div class="card" style="padding: 14px">
+            <strong id="productName">오늘의 사주 리포트</strong>
+            <p class="p" style="margin-top: 6px">결제 금액: <strong id="productPrice">990원</strong></p>
+          </div>
         </section>
+
+        <section class="card">
+          <form id="orderForm" class="stack" novalidate>
+            <div>
+              <label class="label" for="birthDate">생년월일 (필수)</label>
+              <input class="input" id="birthDate" name="birthDate" type="date" required />
+              <div id="birthDateError" class="error">생년월일을 입력해 주세요.</div>
+            </div>
+
+            <div>
+              <label class="label" for="birthTime">출생시간 (선택)</label>
+              <input class="input" id="birthTime" name="birthTime" type="time" />
+              <p class="hint">모르는 경우 비워두어도 됩니다.</p>
+            </div>
+
+            <div>
+              <label class="label" for="gender">성별 (선택)</label>
+              <select id="gender" name="gender" class="input">
+                <option value="">선택 안 함</option>
+                <option value="female">여성</option>
+                <option value="male">남성</option>
+                <option value="other">기타</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="label" for="name">이름 (선택)</label>
+              <input class="input" id="name" name="name" type="text" maxlength="20" placeholder="선택 입력" />
+            </div>
+
+            <p class="hint">입력 정보는 리포트 생성 목적으로만 사용됩니다.</p>
+
+            <button class="button" type="submit">결제로 이동</button>
+          </form>
+        </section>
+
+        <footer class="footer-links">
+          <a href="policies/terms.html">이용약관</a>
+          <a href="policies/privacy.html">개인정보처리방침</a>
+          <a href="policies/refund.html">환불정책</a>
+        </footer>
       </main>
     </div>
+
     <script src="assets/app.js" defer></script>
   </body>
 </html>
