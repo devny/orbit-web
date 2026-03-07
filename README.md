@@ -21,6 +21,12 @@ python3 -m http.server 4173
 
 브라우저에서 `http://localhost:4173` 접속 후 퍼널을 테스트합니다.
 
+## 스모크 체크
+
+```bash
+./scripts/smoke-check.sh
+```
+
 ## 이벤트 로그
 
 기본 이벤트는 브라우저 `localStorage`의 `orbit_events_v1` 키에 저장됩니다.
