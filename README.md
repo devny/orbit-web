@@ -44,6 +44,7 @@ python3 -m http.server 4173
 - `purchase_fail`
 - `purchase_blocked`
 - `view_report`
+- `view_disclaimer`
 - `scroll_depth_report`
 - `click_upsell`
 - `click_share`

@@ -543,6 +543,7 @@
 
       if (sample) {
         this.track("view_report", { mode: "sample" });
+        this.track("view_disclaimer", { mode: "sample" });
         if (orderMeta) {
           orderMeta.textContent = "샘플 리포트";
         }
@@ -572,6 +573,7 @@
       }
 
       this.track("view_report", { mode: "paid", orderId: order.id, productId: order.productId });
+      this.track("view_disclaimer", { mode: "paid", orderId: order.id });
 
       if (orderMeta) {
         orderMeta.textContent = order.id + " · " + order.productName;
