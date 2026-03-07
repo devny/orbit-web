@@ -17,77 +17,63 @@
 
       <main class="container stack">
         <section class="hero">
-          <div class="progress"><span style="width: 66%"></span></div>
           <div class="hero-header">
             <div>
               <div class="hero-code">STEP 02</div>
-              <h1 class="h1" style="font-size:clamp(28px, 6vw, 42px)">결제 확인</h1>
+              <span class="badge">결제 확인</span>
             </div>
-            <span class="badge">즉시 리포트 열람</span>
+            <div class="hero-state">즉시 열람</div>
           </div>
-          <p class="p">토스증권의 주문 확인 화면처럼 상품, 금액, 제공 범위를 먼저 보여주고 마지막에 동작을 실행합니다.</p>
-          <div class="hero-meta">
-            <div class="hero-meta-card">
-              <span>주문번호</span>
-              <strong id="checkoutOrderId">-</strong>
-            </div>
-            <div class="hero-meta-card">
-              <span>상품</span>
-              <strong id="checkoutProduct">-</strong>
-            </div>
-            <div class="hero-meta-card">
-              <span>결제금액</span>
-              <strong id="checkoutAmount">-</strong>
-            </div>
-          </div>
+          <h1 class="h1">마지막으로 상품과 금액을 확인하고<br />바로 리포트를 열어봅니다</h1>
+          <p class="p">사주아이의 짧은 결제 퍼널은 유지하고, 레이아웃은 홈숍집처럼 정돈된 구매 화면으로 다시 배치했습니다.</p>
         </section>
 
-        <section class="analysis-grid">
+        <section class="form-shell">
           <section class="card stack">
             <div class="section-head">
               <div>
                 <span class="badge dark">결제 수단</span>
-                <h2 class="h2">결제 방식 선택</h2>
+                <h2 class="h2">원하는 방식 선택</h2>
               </div>
             </div>
-            <label><input type="radio" name="method" value="card" checked /> 신용/체크카드</label>
-            <label><input type="radio" name="method" value="kakaopay" /> 카카오페이</label>
-            <label><input type="radio" name="method" value="naverpay" /> 네이버페이</label>
-            <label><input id="simulateFail" type="checkbox" /> 결제 실패 시뮬레이션(테스트)</label>
+            <div class="selection-grid">
+              <label class="selection-card"><input type="radio" name="method" value="card" checked /><span><strong>신용/체크카드</strong><span>가장 기본적인 결제 방식</span></span></label>
+              <label class="selection-card"><input type="radio" name="method" value="kakaopay" /><span><strong>카카오페이</strong><span>간편결제</span></span></label>
+              <label class="selection-card"><input type="radio" name="method" value="naverpay" /><span><strong>네이버페이</strong><span>간편결제</span></span></label>
+              <label class="selection-card"><input id="simulateFail" type="checkbox" /><span><strong>결제 실패 시뮬레이션</strong><span>테스트용 옵션</span></span></label>
+            </div>
           </section>
 
-          <section class="card stack">
-            <div class="section-head">
-              <div>
-                <span class="badge dark">약관 동의</span>
-                <h2 class="h2">필수 확인 항목</h2>
-              </div>
-            </div>
-            <label
-              ><input id="agreePurchase" type="checkbox" />
-              <span><a href="policy/terms.html">구매조건</a> 및 <a href="policy/refund.html">환불정책</a>을 확인했습니다.</span></label
-            >
-            <label
-              ><input id="agreePolicy" type="checkbox" />
-              <span><a href="policy/privacy.html">개인정보 수집 및 처리방침</a>에 동의합니다.</span></label
-            >
-            <p class="hint">필수 동의 후 결제가 가능합니다.</p>
-            <div id="consentError" class="error" role="alert">필수 동의 항목을 체크해 주세요.</div>
-            <div id="failBox" class="error" role="alert">결제가 실패했습니다. 결제 수단을 확인 후 다시 시도해 주세요.</div>
-            <button id="payButton" class="button" type="button">990원 결제하기</button>
-          </section>
+          <aside class="summary-stack">
+            <section class="note-card">
+              <strong id="checkoutProduct">-</strong>
+              <p>주문번호 <span id="checkoutOrderId">-</span></p>
+            </section>
+            <section class="note-card">
+              <strong id="checkoutAmount">-</strong>
+              <p>결제 후 즉시 결과 페이지로 이동합니다.</p>
+            </section>
+            <section class="card stack">
+              <span class="badge dark">필수 동의</span>
+              <label><input id="agreePurchase" type="checkbox" /><span><a href="policy/terms.html">구매조건</a> 및 <a href="policy/refund.html">환불정책</a> 확인</span></label>
+              <label><input id="agreePolicy" type="checkbox" /><span><a href="policy/privacy.html">개인정보 처리방침</a> 동의</span></label>
+              <div id="consentError" class="error" role="alert">필수 동의 항목을 체크해 주세요.</div>
+              <div id="failBox" class="error" role="alert">결제가 실패했습니다. 결제 수단을 확인 후 다시 시도해 주세요.</div>
+              <button id="payButton" class="button" type="button">990원 결제하기</button>
+            </section>
+          </aside>
         </section>
 
         <section class="card stack">
           <div class="section-head">
             <div>
-              <span class="badge dark">제공 범위</span>
-              <h2 class="h2">결제 후 바로 확인하는 내용</h2>
+              <span class="badge dark">결제 후 제공</span>
+              <h2 class="h2">바로 보게 되는 내용</h2>
             </div>
           </div>
           <ul class="list">
             <li><span class="dot"></span><span>오늘의 총평</span></li>
-            <li><span class="dot"></span><span>연애/금전/직장/관계 점수</span></li>
+            <li><span class="dot"></span><span>연애, 금전, 직장, 관계 점수</span></li>
             <li><span class="dot"></span><span>행동 가이드와 주의 포인트</span></li>
             <li><span class="dot"></span><span>상세 해설 본문</span></li>
           </ul>

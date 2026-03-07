@@ -587,6 +587,44 @@ a {
   color: #504b3e;
 }
 
+.form-shell {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 14px;
+}
+
+.summary-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.selection-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.selection-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #fffefb 0%, #fff 100%);
+}
+
+.selection-card strong {
+  display: block;
+  font-size: 15px;
+}
+
+.selection-card span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .quote-card {
   display: grid;
   gap: 18px;
@@ -949,6 +987,7 @@ input[type="radio"] {
   .proof-strip,
   .product-shelf,
   .sample-panel,
+  .form-shell,
   .hero-meta,
   .metric-grid,
   .trust,

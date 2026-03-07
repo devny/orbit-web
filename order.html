@@ -17,32 +17,18 @@
 
       <main class="container stack">
         <section class="hero">
-          <div class="progress"><span style="width: 33%"></span></div>
           <div class="hero-header">
             <div>
               <div class="hero-code">STEP 01</div>
-              <h1 class="h1" style="font-size:clamp(28px, 6vw, 42px)">정보 입력</h1>
+              <span class="badge">정보 입력</span>
             </div>
-            <span class="badge">1분 이내</span>
+            <div class="hero-state">1분 이내</div>
           </div>
-          <p class="p">결제 전에 필요한 최소 정보만 받습니다. 종목 상세 입력이 아니라 핵심 값만 받는 금융 앱 흐름처럼 압축했습니다.</p>
-          <div class="hero-meta">
-            <div class="hero-meta-card">
-              <span>상품</span>
-              <strong id="productName">오늘의 사주 리포트</strong>
-            </div>
-            <div class="hero-meta-card">
-              <span>가격</span>
-              <strong id="productPrice">990원</strong>
-            </div>
-            <div class="hero-meta-card">
-              <span>결과 제공</span>
-              <strong>결제 직후</strong>
-            </div>
-          </div>
+          <h1 class="h1">필요한 정보만 받고<br />바로 다음 단계로 넘어갑니다</h1>
+          <p class="p">사주아이처럼 입력은 짧게, 홈숍집처럼 화면은 편하게 읽히도록 다시 배치했습니다.</p>
         </section>
 
-        <section class="analysis-grid">
+        <section class="form-shell">
           <section class="card stack">
             <div class="section-head">
               <div>
@@ -83,28 +69,33 @@
             </form>
           </section>
 
-          <section class="card stack">
-            <div class="section-head">
-              <div>
-                <span class="badge dark">입력 원칙</span>
-                <h2 class="h2">왜 이 정보만 받나요</h2>
+          <aside class="summary-stack">
+            <section class="note-card">
+              <strong id="productName">오늘의 사주 리포트</strong>
+              <p>대표 상품 기준으로 가장 빠르게 결과를 확인할 수 있는 구성입니다.</p>
+            </section>
+            <section class="note-card">
+              <strong id="productPrice">990원</strong>
+              <p>결제 후 바로 결과 페이지로 이동합니다.</p>
+            </section>
+            <section class="card stack">
+              <span class="badge dark">입력 기준</span>
+              <div class="mini-feed">
+                <div class="mini-item">
+                  <strong>필수 최소화</strong>
+                  <div class="hint">생년월일만 필수로 받아 진입 장벽을 낮춥니다.</div>
+                </div>
+                <div class="mini-item">
+                  <strong>선택값 허용</strong>
+                  <div class="hint">출생시간과 이름은 없어도 구매를 막지 않습니다.</div>
+                </div>
+                <div class="mini-item">
+                  <strong>용도 제한</strong>
+                  <div class="hint">입력 정보는 리포트 생성 목적에만 사용됩니다.</div>
+                </div>
               </div>
-            </div>
-            <div class="mini-feed">
-              <div class="mini-item">
-                <strong>필수 최소화</strong>
-                <div class="hint">생년월일만 필수로 받아 진입 장벽을 낮춥니다.</div>
-              </div>
-              <div class="mini-item">
-                <strong>선택값 허용</strong>
-                <div class="hint">출생시간과 이름은 없어도 구매를 막지 않습니다.</div>
-              </div>
-              <div class="mini-item">
-                <strong>용도 제한</strong>
-                <div class="hint">입력 정보는 리포트 생성 목적으로만 사용됩니다.</div>
-              </div>
-            </div>
-          </section>
+            </section>
+          </aside>
         </section>
 
         <footer class="footer-links">
