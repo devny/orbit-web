@@ -3,163 +3,138 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>결과 리포트 | 냥사주 990</title>
+    <title>결과 리포트 | 사주 990</title>
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
   <body>
     <div class="app">
       <header class="topbar">
         <div class="topbar-inner">
-          <a href="index.html" class="brand brand-mark" aria-label="냥사주 990 홈">
-            <img src="assets/illustrations/nyangsaju-wordmark.svg" alt="냥사주 990" />
-          </a>
+          <a href="index.html" class="brand" aria-label="사주 990 홈">사주 990</a>
           <div id="authActions" class="auth-actions"></div>
         </div>
       </header>
 
-      <main class="container stack">
-        <section class="hero report-header">
-          <div class="hero-header">
+      <main class="container stack page-with-tabs page-with-footer-cta">
+        <section class="report-hero-panel">
+          <div class="report-hero-top">
+            <a class="back-button" href="index.html" aria-label="홈으로 이동">
+              <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <button id="shareReport" class="icon-button" type="button" aria-label="공유">
+              <span class="material-symbols-outlined">share</span>
+            </button>
+          </div>
+
+          <div class="report-hero-content">
+            <div class="report-avatar-wrap">
+              <div class="report-avatar-core"></div>
+              <div class="report-avatar-badge"><span class="material-symbols-outlined fill-icon">auto_awesome</span></div>
+            </div>
+            <p id="orderMeta" class="report-subtitle">주문 정보를 불러오는 중</p>
+            <h1 id="reportTitle" class="hero-title centered">개인 운세 리포트</h1>
+          </div>
+        </section>
+
+        <section class="report-summary-scroll">
+          <article class="metric-card metric-card-accent">
+            <span>Wealth</span>
+            <strong>85%</strong>
+          </article>
+          <article class="metric-card metric-card-accent">
+            <span>Love</span>
+            <strong>92%</strong>
+          </article>
+          <article class="metric-card metric-card-accent">
+            <span>Career</span>
+            <strong>78%</strong>
+          </article>
+        </section>
+
+        <section class="surface-panel stack">
+          <div class="section-head compact-head">
             <div>
-              <div class="hero-code">REPORT VIEW</div>
-              <span class="badge">리포트 준비 완료</span>
+              <p class="eyebrow">Summary</p>
+              <h2 id="summaryText" class="section-title">총평을 불러오는 중입니다.</h2>
             </div>
-            <div class="hero-state">바로 읽기</div>
           </div>
-          <img class="hero-mini-mark" src="assets/illustrations/nyangsaju-wordmark.svg" alt="냥사주 990" />
-          <div class="hero-doodle-row" aria-hidden="true">
-            <span class="mini-doodle">☾</span>
-            <span class="mini-doodle">🐾</span>
-            <span class="mini-doodle">✦</span>
-          </div>
-          <div class="hero-bubble">고양이 점술사가 오늘의 감정선과 흐름을 카드처럼 읽어주는 결과 화면</div>
-          <h1 id="reportTitle" class="h1" style="font-size:clamp(30px, 6vw, 44px)">오늘의 냥리포트</h1>
-          <p id="orderMeta" class="hint">주문 정보를 불러오는 중</p>
+          <p id="detailText" class="detail-copy"></p>
         </section>
 
-        <section class="proof-strip proof-strip-pastel" aria-label="리포트 구성">
-          <div class="proof-item">
-            <strong>총평</strong>
-            <span>오늘의 한 줄 요약</span>
-          </div>
-          <div class="proof-item">
-            <strong>점수 카드</strong>
-            <span>영역별 흐름 확인</span>
-          </div>
-          <div class="proof-item">
-            <strong>행동 가이드</strong>
-            <span>바로 참고할 팁 정리</span>
-          </div>
-        </section>
-
-        <section class="report-shell">
-          <section class="card stack report-card report-card-main">
-            <div class="report-chip-row" aria-hidden="true">
-              <span class="report-chip">🐱 총평</span>
-              <span class="report-chip report-chip-soft">✦ 오늘의 무드</span>
-            </div>
-            <div class="section-head">
+        <section class="stack">
+          <article class="detail-card">
+            <div class="detail-card-head">
+              <div class="detail-icon"><span class="material-symbols-outlined fill-icon">payments</span></div>
               <div>
-                <span class="badge dark">오늘의 총평</span>
-                <h2 class="h2" id="summaryText">총평을 불러오는 중입니다.</h2>
+                <strong>금전 흐름</strong>
+                <span>현실적인 판단이 유리한 날</span>
               </div>
             </div>
-            <div class="divider"></div>
-            <div class="journal-card">
-              <strong>상세 해설</strong>
-              <p id="detailText" class="p"></p>
+            <p id="guideText">행동 가이드를 불러오는 중입니다.</p>
+          </article>
+          <article class="detail-card">
+            <div class="detail-card-head">
+              <div class="detail-icon detail-icon-pink"><span class="material-symbols-outlined fill-icon">favorite</span></div>
+              <div>
+                <strong>관계 포인트</strong>
+                <span>대화의 온도를 조절하세요</span>
+              </div>
             </div>
-          </section>
-
-          <aside class="summary-stack">
-            <section class="note-card report-note report-note-guide">
-              <div class="report-note-head">
-                <span class="report-mini-badge">🐾</span>
-                <strong>행동 기준</strong>
-              </div>
-              <p id="guideText"></p>
-            </section>
-            <section class="note-card report-note report-note-caution">
-              <div class="report-note-head">
-                <span class="report-mini-badge">☾</span>
-                <strong>주의 포인트</strong>
-              </div>
-              <p id="cautionText"></p>
-            </section>
-            <section class="card stack report-card report-card-actions">
-              <div class="report-note-head">
-                <span class="report-mini-badge">✦</span>
-                <strong>리포트 활용</strong>
-              </div>
-              <div class="button-row">
-                <button id="copySummary" class="button-secondary" type="button">핵심요약 복사</button>
-                <button id="downloadReport" class="button-secondary" type="button">텍스트 다운로드</button>
-                <button id="shareReport" class="button-secondary" type="button">공유하기</button>
-              </div>
-            </section>
-          </aside>
+            <p id="cautionText">주의 포인트를 불러오는 중입니다.</p>
+          </article>
         </section>
 
-        <section class="card stack report-card report-card-score">
-          <div class="report-chip-row" aria-hidden="true">
-            <span class="report-chip report-chip-soft">📈 영역별 점수</span>
-            <span class="report-chip">냥점수 보드</span>
-          </div>
-          <div class="section-head">
+        <section class="surface-panel stack">
+          <div class="section-head compact-head">
             <div>
-              <span class="badge dark">영역별 점수</span>
-                <h2 class="h2">오늘의 흐름 강도</h2>
+              <p class="eyebrow">Detailed Score</p>
+              <h2 class="section-title">영역별 점수</h2>
             </div>
           </div>
           <div id="scoreRows" class="report-score"></div>
         </section>
 
-        <section class="sample-panel">
-          <section class="sample-card">
-            <span class="badge dark">다음으로 보기</span>
-            <h3>다른 냥리포트도<br />바로 이어서 확인</h3>
-            <div class="button-row" style="margin-top:14px">
-              <a id="upsellMatch" class="button-secondary" style="display:flex;align-items:center;justify-content:center" href="order.html?product=match-990">냥궁합 리포트 990원</a>
-              <a id="upsellMonth" class="button-secondary" style="display:flex;align-items:center;justify-content:center" href="order.html?product=month-1900">월간 냥리포트 1,900원</a>
-              <a class="button" style="display:flex;align-items:center;justify-content:center" href="index.html?reset=1">처음부터 다시 시작</a>
-            </div>
-          </section>
-          <section class="sample-card recent-card">
-            <div class="report-chip-row" aria-hidden="true">
-              <span class="report-chip">🗂 최근 기록</span>
-              <span class="report-chip report-chip-soft">다시 보기</span>
-            </div>
-            <span class="badge dark">최근 리포트</span>
-            <ul id="recentReports" class="list"></ul>
-          </section>
-        </section>
-
-        <section class="card stack">
-          <div class="section-head">
+        <section class="surface-panel stack">
+          <div class="section-head compact-head">
             <div>
-              <span class="badge dark">안내</span>
-              <h2 class="h2">참고용 리포트</h2>
+              <p class="eyebrow">Next Action</p>
+              <h2 class="section-title">다음 리포트 보기</h2>
             </div>
           </div>
-          <p class="p">본 리포트는 엔터테인먼트 및 참고 목적이며, 의료·법률·투자 등 전문 자문을 대체하지 않습니다.</p>
+          <div class="button-row">
+            <a id="upsellMatch" class="button-secondary" href="order.html?product=match-990">궁합 리포트 990원</a>
+            <a id="upsellMonth" class="button-secondary" href="order.html?product=month-1900">2026 신년운세 1,900원</a>
+            <button id="copySummary" class="button-secondary" type="button">핵심 요약 복사</button>
+            <button id="downloadReport" class="button-secondary" type="button">텍스트 다운로드</button>
+          </div>
+        </section>
+
+        <section class="surface-panel stack">
+          <div class="section-head compact-head">
+            <div>
+              <p class="eyebrow">Recent Reports</p>
+              <h2 class="section-title">최근 리포트</h2>
+            </div>
+          </div>
+          <ul id="recentReports" class="list"></ul>
         </section>
 
         <nav class="sticky-product-tabs" aria-label="상품 빠른 선택">
           <a class="product-tab" data-product-id="today-990" href="order.html?product=today-990">
-            <span>오늘의 냥사주</span>
+            <span>오늘의 사주</span>
             <strong>990원</strong>
           </a>
           <a class="product-tab" data-product-id="match-990" href="order.html?product=match-990">
-            <span>냥궁합</span>
+            <span>궁합</span>
             <strong>990원</strong>
           </a>
           <a class="product-tab" data-product-id="month-1900" href="order.html?product=month-1900">
-            <span>월간 냥리포트</span>
+            <span>2026 신년운세</span>
             <strong>1,900원</strong>
           </a>
         </nav>
 
-        <footer class="footer-links">
+        <footer class="footer-links footer-with-button">
           <a href="policy/terms.html">이용약관</a>
           <a href="policy/privacy.html">개인정보처리방침</a>
           <a href="policy/refund.html">환불정책</a>

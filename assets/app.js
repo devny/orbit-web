@@ -8,9 +8,9 @@
     eventKey: "orbit_events_v1",
 
     products: {
-      "today-990": { id: "today-990", name: "오늘의 냥사주 리포트", price: 990 },
-      "match-990": { id: "match-990", name: "냥궁합 리포트", price: 990 },
-      "month-1900": { id: "month-1900", name: "월간 냥리포트", price: 1900 },
+      "today-990": { id: "today-990", name: "오늘의 사주 리포트", price: 990 },
+      "match-990": { id: "match-990", name: "궁합 리포트", price: 990 },
+      "month-1900": { id: "month-1900", name: "2026 신년운세 리포트", price: 1900 },
     },
 
     authProfiles: {
@@ -606,6 +606,27 @@
       this.track("start_input", { productId: product.id });
       this.syncProductTabs(product.id);
 
+      var compatibilityFields = document.querySelectorAll("[data-compatibility-only]");
+      var relationType = document.getElementById("relationType");
+      var relationButtons = document.querySelectorAll("[data-relation-value]");
+
+      if (compatibilityFields && compatibilityFields.length) {
+        compatibilityFields.forEach(function (section) {
+          section.hidden = product.id !== "match-990";
+        });
+      }
+
+      if (relationButtons && relationButtons.length && relationType) {
+        relationButtons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            relationType.value = button.dataset.relationValue || "lover";
+            relationButtons.forEach(function (item) {
+              item.classList.toggle("active", item === button);
+            });
+          });
+        });
+      }
+
       if (productName) {
         productName.textContent = product.name;
       }
@@ -619,6 +640,10 @@
         var birthTimeEl = document.getElementById("birthTime");
         var genderEl = document.getElementById("gender");
         var nameEl = document.getElementById("name");
+        var relationTypeEl = document.getElementById("relationType");
+        var partnerNameEl = document.getElementById("partnerName");
+        var partnerBirthDateEl = document.getElementById("partnerBirthDate");
+        var partnerBirthTimeEl = document.getElementById("partnerBirthTime");
         if (birthDateEl && recentOrder.input.birthDate) {
           birthDateEl.value = recentOrder.input.birthDate;
         }
@@ -631,6 +656,24 @@
         if (nameEl && recentOrder.input.name) {
           nameEl.value = recentOrder.input.name;
         }
+        if (relationTypeEl && recentOrder.input.relationType) {
+          relationTypeEl.value = recentOrder.input.relationType;
+          relationButtons.forEach(function (button) {
+            button.classList.toggle(
+              "active",
+              (button.dataset.relationValue || "") === recentOrder.input.relationType
+            );
+          });
+        }
+        if (partnerNameEl && recentOrder.input.partnerName) {
+          partnerNameEl.value = recentOrder.input.partnerName;
+        }
+        if (partnerBirthDateEl && recentOrder.input.partnerBirthDate) {
+          partnerBirthDateEl.value = recentOrder.input.partnerBirthDate;
+        }
+        if (partnerBirthTimeEl && recentOrder.input.partnerBirthTime) {
+          partnerBirthTimeEl.value = recentOrder.input.partnerBirthTime;
+        }
         this.track("prefill_input", { fromOrderId: recentOrder.id });
       }
 
@@ -640,6 +683,10 @@
         var birthTime = (document.getElementById("birthTime").value || "").trim();
         var gender = (document.getElementById("gender").value || "").trim();
         var name = (document.getElementById("name").value || "").trim();
+        var relationTypeValue = (document.getElementById("relationType").value || "").trim();
+        var partnerName = ((document.getElementById("partnerName") || {}).value || "").trim();
+        var partnerBirthDate = ((document.getElementById("partnerBirthDate") || {}).value || "").trim();
+        var partnerBirthTime = ((document.getElementById("partnerBirthTime") || {}).value || "").trim();
 
         if (!birthDate) {
           if (errorEl) {
@@ -670,6 +717,10 @@
             birthTime: birthTime,
             gender: gender,
             name: name,
+            relationType: relationTypeValue,
+            partnerName: partnerName,
+            partnerBirthDate: partnerBirthDate,
+            partnerBirthTime: partnerBirthTime,
           },
         };
 
@@ -850,7 +901,7 @@
       var copySummary = document.getElementById("copySummary");
       var recentReports = document.getElementById("recentReports");
       var reportText = [
-        "냥사주 990",
+        "사주 990",
         "",
         "총평",
         report.summary,
@@ -877,10 +928,10 @@
       if (shareReport) {
         shareReport.addEventListener("click", function () {
           App.track("click_share", { source: "report", orderId: order.id });
-          var text = "냥사주 990에서 고양이가 봐주는 오늘의 운세 리포트를 확인했어요.";
+          var text = "사주 990에서 오늘의 운세 리포트를 확인했어요.";
           var url = window.location.origin + window.location.pathname + "?sample=1";
           if (navigator.share) {
-            navigator.share({ title: "냥사주 990", text: text, url: url }).catch(function () {
+            navigator.share({ title: "사주 990", text: text, url: url }).catch(function () {
               // user canceled share
             });
             return;
