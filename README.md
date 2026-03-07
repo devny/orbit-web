@@ -1,91 +1,100 @@
 # orbit-web
 
-저가 운세 리포트 웹 MVP 프로토타입입니다.
+모바일 중심 저가 사주 리포트 MVP입니다.
+
+현재 기본 브랜치 흐름:
+- `nyangsaju-cat-ui`: 캐릭터 중심 브랜드 시안
+- `toss-ui-stitch`: Stitch 레퍼런스 기반 토스 스타일 시안
 
 ## 페이지 구성
 
 - `index.html`: 랜딩
+- `login.html`: 네이버/카카오/구글 로그인
+- `auth-callback.html`: OAuth callback 처리
 - `order.html`: 사용자 정보 입력
 - `checkout.html`: 결제
 - `report.html`: 결과 리포트
-- `login.html`: 네이버/카카오/구글 로그인(mock OAuth)
-- `auth-callback.html`: 실제 OAuth redirect callback 처리
 - `policy/*.html`: 약관/개인정보/환불
 - `support.html`: 문의/사업자정보
-- `admin.html`: 로컬 운영자 콘솔(주문/이벤트/퍼널 요약)
+- `admin.html`: 운영자 콘솔
 
-## 실행 방법
+## 빠른 실행
 
-정적 파일 기반 프로젝트이므로 아무 정적 서버로 실행할 수 있습니다.
-
-```bash
-python3 -m http.server 4173
-```
-
-브라우저에서 `http://localhost:4173` 접속 후 퍼널을 테스트합니다.
-
-## Mock API 서버 (선택)
-
-결제/주문/리포트 흐름을 HTTP API로 테스트하려면 아래 서버를 실행합니다.
+런칭용 테스트는 단일 서버 실행만으로 가능합니다.
 
 ```bash
-node server/mock-api.js
+node server/app-server.js
 ```
 
-- 기본 주소: `http://localhost:8787`
-- 헬스체크: `GET /health`
-- 주문 생성: `POST /api/orders`
-- 소셜 로그인: `POST /api/auth/social-login`
-- 결제 처리: `POST /api/orders/:orderId/pay`
-- 리포트 조회: `GET /api/reports/:orderId`
+기본 주소:
+- 웹: `http://localhost:4173`
+- 헬스체크: `http://localhost:4173/health`
+- API: `http://localhost:4173/api/*`
 
-## 실제 OAuth 설정
+## 서버 구성
+
+### 1. 런칭용 단일 서버
+
+`server/app-server.js`
+- 정적 파일 서빙
+- 주문/결제/리포트 API
+- 로그인 mock API
+- 운영자 요약 API
+- 파일 기반 데이터 저장(`data/mock-db.json`)
+
+### 2. 레거시 mock API
+
+`server/mock-api.js`
+- API만 별도 포트에서 띄우는 테스트 서버
+
+## API 요약
+
+- `GET /health`
+- `POST /api/orders`
+- `POST /api/orders/:orderId/pay`
+- `GET /api/orders/:orderId`
+- `GET /api/reports/:orderId`
+- `POST /api/auth/social-login`
+- `POST /api/events`
+- `GET /api/admin/summary`
+
+## 프런트 동작 방식
+
+- 서버 API가 응답하면 주문/결제/리포트를 서버 기준으로 저장합니다.
+- 서버 API가 없거나 실패하면 localStorage fallback으로 동작합니다.
+- 따라서 정적 서버만으로도 UI 테스트는 가능하고, `app-server.js`로 실행하면 실제 런칭 흐름에 더 가깝게 테스트할 수 있습니다.
+
+## OAuth 설정
 
 기본값은 `assets/oauth-config.js` 에서 모두 `enabled: false` 이며 mock 로그인으로 동작합니다.
 
 실제 OAuth redirect 테스트를 하려면:
-
 1. `assets/oauth-config.example.js` 값을 참고해 `assets/oauth-config.js`에 각 공급자 `clientId`를 입력합니다.
-2. 각 공급자 콘솔에 Redirect URI를 아래처럼 등록합니다.
+2. Redirect URI를 아래처럼 등록합니다.
    - 네이버: `http://127.0.0.1:4173/auth-callback.html?provider=naver`
    - 카카오: `http://127.0.0.1:4173/auth-callback.html?provider=kakao`
    - 구글: `http://127.0.0.1:4173/auth-callback.html?provider=google`
 3. 공급자별 `enabled`를 `true`로 변경합니다.
 
 주의:
-- 현재 callback 이후 토큰 교환은 `mock-api`를 통해 시뮬레이션합니다.
-- 실제 서비스 수준으로 가려면 서버에서 provider secret 검증과 사용자 정보 조회를 별도로 구현해야 합니다.
+- 현재 callback 이후 토큰 교환은 mock 세션 기준입니다.
+- 실제 서비스 오픈 전에는 provider secret 검증과 사용자 정보 조회를 서버에 구현해야 합니다.
 
-## 스모크 체크
+## 검증
 
 ```bash
 ./scripts/smoke-check.sh
 ```
 
-## 이벤트 로그
+## 데이터 저장
 
-기본 이벤트는 브라우저 `localStorage`의 `orbit_events_v1` 키에 저장됩니다.
+- 서버 저장 파일: `data/mock-db.json`
+- 브라우저 fallback 저장: `localStorage`
 
-- `view_landing`
-- `view_login`
-- `view_admin`
-- `login_start`
-- `click_primary_cta`
-- `start_input`
-- `prefill_input`
-- `submit_input`
-- `view_checkout`
-- `click_pay`
-- `purchase_success`
-- `purchase_fail`
-- `purchase_blocked`
-- `view_report`
-- `view_disclaimer`
-- `scroll_depth_report`
-- `click_upsell`
-- `click_share`
-- `click_copy_report`
-- `click_download_report`
-- `login_success`
-- `login_error`
-- `logout`
+## 런칭 전 남은 체크리스트
+
+- 실제 PG 연동
+- 실사업자 정보 반영
+- 실제 OAuth 서버 검증
+- 개인정보/환불 정책 문안 확정
+- 분석 리포트 생성 로직 고도화

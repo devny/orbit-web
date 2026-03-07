@@ -130,13 +130,72 @@
 
     callApi: function (url, options) {
       return fetch(url, options || {}).then(function (response) {
-        return response.json().then(function (json) {
+        return response.text().then(function (text) {
+          var json;
+          try {
+            json = text ? JSON.parse(text) : {};
+          } catch (error) {
+            json = { raw: text };
+          }
           return {
             ok: response.ok,
             status: response.status,
             json: json,
           };
         });
+      });
+    },
+
+    apiPath: function (pathname) {
+      var base = window.ORBIT_API_BASE_URL || "";
+      return base + pathname;
+    },
+
+    createOrderWithApi: function (payload) {
+      return this.callApi(this.apiPath("/api/orders"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }).then(function (response) {
+        if (response.ok && response.json && response.json.order) {
+          return response.json.order;
+        }
+        throw new Error("order api unavailable");
+      });
+    },
+
+    payOrderWithApi: function (orderId, payload) {
+      return this.callApi(this.apiPath("/api/orders/" + encodeURIComponent(orderId) + "/pay"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }).then(function (response) {
+        if (response.ok && response.json && response.json.order && response.json.report) {
+          return response.json;
+        }
+        throw new Error("pay api unavailable");
+      });
+    },
+
+    fetchOrderWithApi: function (orderId) {
+      return this.callApi(this.apiPath("/api/orders/" + encodeURIComponent(orderId)), {
+        method: "GET",
+      }).then(function (response) {
+        if (response.ok && response.json && response.json.order) {
+          return response.json.order;
+        }
+        throw new Error("order fetch unavailable");
+      });
+    },
+
+    fetchReportWithApi: function (orderId) {
+      return this.callApi(this.apiPath("/api/reports/" + encodeURIComponent(orderId)), {
+        method: "GET",
+      }).then(function (response) {
+        if (response.ok && response.json && response.json.report) {
+          return response.json.report;
+        }
+        throw new Error("report fetch unavailable");
       });
     },
 
@@ -724,9 +783,22 @@
           },
         };
 
-        App.saveOrder(order);
         App.track("submit_input", { productId: product.id, hasBirthTime: !!birthTime });
-        window.location.href = "checkout.html";
+        App.createOrderWithApi({
+          productId: order.productId,
+          productName: order.productName,
+          amount: order.amount,
+          input: order.input,
+        })
+          .then(function (serverOrder) {
+            serverOrder.user = order.user;
+            App.saveOrder(serverOrder);
+            window.location.href = "checkout.html";
+          })
+          .catch(function () {
+            App.saveOrder(order);
+            window.location.href = "checkout.html";
+          });
       });
     },
 
@@ -811,16 +883,25 @@
         payButton.textContent = "결제 처리 중...";
 
         setTimeout(function () {
-          order.paymentStatus = "paid";
-          order.paymentMethod = methodValue;
-          order.paidAt = new Date().toISOString();
-          App.saveOrder(order);
+          App.payOrderWithApi(order.id, { method: methodValue, simulateFail: false })
+            .then(function (result) {
+              App.saveOrder(result.order);
+              App.saveReport(result.report);
+              App.track("purchase_success", { orderId: result.order.id, amount: result.order.amount });
+              window.location.href = "report.html?orderId=" + encodeURIComponent(result.order.id);
+            })
+            .catch(function () {
+              order.paymentStatus = "paid";
+              order.paymentMethod = methodValue;
+              order.paidAt = new Date().toISOString();
+              App.saveOrder(order);
 
-          var report = App.generateReport(order);
-          App.saveReport(report);
+              var report = App.generateReport(order);
+              App.saveReport(report);
 
-          App.track("purchase_success", { orderId: order.id, amount: order.amount });
-          window.location.href = "report.html?orderId=" + encodeURIComponent(order.id);
+              App.track("purchase_success", { orderId: order.id, amount: order.amount });
+              window.location.href = "report.html?orderId=" + encodeURIComponent(order.id);
+            });
         }, 1000);
       });
     },
@@ -872,139 +953,170 @@
 
       var order = this.loadOrder(requestedOrderId || undefined);
       var report = this.loadReport((order && order.id) || requestedOrderId || undefined);
-      if (!order || !report || order.paymentStatus !== "paid") {
+      var hydrateReport = function (resolvedOrder, resolvedReport) {
+        if (!resolvedOrder || !resolvedReport || resolvedOrder.paymentStatus !== "paid") {
+          window.location.href = "index.html";
+          return;
+        }
+
+        App.track("view_report", {
+          mode: "paid",
+          orderId: resolvedOrder.id,
+          productId: resolvedOrder.productId,
+        });
+        App.track("view_disclaimer", { mode: "paid", orderId: resolvedOrder.id });
+        App.syncProductTabs(resolvedOrder.productId);
+
+        if (orderMeta) {
+          orderMeta.textContent = resolvedOrder.id + " · " + resolvedOrder.productName;
+        }
+        if (reportTitle) {
+          reportTitle.textContent = resolvedOrder.productName;
+        }
+
+        summary.textContent = resolvedReport.summary;
+        App.renderScores(scoreContainer, resolvedReport.scores);
+        guide.textContent = resolvedReport.guide;
+        caution.textContent = resolvedReport.caution;
+        details.textContent = resolvedReport.details;
+
+        var upsellMatch = document.getElementById("upsellMatch");
+        var upsellMonth = document.getElementById("upsellMonth");
+        var shareReport = document.getElementById("shareReport");
+        var downloadReport = document.getElementById("downloadReport");
+        var copySummary = document.getElementById("copySummary");
+        var recentReports = document.getElementById("recentReports");
+        var reportText = [
+          "사주 990",
+          "",
+          "총평",
+          resolvedReport.summary,
+          "",
+          "행동 가이드",
+          resolvedReport.guide,
+          "",
+          "주의 포인트",
+          resolvedReport.caution,
+          "",
+          "상세 해설",
+          resolvedReport.details,
+        ].join("\n");
+        if (upsellMatch) {
+          upsellMatch.addEventListener("click", function () {
+            App.track("click_upsell", { type: "match-990", source: "report" });
+          });
+        }
+        if (upsellMonth) {
+          upsellMonth.addEventListener("click", function () {
+            App.track("click_upsell", { type: "month-1900", source: "report" });
+          });
+        }
+        if (shareReport) {
+          shareReport.addEventListener("click", function () {
+            App.track("click_share", { source: "report", orderId: resolvedOrder.id });
+            var text = "사주 990에서 오늘의 운세 리포트를 확인했어요.";
+            var url = window.location.origin + window.location.pathname + "?sample=1";
+            if (navigator.share) {
+              navigator.share({ title: "사주 990", text: text, url: url }).catch(function () {
+                // user canceled share
+              });
+              return;
+            }
+            window.prompt("아래 링크를 복사해 공유해 주세요.", url);
+            App.showToast("공유 링크를 표시했습니다.");
+          });
+        }
+        if (downloadReport) {
+          downloadReport.addEventListener("click", function () {
+            App.track("click_download_report", { orderId: resolvedOrder.id });
+            var blob = new Blob([reportText], { type: "text/plain;charset=utf-8" });
+            var url = URL.createObjectURL(blob);
+            var anchor = document.createElement("a");
+            anchor.href = url;
+            anchor.download = "report-" + resolvedOrder.id + ".txt";
+            anchor.click();
+            URL.revokeObjectURL(url);
+            App.showToast("리포트를 다운로드했습니다.");
+          });
+        }
+        if (copySummary) {
+          copySummary.addEventListener("click", function () {
+            var summaryText = "총평: " + resolvedReport.summary;
+            App.track("click_copy_report", { orderId: resolvedOrder.id });
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(summaryText);
+              App.showToast("핵심요약을 복사했습니다.");
+              return;
+            }
+            window.prompt("아래 텍스트를 복사해 주세요.", summaryText);
+            App.showToast("복사할 텍스트를 표시했습니다.");
+          });
+        }
+
+        if (recentReports) {
+          var paidOrders = App.loadOrders().filter(function (item) {
+            return item.paymentStatus === "paid";
+          });
+          if (!paidOrders.length) {
+            recentReports.innerHTML = "<li class=\"hint\">열람 가능한 리포트가 없습니다.</li>";
+          } else {
+            recentReports.innerHTML = paidOrders
+              .slice(-5)
+              .reverse()
+              .map(function (item) {
+                return (
+                  "<li><span class=\"dot\"></span><a href=\"report.html?orderId=" +
+                  encodeURIComponent(item.id) +
+                  "\"><strong>" +
+                  item.productName +
+                  "</strong> · " +
+                  item.id +
+                  "</a></li>"
+                );
+              })
+              .join("");
+          }
+        }
+
+        var reported = false;
+        window.addEventListener("scroll", function () {
+          if (reported) {
+            return;
+          }
+          var scrollTop = window.scrollY || document.documentElement.scrollTop;
+          var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          var ratio = docHeight > 0 ? scrollTop / docHeight : 0;
+          if (ratio >= 0.75) {
+            reported = true;
+            App.track("scroll_depth_report", { depth: 75, orderId: resolvedOrder.id });
+          }
+        });
+      };
+
+      if (order && report) {
+        hydrateReport(order, report);
+        return;
+      }
+
+      if (!requestedOrderId) {
         window.location.href = "index.html";
         return;
       }
 
-      this.track("view_report", { mode: "paid", orderId: order.id, productId: order.productId });
-      this.track("view_disclaimer", { mode: "paid", orderId: order.id });
-      this.syncProductTabs(order.productId);
-
-      if (orderMeta) {
-        orderMeta.textContent = order.id + " · " + order.productName;
-      }
-      if (reportTitle) {
-        reportTitle.textContent = order.productName;
-      }
-
-      summary.textContent = report.summary;
-      this.renderScores(scoreContainer, report.scores);
-      guide.textContent = report.guide;
-      caution.textContent = report.caution;
-      details.textContent = report.details;
-
-      var upsellMatch = document.getElementById("upsellMatch");
-      var upsellMonth = document.getElementById("upsellMonth");
-      var shareReport = document.getElementById("shareReport");
-      var downloadReport = document.getElementById("downloadReport");
-      var copySummary = document.getElementById("copySummary");
-      var recentReports = document.getElementById("recentReports");
-      var reportText = [
-        "사주 990",
-        "",
-        "총평",
-        report.summary,
-        "",
-        "행동 가이드",
-        report.guide,
-        "",
-        "주의 포인트",
-        report.caution,
-        "",
-        "상세 해설",
-        report.details,
-      ].join("\n");
-      if (upsellMatch) {
-        upsellMatch.addEventListener("click", function () {
-          App.track("click_upsell", { type: "match-990", source: "report" });
+      Promise.all([
+        this.fetchOrderWithApi(requestedOrderId),
+        this.fetchReportWithApi(requestedOrderId),
+      ])
+        .then(function (results) {
+          var remoteOrder = results[0];
+          var remoteReport = results[1];
+          App.saveOrder(remoteOrder);
+          App.saveReport(remoteReport);
+          hydrateReport(remoteOrder, remoteReport);
+        })
+        .catch(function () {
+          window.location.href = "index.html";
         });
-      }
-      if (upsellMonth) {
-        upsellMonth.addEventListener("click", function () {
-          App.track("click_upsell", { type: "month-1900", source: "report" });
-        });
-      }
-      if (shareReport) {
-        shareReport.addEventListener("click", function () {
-          App.track("click_share", { source: "report", orderId: order.id });
-          var text = "사주 990에서 오늘의 운세 리포트를 확인했어요.";
-          var url = window.location.origin + window.location.pathname + "?sample=1";
-          if (navigator.share) {
-            navigator.share({ title: "사주 990", text: text, url: url }).catch(function () {
-              // user canceled share
-            });
-            return;
-          }
-          window.prompt("아래 링크를 복사해 공유해 주세요.", url);
-          App.showToast("공유 링크를 표시했습니다.");
-        });
-      }
-      if (downloadReport) {
-        downloadReport.addEventListener("click", function () {
-          App.track("click_download_report", { orderId: order.id });
-          var blob = new Blob([reportText], { type: "text/plain;charset=utf-8" });
-          var url = URL.createObjectURL(blob);
-          var anchor = document.createElement("a");
-          anchor.href = url;
-          anchor.download = "report-" + order.id + ".txt";
-          anchor.click();
-          URL.revokeObjectURL(url);
-          App.showToast("리포트를 다운로드했습니다.");
-        });
-      }
-      if (copySummary) {
-        copySummary.addEventListener("click", function () {
-          var summaryText = "총평: " + report.summary;
-          App.track("click_copy_report", { orderId: order.id });
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(summaryText);
-            App.showToast("핵심요약을 복사했습니다.");
-            return;
-          }
-          window.prompt("아래 텍스트를 복사해 주세요.", summaryText);
-          App.showToast("복사할 텍스트를 표시했습니다.");
-        });
-      }
-
-      if (recentReports) {
-        var paidOrders = this.loadOrders().filter(function (item) {
-          return item.paymentStatus === "paid";
-        });
-        if (!paidOrders.length) {
-          recentReports.innerHTML = "<li class=\"hint\">열람 가능한 리포트가 없습니다.</li>";
-        } else {
-          recentReports.innerHTML = paidOrders
-            .slice(-5)
-            .reverse()
-            .map(function (item) {
-              return (
-                "<li><span class=\"dot\"></span><a href=\"report.html?orderId=" +
-                encodeURIComponent(item.id) +
-                "\"><strong>" +
-                item.productName +
-                "</strong> · " +
-                item.id +
-                "</a></li>"
-              );
-            })
-            .join("");
-        }
-      }
-
-      var reported = false;
-      window.addEventListener("scroll", function () {
-        if (reported) {
-          return;
-        }
-        var scrollTop = window.scrollY || document.documentElement.scrollTop;
-        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        var ratio = docHeight > 0 ? scrollTop / docHeight : 0;
-        if (ratio >= 0.75) {
-          reported = true;
-          App.track("scroll_depth_report", { depth: 75, orderId: order.id });
-        }
-      });
     },
 
     initAdmin: function () {

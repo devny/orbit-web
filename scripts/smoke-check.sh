@@ -21,6 +21,7 @@ required_files=(
   "assets/oauth-config.js"
   "assets/oauth-config.example.js"
   "server/mock-api.js"
+  "server/app-server.js"
 )
 
 for f in "${required_files[@]}"; do
@@ -31,5 +32,7 @@ for f in "${required_files[@]}"; do
 done
 
 node --check assets/app.js >/dev/null
+node --check server/mock-api.js >/dev/null
+node --check server/app-server.js >/dev/null
 
 echo "[PASS] smoke-check completed"
