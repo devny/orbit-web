@@ -22,10 +22,11 @@
               <div class="hero-code">LOGIN</div>
               <h1 class="h1" style="font-size:clamp(30px, 6vw, 44px)">소셜 로그인</h1>
             </div>
-            <span class="badge">로컬 테스트 가능</span>
+            <span class="badge">로그인 연결</span>
           </div>
           <p class="p">
-            네이버, 카카오, 구글 로그인을 붙였습니다. 앱키가 구성된 공급자는 실제 OAuth redirect를 사용하고, 미구성 공급자는 mock 로그인으로 fallback 됩니다.
+            실제 서비스 단계로 확장 가능한 소셜 로그인 진입 화면입니다. 구성된 공급자는 실제 OAuth redirect를 사용하고,
+            미구성 공급자는 개발용 로그인으로 동작합니다.
           </p>
           <div class="hero-meta">
             <div class="hero-meta-card">
@@ -34,7 +35,7 @@
             </div>
             <div class="hero-meta-card">
               <span>세션 저장</span>
-              <strong>브라우저 localStorage</strong>
+              <strong>브라우저 세션 저장</strong>
             </div>
             <div class="hero-meta-card">
               <span id="currentUserStatus">로그인 상태 확인 중</span>
