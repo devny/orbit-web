@@ -36,6 +36,7 @@ python3 -m http.server 4173
 - `view_admin`
 - `click_primary_cta`
 - `start_input`
+- `prefill_input`
 - `submit_input`
 - `view_checkout`
 - `click_pay`

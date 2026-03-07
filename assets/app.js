@@ -377,6 +377,27 @@
         productPrice.textContent = this.formatPrice(product.price);
       }
 
+      var recentOrder = this.loadOrder();
+      if (recentOrder && recentOrder.input) {
+        var birthDateEl = document.getElementById("birthDate");
+        var birthTimeEl = document.getElementById("birthTime");
+        var genderEl = document.getElementById("gender");
+        var nameEl = document.getElementById("name");
+        if (birthDateEl && recentOrder.input.birthDate) {
+          birthDateEl.value = recentOrder.input.birthDate;
+        }
+        if (birthTimeEl && recentOrder.input.birthTime) {
+          birthTimeEl.value = recentOrder.input.birthTime;
+        }
+        if (genderEl && recentOrder.input.gender) {
+          genderEl.value = recentOrder.input.gender;
+        }
+        if (nameEl && recentOrder.input.name) {
+          nameEl.value = recentOrder.input.name;
+        }
+        this.track("prefill_input", { fromOrderId: recentOrder.id });
+      }
+
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         var birthDate = (document.getElementById("birthDate").value || "").trim();
