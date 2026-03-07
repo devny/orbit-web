@@ -591,6 +591,7 @@
       var shareReport = document.getElementById("shareReport");
       var downloadReport = document.getElementById("downloadReport");
       var copySummary = document.getElementById("copySummary");
+      var recentReports = document.getElementById("recentReports");
       var reportText = [
         "리포트운세 990",
         "",
@@ -656,6 +657,31 @@
           window.prompt("아래 텍스트를 복사해 주세요.", summaryText);
           App.showToast("복사할 텍스트를 표시했습니다.");
         });
+      }
+
+      if (recentReports) {
+        var paidOrders = this.loadOrders().filter(function (item) {
+          return item.paymentStatus === "paid";
+        });
+        if (!paidOrders.length) {
+          recentReports.innerHTML = "<li class=\"hint\">열람 가능한 리포트가 없습니다.</li>";
+        } else {
+          recentReports.innerHTML = paidOrders
+            .slice(-5)
+            .reverse()
+            .map(function (item) {
+              return (
+                "<li><span class=\"dot\"></span><a href=\"report.html?orderId=" +
+                encodeURIComponent(item.id) +
+                "\"><strong>" +
+                item.productName +
+                "</strong> · " +
+                item.id +
+                "</a></li>"
+              );
+            })
+            .join("");
+        }
       }
 
       var reported = false;
