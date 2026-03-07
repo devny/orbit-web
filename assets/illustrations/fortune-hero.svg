@@ -1,0 +1,66 @@
+<svg width="640" height="420" viewBox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">리포트 운세 히어로 일러스트</title>
+  <desc id="desc">부드러운 카드와 작은 별, 초승달, 리포트 화면이 겹쳐진 운세 서비스 일러스트</desc>
+  <rect width="640" height="420" rx="36" fill="#FFF9F6"/>
+  <circle cx="520" cy="88" r="62" fill="#FDE7E2"/>
+  <circle cx="108" cy="336" r="74" fill="#F8F3FF"/>
+  <circle cx="588" cy="332" r="38" fill="#F5FBEF"/>
+
+  <g opacity="0.9">
+    <path d="M97 80L103 93L117 95L106 105L109 119L97 112L84 119L87 105L76 95L90 93L97 80Z" fill="#E48A7D"/>
+    <path d="M546 146L551 156L562 158L553 166L555 177L546 171L537 177L539 166L530 158L541 156L546 146Z" fill="#A6BF8E"/>
+    <path d="M508 56C508 35.5655 524.565 19 545 19C539.645 26.7444 536.5 36.1369 536.5 46.2647C536.5 72.2141 557.286 93 583.235 93C592.257 93 600.686 90.4857 607.826 86.1316C601.521 101.474 586.442 112.294 568.5 112.294C534.64 112.294 508 86.1538 508 56Z" fill="#F1B689"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="86" y="96" width="224" height="284" rx="28" fill="#FFFFFF"/>
+    <rect x="110" y="124" width="70" height="24" rx="12" fill="#FFF1EC"/>
+    <rect x="110" y="164" width="122" height="18" rx="9" fill="#2E2325" fill-opacity="0.9"/>
+    <rect x="110" y="191" width="152" height="10" rx="5" fill="#CDBAB2"/>
+    <rect x="110" y="230" width="176" height="82" rx="22" fill="#FFF7F3"/>
+    <rect x="128" y="250" width="98" height="10" rx="5" fill="#8E7472" fill-opacity="0.85"/>
+    <rect x="128" y="269" width="134" height="8" rx="4" fill="#D8C8C1"/>
+    <rect x="128" y="284" width="118" height="8" rx="4" fill="#E4D7D1"/>
+    <rect x="110" y="330" width="86" height="28" rx="14" fill="#DE7668"/>
+    <rect x="206" y="330" width="80" height="28" rx="14" fill="#FFF4EF" stroke="#EADAD3"/>
+  </g>
+
+  <g filter="url(#shadowSoft)">
+    <rect x="250" y="56" width="274" height="174" rx="28" fill="#FFFFFF"/>
+    <rect x="276" y="82" width="90" height="24" rx="12" fill="#F8F3FF"/>
+    <rect x="276" y="122" width="130" height="18" rx="9" fill="#2E2325" fill-opacity="0.9"/>
+    <rect x="276" y="149" width="166" height="10" rx="5" fill="#CEBEB7"/>
+    <rect x="276" y="186" width="222" height="16" rx="8" fill="#F3F8EA"/>
+    <circle cx="472" cy="144" r="22" fill="#FFF0EA"/>
+    <path d="M470 130L474.409 139.09L484.437 140.545L477.219 147.515L478.923 157.455L470 152.68L461.077 157.455L462.781 147.515L455.563 140.545L465.591 139.09L470 130Z" fill="#E48A7D"/>
+  </g>
+
+  <g filter="url(#shadowSoft)">
+    <rect x="332" y="232" width="192" height="110" rx="26" fill="#FFFFFF"/>
+    <rect x="356" y="258" width="64" height="16" rx="8" fill="#FFF1EC"/>
+    <rect x="356" y="286" width="86" height="30" rx="15" fill="#F3F8EA"/>
+    <rect x="450" y="286" width="50" height="30" rx="15" fill="#F8F3FF"/>
+    <rect x="356" y="326" width="144" height="8" rx="4" fill="#D9CBC5"/>
+  </g>
+
+  <defs>
+    <filter id="shadow" x="64" y="80" width="268" height="328" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="8"/>
+      <feGaussianBlur stdDeviation="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.254902 0 0 0 0 0.145098 0 0 0 0 0.160784 0 0 0 0.08 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_2"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_2" result="shape"/>
+    </filter>
+    <filter id="shadowSoft" x="232" y="42" width="314" height="324" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="8"/>
+      <feGaussianBlur stdDeviation="9"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.254902 0 0 0 0 0.145098 0 0 0 0 0.160784 0 0 0 0.06 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_2"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_2" result="shape"/>
+    </filter>
+  </defs>
+</svg>

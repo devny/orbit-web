@@ -385,6 +385,21 @@ a {
   color: var(--muted);
 }
 
+.hero-illustration {
+  margin: 2px 0 2px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(236, 223, 217, 0.95);
+  background: linear-gradient(180deg, #fffdfc 0%, #fff8f5 100%);
+  box-shadow: 0 12px 28px rgba(42, 29, 31, 0.045);
+}
+
+.hero-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .hero-board {
   position: relative;
   z-index: 1;
@@ -1213,6 +1228,10 @@ input[type="radio"] {
   .editorial-card,
   .note-card {
     border-radius: 18px;
+  }
+
+  .hero-illustration {
+    border-radius: 20px;
   }
 
   .product-tile {
