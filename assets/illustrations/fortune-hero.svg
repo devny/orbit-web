@@ -1,62 +1,80 @@
 <svg width="640" height="420" viewBox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
-  <title id="title">고양이 점술사 히어로 일러스트</title>
-  <desc id="desc">작은 망토를 입은 고양이 점술사와 운세 카드, 별과 달이 함께 있는 랜딩 일러스트</desc>
-  <rect width="640" height="420" rx="36" fill="#FFF9F6"/>
-  <circle cx="548" cy="86" r="56" fill="#FDEAE4"/>
-  <circle cx="112" cy="334" r="72" fill="#F8F2FF"/>
-  <circle cx="560" cy="332" r="42" fill="#F4F9EC"/>
+  <title id="title">귀여운 고양이 점술사 히어로 일러스트</title>
+  <desc id="desc">파스텔 리본을 단 귀여운 고양이 점술사와 운세 카드가 함께 있는 랜딩 일러스트</desc>
+  <rect width="640" height="420" rx="36" fill="#FFF9F8"/>
+  <circle cx="542" cy="92" r="60" fill="#FFE8EE"/>
+  <circle cx="112" cy="334" r="74" fill="#F6F1FF"/>
+  <circle cx="565" cy="322" r="46" fill="#F4FBEF"/>
+  <circle cx="80" cy="106" r="22" fill="#FFF0D9"/>
 
-  <path d="M515 50C515 31.7746 529.775 17 548 17C543.225 23.9054 540.421 32.2854 540.421 41.3224C540.421 64.4636 558.958 83 582.099 83C590.143 83 597.658 80.7585 604.025 76.8762C598.405 90.5555 584.958 100.208 568.964 100.208C538.8 100.208 515 76.4087 515 50Z" fill="#F2BB90"/>
-  <path d="M110 82L115.388 93.4102L128 95.2224L118.894 104.003L121.04 116.528L110 110.582L98.9604 116.528L101.106 104.003L92 95.2224L104.612 93.4102L110 82Z" fill="#E48A7D"/>
-  <path d="M564 144L568.082 152.644L577.5 154L570.75 160.508L572.344 169.856L564 165.348L555.656 169.856L557.25 160.508L550.5 154L559.918 152.644L564 144Z" fill="#A6BF8E"/>
+  <path d="M513 53C513 33.1178 529.118 17 549 17C543.791 24.5295 540.733 33.6631 540.733 43.5173C540.733 68.746 560.952 88.965 586.181 88.965C594.952 88.965 603.148 86.5218 610.093 82.2918C603.962 97.2136 589.298 107.744 571.847 107.744C538.904 107.744 513 81.8397 513 53Z" fill="#F7C89A"/>
+  <path d="M94 74L99.1436 84.3317L110.5 85.9772L102.286 93.8956L104.225 105.148L94 99.6804L83.7753 105.148L85.7138 93.8956L77.5 85.9772L88.8564 84.3317L94 74Z" fill="#F39B9F"/>
+  <path d="M574 150L578.245 158.522L587.5 159.866L580.75 166.366L582.344 175.634L574 171.366L565.656 175.634L567.25 166.366L560.5 159.866L569.755 158.522L574 150Z" fill="#B7D49C"/>
 
   <g filter="url(#shadowSoft)">
-    <rect x="322" y="82" width="228" height="146" rx="28" fill="#FFFFFF"/>
-    <rect x="346" y="108" width="86" height="22" rx="11" fill="#FFF1EC"/>
-    <rect x="346" y="144" width="126" height="16" rx="8" fill="#2F2324" fill-opacity="0.9"/>
-    <rect x="346" y="169" width="156" height="10" rx="5" fill="#D5C5BE"/>
-    <rect x="346" y="194" width="180" height="8" rx="4" fill="#E7DBD6"/>
-    <rect x="476" y="140" width="50" height="50" rx="18" fill="#F8F2FF"/>
-    <path d="M501 150L504.526 157.451L512.5 158.598L506.75 164.144L508.107 172.152L501 168.314L493.893 172.152L495.25 164.144L489.5 158.598L497.474 157.451L501 150Z" fill="#E48A7D"/>
+    <rect x="340" y="88" width="214" height="138" rx="28" fill="#FFFFFF"/>
+    <rect x="364" y="112" width="90" height="22" rx="11" fill="#FFF2F6"/>
+    <rect x="364" y="148" width="124" height="16" rx="8" fill="#3B2A2F" fill-opacity="0.92"/>
+    <rect x="364" y="174" width="152" height="10" rx="5" fill="#D9CCD1"/>
+    <rect x="364" y="192" width="130" height="10" rx="5" fill="#EBDDE0"/>
+    <rect x="486" y="140" width="44" height="44" rx="16" fill="#F8F2FF"/>
+    <path d="M508 149L511.135 155.345L518 156.343L513 161.217L514.18 168.058L508 164.793L501.82 168.058L503 161.217L498 156.343L504.865 155.345L508 149Z" fill="#F3A0A5"/>
   </g>
 
   <g filter="url(#shadow)">
-    <rect x="98" y="118" width="208" height="228" rx="34" fill="#FFFDFC"/>
-    <ellipse cx="202" cy="212" rx="70" ry="72" fill="#F4B792"/>
-    <path d="M145 173L171 138L181 182L145 173Z" fill="#F4B792"/>
-    <path d="M259 173L233 138L223 182L259 173Z" fill="#F4B792"/>
-    <ellipse cx="179" cy="210" rx="10" ry="12" fill="#2B1E21"/>
-    <ellipse cx="225" cy="210" rx="10" ry="12" fill="#2B1E21"/>
-    <path d="M202 220C211.317 220 218.871 227.238 218.871 236.167V237.472C218.871 238.868 217.71 240 216.278 240H187.722C186.29 240 185.129 238.868 185.129 237.472V236.167C185.129 227.238 192.683 220 202 220Z" fill="#FFF2EC"/>
-    <path d="M202 223L208 231H196L202 223Z" fill="#A45B52"/>
-    <path d="M170 247C180.629 257.867 194.4 263.3 202 263.3C209.6 263.3 223.371 257.867 234 247" stroke="#A45B52" stroke-width="6" stroke-linecap="round"/>
-    <path d="M160 224L134 218" stroke="#C88376" stroke-width="4" stroke-linecap="round"/>
-    <path d="M160 238L130 238" stroke="#C88376" stroke-width="4" stroke-linecap="round"/>
-    <path d="M244 224L270 218" stroke="#C88376" stroke-width="4" stroke-linecap="round"/>
-    <path d="M244 238L274 238" stroke="#C88376" stroke-width="4" stroke-linecap="round"/>
-    <path d="M150 282C163.643 292.872 182.556 299 202 299C221.444 299 240.357 292.872 254 282L236.79 332H167.21L150 282Z" fill="#DE7668"/>
-    <rect x="179" y="286" width="46" height="18" rx="9" fill="#FFF6F1"/>
+    <rect x="90" y="82" width="250" height="282" rx="36" fill="#FFFFFF"/>
+
+    <ellipse cx="214" cy="194" rx="84" ry="76" fill="#FFFDFC"/>
+    <path d="M147 160L177 111L192 170L147 160Z" fill="#FFFDFC"/>
+    <path d="M281 160L251 111L236 170L281 160Z" fill="#FFFDFC"/>
+    <path d="M151 158L176 120L186 161L151 158Z" fill="#FFD7DE" opacity="0.45"/>
+    <path d="M277 158L252 120L242 161L277 158Z" fill="#FFD7DE" opacity="0.45"/>
+
+    <g>
+      <ellipse cx="252" cy="140" rx="17" ry="15" fill="#F49DA7"/>
+      <ellipse cx="242" cy="132" rx="8" ry="8" fill="#FCE4EA"/>
+      <ellipse cx="263" cy="149" rx="8" ry="8" fill="#E57283"/>
+      <path d="M229 137C238 137 243 131 246 123C249 131 255 137 264 137C255 137 249 142 246 151C243 142 238 137 229 137Z" fill="#F7A9B4"/>
+    </g>
+
+    <ellipse cx="188" cy="194" rx="9" ry="11" fill="#2C2023"/>
+    <ellipse cx="238" cy="194" rx="9" ry="11" fill="#2C2023"/>
+    <ellipse cx="164" cy="211" rx="10" ry="6" fill="#FFDCE3"/>
+    <ellipse cx="262" cy="211" rx="10" ry="6" fill="#FFDCE3"/>
+    <ellipse cx="213" cy="209" rx="8" ry="6" fill="#F6C98D"/>
+    <path d="M206 221C208.7 225 211.4 227 214 227C216.6 227 219.3 225 222 221" stroke="#9F6663" stroke-width="4" stroke-linecap="round"/>
+    <path d="M172 208L145 203" stroke="#D9A8AE" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M172 220L141 220" stroke="#D9A8AE" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M254 208L281 203" stroke="#D9A8AE" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M254 220L285 220" stroke="#D9A8AE" stroke-width="3.5" stroke-linecap="round"/>
+
+    <ellipse cx="214" cy="292" rx="56" ry="22" fill="#F4A0A6"/>
+    <path d="M156 279C167.616 263.43 189.001 252 214 252C238.999 252 260.384 263.43 272 279L255.35 340H172.65L156 279Z" fill="#F49AA0"/>
+    <rect x="188" y="274" width="52" height="18" rx="9" fill="#FFF5F7"/>
+    <rect x="181" y="298" width="66" height="26" rx="13" fill="#FFFDFD" opacity="0.92"/>
   </g>
 
   <g filter="url(#shadowSoft)">
-    <rect x="300" y="248" width="216" height="110" rx="28" fill="#FFFFFF"/>
-    <rect x="324" y="274" width="72" height="18" rx="9" fill="#F4F9EC"/>
-    <rect x="404" y="274" width="88" height="18" rx="9" fill="#FFF1EC"/>
-    <rect x="324" y="306" width="168" height="10" rx="5" fill="#D8CAC3"/>
-    <rect x="324" y="324" width="146" height="10" rx="5" fill="#E8DDDA"/>
+    <rect x="308" y="246" width="212" height="114" rx="28" fill="#FFFFFF"/>
+    <rect x="332" y="270" width="74" height="18" rx="9" fill="#FFF2F6"/>
+    <rect x="416" y="270" width="80" height="18" rx="9" fill="#F4FBEF"/>
+    <rect x="332" y="304" width="164" height="10" rx="5" fill="#DCCFD4"/>
+    <rect x="332" y="322" width="142" height="10" rx="5" fill="#ECE2E6"/>
+    <circle cx="473" cy="325" r="12" fill="#FFE7ED"/>
+    <path d="M473 317C474.6 320.4 476.8 322.5 480.5 323C476.8 323.5 474.6 325.6 473 329C471.4 325.6 469.2 323.5 465.5 323C469.2 322.5 471.4 320.4 473 317Z" fill="#F39B9F"/>
   </g>
 
   <defs>
-    <filter id="shadow" x="78" y="104" width="248" height="260" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <filter id="shadow" x="68" y="68" width="294" height="320" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
       <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
       <feOffset dy="10"/>
-      <feGaussianBlur stdDeviation="10"/>
+      <feGaussianBlur stdDeviation="11"/>
       <feColorMatrix type="matrix" values="0 0 0 0 0.254902 0 0 0 0 0.145098 0 0 0 0 0.160784 0 0 0 0.08 0"/>
       <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_2"/>
       <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_2" result="shape"/>
     </filter>
-    <filter id="shadowSoft" x="282" y="68" width="288" height="314" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <filter id="shadowSoft" x="290" y="74" width="286" height="310" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
       <feFlood flood-opacity="0" result="BackgroundImageFix"/>
       <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
       <feOffset dy="8"/>

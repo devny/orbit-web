@@ -11,10 +11,10 @@
   --muted-strong: #685457;
   --line: #ecdfd9;
   --line-strong: #dfc8bf;
-  --primary: #df7567;
-  --primary-strong: #ce6657;
+  --primary: #ea8f97;
+  --primary-strong: #dd7d87;
   --positive: #69906d;
-  --accent: #f2a990;
+  --accent: #f5b9a7;
   --danger: #d14343;
   --lilac: #f0e8ff;
   --mint: #eef7df;
@@ -47,8 +47,8 @@ body {
   font-family: "SUIT", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   color: var(--text);
   background:
-    radial-gradient(circle at top right, rgba(223, 117, 103, 0.11), transparent 28%),
-    radial-gradient(circle at top left, rgba(249, 229, 232, 0.72), transparent 30%),
+    radial-gradient(circle at top right, rgba(234, 143, 151, 0.12), transparent 28%),
+    radial-gradient(circle at top left, rgba(251, 230, 237, 0.78), transparent 30%),
     linear-gradient(180deg, #fffdfa 0%, var(--bg) 100%);
 }
 
@@ -128,9 +128,9 @@ a {
 }
 
 .auth-link-primary {
-  border-color: #ffd2c8;
-  background: #fff0eb;
-  color: #bb5d4d;
+  border-color: #ffd6df;
+  background: #fff2f5;
+  color: #bf6f7a;
 }
 
 .auth-avatar {
@@ -140,7 +140,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #f47d6d;
+  background: var(--primary);
   color: #fff;
   font-size: 12px;
   font-weight: 800;
@@ -183,7 +183,7 @@ a {
   padding: 24px;
   border-radius: var(--radius-2xl);
   background:
-    radial-gradient(circle at top right, rgba(249, 229, 232, 0.66), transparent 28%),
+    radial-gradient(circle at top right, rgba(251, 229, 236, 0.74), transparent 28%),
     linear-gradient(180deg, #fffdfc 0%, #fff7f4 100%);
   border: 1px solid var(--line);
   box-shadow: 0 12px 34px rgba(42, 29, 31, 0.045);
@@ -301,16 +301,16 @@ a {
   align-items: center;
   padding: 7px 12px;
   border-radius: 999px;
-  background: #fff4ef;
-  color: #bb6459;
+  background: #fff1f4;
+  color: #bf6f7a;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 
 .badge.dark {
-  background: #fff7f3;
-  color: #886361;
+  background: #fff6f7;
+  color: #956b73;
 }
 
 .h1 {
@@ -390,7 +390,7 @@ a {
   border-radius: 24px;
   overflow: hidden;
   border: 1px solid rgba(236, 223, 217, 0.95);
-  background: linear-gradient(180deg, #fffdfc 0%, #fff8f5 100%);
+  background: linear-gradient(180deg, #fffdfd 0%, #fff5f8 100%);
   box-shadow: 0 12px 28px rgba(42, 29, 31, 0.045);
 }
 
@@ -650,7 +650,7 @@ a {
   border: 1px solid rgba(236, 223, 217, 0.95);
   font-size: 11px;
   font-weight: 700;
-  color: var(--muted);
+  color: #9a7d84;
 }
 
 .product-tag {
@@ -658,8 +658,8 @@ a {
   align-items: center;
   padding: 6px 10px;
   border-radius: 999px;
-  background: #fff4ef;
-  color: #bc6559;
+  background: #fff1f4;
+  color: #bf6f7a;
   font-size: 11px;
   font-weight: 800;
 }
@@ -878,7 +878,7 @@ a {
 .button {
   background: var(--primary);
   color: #fff;
-  box-shadow: 0 12px 24px rgba(223, 117, 103, 0.22);
+  box-shadow: 0 12px 24px rgba(234, 143, 151, 0.24);
 }
 
 .button:hover {
