@@ -53,7 +53,11 @@
         </section>
 
         <section class="report-shell">
-          <section class="card stack">
+          <section class="card stack report-card report-card-main">
+            <div class="report-chip-row" aria-hidden="true">
+              <span class="report-chip">🐱 총평</span>
+              <span class="report-chip report-chip-soft">✦ 오늘의 무드</span>
+            </div>
             <div class="section-head">
               <div>
                 <span class="badge dark">오늘의 총평</span>
@@ -68,16 +72,25 @@
           </section>
 
           <aside class="summary-stack">
-            <section class="note-card">
-              <strong>행동 기준</strong>
+            <section class="note-card report-note report-note-guide">
+              <div class="report-note-head">
+                <span class="report-mini-badge">🐾</span>
+                <strong>행동 기준</strong>
+              </div>
               <p id="guideText"></p>
             </section>
-            <section class="note-card">
-              <strong>주의 포인트</strong>
+            <section class="note-card report-note report-note-caution">
+              <div class="report-note-head">
+                <span class="report-mini-badge">☾</span>
+                <strong>주의 포인트</strong>
+              </div>
               <p id="cautionText"></p>
             </section>
-            <section class="card stack">
-              <span class="badge dark">리포트 활용</span>
+            <section class="card stack report-card report-card-actions">
+              <div class="report-note-head">
+                <span class="report-mini-badge">✦</span>
+                <strong>리포트 활용</strong>
+              </div>
               <div class="button-row">
                 <button id="copySummary" class="button-secondary" type="button">핵심요약 복사</button>
                 <button id="downloadReport" class="button-secondary" type="button">텍스트 다운로드</button>
@@ -87,7 +100,11 @@
           </aside>
         </section>
 
-        <section class="card stack">
+        <section class="card stack report-card report-card-score">
+          <div class="report-chip-row" aria-hidden="true">
+            <span class="report-chip report-chip-soft">📈 영역별 점수</span>
+            <span class="report-chip">냥점수 보드</span>
+          </div>
           <div class="section-head">
             <div>
               <span class="badge dark">영역별 점수</span>
