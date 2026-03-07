@@ -315,6 +315,19 @@ a {
   color: #6e7681;
 }
 
+details {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  padding: 12px 14px;
+}
+
+summary {
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 @media (max-width: 480px) {
   .container {
     width: calc(100% - 20px);
