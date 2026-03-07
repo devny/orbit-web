@@ -1,18 +1,19 @@
 @import url("https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css");
 
 :root {
-  --bg: #f5f7fa;
+  --bg: #fbfaf5;
   --surface: #ffffff;
-  --surface-soft: #fafbfd;
+  --surface-soft: #fdfcf8;
   --surface-strong: #111827;
   --text: #0f1720;
-  --muted: #6b7684;
-  --muted-strong: #4b5563;
-  --line: #e7ebf0;
-  --line-strong: #d8dee7;
-  --primary: #0064ff;
-  --primary-strong: #0050cc;
+  --muted: #767264;
+  --muted-strong: #575245;
+  --line: #ece7da;
+  --line-strong: #ddd6c4;
+  --primary: #86b100;
+  --primary-strong: #6f9500;
   --positive: #0f9f6f;
+  --accent: #ff6b6b;
   --danger: #d14343;
   --radius-2xl: 24px;
   --radius-xl: 20px;
@@ -41,7 +42,8 @@ body {
   font-family: "SUIT", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   color: var(--text);
   background:
-    linear-gradient(180deg, #f8fafc 0%, var(--bg) 100%);
+    radial-gradient(circle at top right, rgba(134, 177, 0, 0.08), transparent 24%),
+    linear-gradient(180deg, #fffef9 0%, var(--bg) 100%);
 }
 
 a {
@@ -50,7 +52,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(0, 100, 255, 0.24);
+  outline: 3px solid rgba(134, 177, 0, 0.28);
   outline-offset: 2px;
 }
 
@@ -69,6 +71,7 @@ a {
   top: 0;
   z-index: 20;
   background: rgba(245, 247, 250, 0.88);
+  background: rgba(251, 250, 245, 0.9);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(231, 235, 240, 0.95);
 }
@@ -115,9 +118,9 @@ a {
 }
 
 .auth-link-primary {
-  border-color: #d5e4ff;
-  background: #eef4ff;
-  color: #1f5ecf;
+  border-color: #dce8b2;
+  background: #f4f9df;
+  color: #617f00;
 }
 
 .auth-avatar {
@@ -128,6 +131,7 @@ a {
   align-items: center;
   justify-content: center;
   background: #152033;
+  background: #6f9500;
   color: #fff;
   font-size: 12px;
   font-weight: 800;
@@ -159,6 +163,9 @@ a {
   padding: 28px;
   border-radius: var(--radius-2xl);
   background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+  background:
+    radial-gradient(circle at top right, rgba(255, 107, 107, 0.08), transparent 28%),
+    linear-gradient(180deg, #fffefb 0%, #fffdf8 100%);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-card);
 }
@@ -171,7 +178,7 @@ a {
   bottom: 0;
   width: 4px;
   border-radius: 24px 0 0 24px;
-  background: linear-gradient(180deg, #1d7dff 0%, #0050cc 100%);
+  background: linear-gradient(180deg, #a0c51f 0%, #6f9500 100%);
 }
 
 .hero-header,
@@ -213,16 +220,16 @@ a {
   align-items: center;
   padding: 7px 12px;
   border-radius: 999px;
-  background: #eef4ff;
-  color: #1f5ecf;
+  background: #f4f9df;
+  color: #617f00;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 
 .badge.dark {
-  background: #f1f4f7;
-  color: #344255;
+  background: #f8f3ea;
+  color: #72684d;
 }
 
 .h1 {
@@ -297,6 +304,14 @@ a {
   background: var(--surface-soft);
 }
 
+.metric-card:hover,
+.hero-meta-card:hover,
+.mini-item:hover,
+.card.tight:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(123, 132, 65, 0.08);
+}
+
 .hero-meta-card,
 .metric-card,
 .stat {
@@ -339,8 +354,8 @@ a {
 }
 
 .tab.active {
-  background: #111827;
-  border-color: #111827;
+  background: #6f9500;
+  border-color: #6f9500;
   color: #fff;
 }
 
@@ -370,7 +385,7 @@ a {
 
 .quote-change {
   margin-top: 7px;
-  color: var(--primary);
+  color: var(--accent);
   font-size: 14px;
   font-weight: 700;
 }
@@ -381,7 +396,7 @@ a {
   border-radius: 16px;
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(0, 100, 255, 0.06) 0%, rgba(0, 100, 255, 0.01) 100%),
+    linear-gradient(180deg, rgba(134, 177, 0, 0.08) 0%, rgba(134, 177, 0, 0.02) 100%),
     repeating-linear-gradient(
       to bottom,
       transparent 0,
@@ -459,8 +474,8 @@ a {
 }
 
 .button-secondary {
-  background: #f3f6fa;
-  color: #1f2a38;
+  background: #fbf7ee;
+  color: #4e483a;
   border: 1px solid var(--line);
 }
 
@@ -507,7 +522,7 @@ a {
   bottom: 0;
   z-index: 10;
   padding-top: 18px;
-  background: linear-gradient(180deg, rgba(245, 247, 250, 0) 0%, rgba(245, 247, 250, 0.98) 28%);
+  background: linear-gradient(180deg, rgba(251, 250, 245, 0) 0%, rgba(251, 250, 245, 0.98) 28%);
 }
 
 .input {
@@ -558,7 +573,7 @@ a {
 .progress > span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #4e90ff 0%, var(--primary) 100%);
+  background: linear-gradient(90deg, #c2de5f 0%, var(--primary) 100%);
 }
 
 .report-score {
@@ -587,7 +602,7 @@ a {
 .score-bar span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #7fb0ff 0%, #0064ff 100%);
+  background: linear-gradient(90deg, #c2de5f 0%, #86b100 100%);
 }
 
 .report-header,
