@@ -402,6 +402,23 @@
       var upsellMatch = document.getElementById("upsellMatch");
       var upsellMonth = document.getElementById("upsellMonth");
       var shareReport = document.getElementById("shareReport");
+      var downloadReport = document.getElementById("downloadReport");
+      var copySummary = document.getElementById("copySummary");
+      var reportText = [
+        "리포트운세 990",
+        "",
+        "총평",
+        report.summary,
+        "",
+        "행동 가이드",
+        report.guide,
+        "",
+        "주의 포인트",
+        report.caution,
+        "",
+        "상세 해설",
+        report.details,
+      ].join("\n");
       if (upsellMatch) {
         upsellMatch.addEventListener("click", function () {
           App.track("click_upsell", { type: "match-990", source: "report" });
@@ -424,6 +441,29 @@
             return;
           }
           window.prompt("아래 링크를 복사해 공유해 주세요.", url);
+        });
+      }
+      if (downloadReport) {
+        downloadReport.addEventListener("click", function () {
+          App.track("click_download_report", { orderId: order.id });
+          var blob = new Blob([reportText], { type: "text/plain;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var anchor = document.createElement("a");
+          anchor.href = url;
+          anchor.download = "report-" + order.id + ".txt";
+          anchor.click();
+          URL.revokeObjectURL(url);
+        });
+      }
+      if (copySummary) {
+        copySummary.addEventListener("click", function () {
+          var summaryText = "총평: " + report.summary;
+          App.track("click_copy_report", { orderId: order.id });
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summaryText);
+            return;
+          }
+          window.prompt("아래 텍스트를 복사해 주세요.", summaryText);
         });
       }
 

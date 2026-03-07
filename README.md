@@ -44,3 +44,5 @@ python3 -m http.server 4173
 - `scroll_depth_report`
 - `click_upsell`
 - `click_share`
+- `click_copy_report`
+- `click_download_report`
