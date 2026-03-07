@@ -254,6 +254,17 @@
       return this.products[productId] || this.products["today-990"];
     },
 
+    syncProductTabs: function (productId) {
+      var tabs = document.querySelectorAll(".product-tab");
+      if (!tabs || !tabs.length) {
+        return;
+      }
+      tabs.forEach(function (tab) {
+        var active = (tab.dataset.productId || "") === (productId || "today-990");
+        tab.classList.toggle("product-tab-active", active);
+      });
+    },
+
     formatPrice: function (value) {
       return Number(value || 0).toLocaleString("ko-KR") + "원";
     },
@@ -532,6 +543,7 @@
         this.clearOrder();
       }
       this.track("view_landing", { page: "landing" });
+      this.syncProductTabs("today-990");
 
       var recentOrder = this.loadOrder();
       var resumeCard = document.getElementById("resumeCard");
@@ -592,6 +604,7 @@
       }
 
       this.track("start_input", { productId: product.id });
+      this.syncProductTabs(product.id);
 
       if (productName) {
         productName.textContent = product.name;
@@ -678,6 +691,7 @@
       }
 
       this.track("view_checkout", { orderId: order.id, productId: order.productId });
+      this.syncProductTabs(order.productId);
 
       var orderIdEl = document.getElementById("checkoutOrderId");
       var productEl = document.getElementById("checkoutProduct");
@@ -783,6 +797,7 @@
       if (sample) {
         this.track("view_report", { mode: "sample" });
         this.track("view_disclaimer", { mode: "sample" });
+        this.syncProductTabs("today-990");
         if (orderMeta) {
           orderMeta.textContent = "샘플 리포트";
         }
@@ -813,6 +828,7 @@
 
       this.track("view_report", { mode: "paid", orderId: order.id, productId: order.productId });
       this.track("view_disclaimer", { mode: "paid", orderId: order.id });
+      this.syncProductTabs(order.productId);
 
       if (orderMeta) {
         orderMeta.textContent = order.id + " · " + order.productName;

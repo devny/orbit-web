@@ -10,7 +10,9 @@
     <div class="app">
       <header class="topbar">
         <div class="topbar-inner">
-          <a href="index.html" class="brand">냥사주 990</a>
+          <a href="index.html" class="brand brand-mark" aria-label="냥사주 990 홈">
+            <img src="assets/illustrations/nyangsaju-wordmark.svg" alt="냥사주 990" />
+          </a>
           <div id="authActions" class="auth-actions"></div>
         </div>
       </header>
@@ -23,6 +25,12 @@
               <span class="badge">정보 입력</span>
             </div>
             <div class="hero-state">1분 이내</div>
+          </div>
+          <img class="hero-mini-mark" src="assets/illustrations/nyangsaju-wordmark.svg" alt="냥사주 990" />
+          <div class="hero-doodle-row" aria-hidden="true">
+            <span class="mini-doodle">🐾</span>
+            <span class="mini-doodle">✦</span>
+            <span class="mini-doodle">☾</span>
           </div>
           <div class="hero-bubble">고양이 점술사가 볼 수 있게 필요한 정보만 받는 가벼운 시작</div>
           <h1 class="h1">복잡한 선택 없이<br />바로 냥사주 준비를 시작합니다</h1>
@@ -113,6 +121,21 @@
             </section>
           </aside>
         </section>
+
+        <nav class="sticky-product-tabs" aria-label="상품 빠른 선택">
+          <a class="product-tab" data-product-id="today-990" href="order.html?product=today-990">
+            <span>오늘의 냥사주</span>
+            <strong>990원</strong>
+          </a>
+          <a class="product-tab" data-product-id="match-990" href="order.html?product=match-990">
+            <span>냥궁합</span>
+            <strong>990원</strong>
+          </a>
+          <a class="product-tab" data-product-id="month-1900" href="order.html?product=month-1900">
+            <span>월간 냥리포트</span>
+            <strong>1,900원</strong>
+          </a>
+        </nav>
 
         <footer class="footer-links">
           <a href="policy/terms.html">이용약관</a>
