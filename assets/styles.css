@@ -593,6 +593,12 @@ a {
   gap: 14px;
 }
 
+.report-shell {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 14px;
+}
+
 .summary-stack {
   display: grid;
   gap: 12px;
@@ -623,6 +629,20 @@ a {
   margin-top: 4px;
   font-size: 13px;
   color: var(--muted);
+}
+
+.journal-card {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #fffefb 0%, #fff 100%);
+}
+
+.journal-card strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  letter-spacing: -0.03em;
 }
 
 .quote-card {
@@ -988,6 +1008,7 @@ input[type="radio"] {
   .product-shelf,
   .sample-panel,
   .form-shell,
+  .report-shell,
   .hero-meta,
   .metric-grid,
   .trust,

@@ -17,143 +17,82 @@
 
       <main class="container stack">
         <section class="hero report-header">
-          <div class="progress"><span style="width: 100%"></span></div>
           <div class="hero-header">
             <div>
-              <div class="hero-code">ANALYSIS DETAIL</div>
-              <h1 id="reportTitle" class="h1" style="font-size:clamp(30px, 6vw, 44px)">오늘의 리포트</h1>
+              <div class="hero-code">REPORT VIEW</div>
+              <span class="badge">리포트 준비 완료</span>
             </div>
-            <span class="badge">리포트 준비 완료</span>
+            <div class="hero-state">바로 읽기</div>
           </div>
+          <h1 id="reportTitle" class="h1" style="font-size:clamp(30px, 6vw, 44px)">오늘의 리포트</h1>
           <p id="orderMeta" class="hint">주문 정보를 불러오는 중</p>
-          <div class="hero-meta">
-            <div class="hero-meta-card">
-              <span>해석 형식</span>
-              <strong>카드형 정리</strong>
-            </div>
-            <div class="hero-meta-card">
-              <span>행동 제안</span>
-              <strong>바로 적용 가능</strong>
-            </div>
-            <div class="hero-meta-card">
-              <span>문장 원칙</span>
-              <strong>자극보다 납득</strong>
-            </div>
-          </div>
         </section>
 
-        <section class="editorial-grid">
-          <article class="editorial-card">
-            <span class="eyebrow">TODAY NOTE</span>
-            <h3>오늘의 기분과 흐름을 먼저 가볍게 읽고, 필요한 부분만 깊게 봅니다.</h3>
-            <p>작은 메모를 펼쳐보듯 순서대로 읽을 수 있도록 리포트를 나눠 두었습니다.</p>
-          </article>
-          <article class="editorial-card">
-            <span class="eyebrow">ACTION TIP</span>
-            <h3>결론보다 오늘 당장 적용할 한 문장을 가져가는 데 집중합니다.</h3>
-            <p>읽고 끝나는 운세가 아니라, 하루의 리듬을 정리하는 가이드로 보이게 구성했습니다.</p>
-          </article>
-        </section>
-
-        <section class="report-grid">
-          <section class="card report-summary">
-            <span class="badge dark">핵심 총평</span>
-            <div class="report-figure">
-              01
-              <small>요약 우선 노출</small>
-            </div>
-            <h2 class="h2" id="summaryText">총평을 불러오는 중입니다.</h2>
-            <p class="p">가장 먼저 읽어야 할 해석을 상단에 고정하고, 아래 카드에서 근거와 행동 방향을 순서대로 확인합니다.</p>
-          </section>
-
+        <section class="report-shell">
           <section class="card stack">
-            <span class="badge dark">오늘의 인사이트</span>
-            <div class="mini-feed">
-              <div class="mini-item">
-                <strong>행동 기준</strong>
-                <div id="guideText" class="hint"></div>
-              </div>
-              <div class="mini-item">
-                <strong>주의 포인트</strong>
-                <div id="cautionText" class="hint"></div>
+            <div class="section-head">
+              <div>
+                <span class="badge dark">오늘의 총평</span>
+                <h2 class="h2" id="summaryText">총평을 불러오는 중입니다.</h2>
               </div>
             </div>
+            <div class="divider"></div>
+            <div class="journal-card">
+              <strong>상세 해설</strong>
+              <p id="detailText" class="p"></p>
+            </div>
           </section>
+
+          <aside class="summary-stack">
+            <section class="note-card">
+              <strong>행동 기준</strong>
+              <p id="guideText"></p>
+            </section>
+            <section class="note-card">
+              <strong>주의 포인트</strong>
+              <p id="cautionText"></p>
+            </section>
+            <section class="card stack">
+              <span class="badge dark">리포트 활용</span>
+              <div class="button-row">
+                <button id="copySummary" class="button-secondary" type="button">핵심요약 복사</button>
+                <button id="downloadReport" class="button-secondary" type="button">텍스트 다운로드</button>
+                <button id="shareReport" class="button-secondary" type="button">공유하기</button>
+              </div>
+            </section>
+          </aside>
         </section>
 
         <section class="card stack">
           <div class="section-head">
             <div>
               <span class="badge dark">영역별 점수</span>
-              <h2 class="h2">영역별 강도</h2>
+              <h2 class="h2">오늘의 흐름 강도</h2>
             </div>
           </div>
           <div id="scoreRows" class="report-score"></div>
         </section>
 
-        <section class="analysis-grid">
-          <section class="card stack">
-            <div class="section-head">
-              <div>
-                <span class="badge dark">상세 해설</span>
-                <h2 class="h2">리포트 본문</h2>
-              </div>
-            </div>
-            <p id="detailText" class="p"></p>
-          </section>
-
-          <section class="card stack">
-            <div class="section-head">
-              <div>
-                <span class="badge dark">액션</span>
-              <h2 class="h2">리포트 저장 및 공유</h2>
-              </div>
-            </div>
-            <div class="button-row">
-              <button id="copySummary" class="button-secondary" type="button">핵심요약 복사</button>
-              <button id="downloadReport" class="button-secondary" type="button">텍스트 다운로드</button>
-              <button id="shareReport" class="button-secondary" type="button">공유하기</button>
+        <section class="sample-panel">
+          <section class="sample-card">
+            <span class="badge dark">다음으로 보기</span>
+            <h3>다른 리포트도<br />바로 이어서 확인</h3>
+            <div class="button-row" style="margin-top:14px">
+              <a id="upsellMatch" class="button-secondary" style="display:flex;align-items:center;justify-content:center" href="order.html?product=match-990">궁합 리포트 990원</a>
+              <a id="upsellMonth" class="button-secondary" style="display:flex;align-items:center;justify-content:center" href="order.html?product=month-1900">월간 리포트 1,900원</a>
+              <a class="button" style="display:flex;align-items:center;justify-content:center" href="index.html?reset=1">처음부터 다시 시작</a>
             </div>
           </section>
-        </section>
-
-        <section class="card stack">
-          <div class="split-head">
-            <div>
-              <span class="badge dark">추가 상품</span>
-              <h2 class="h2">다음 분석 보기</h2>
-            </div>
-          </div>
-          <div class="metric-grid">
-            <a id="upsellMatch" class="metric-card" href="order.html?product=match-990">
-              <span>궁합 리포트</span>
-              <strong>990원</strong>
-            </a>
-            <a id="upsellMonth" class="metric-card" href="order.html?product=month-1900">
-              <span>월간 리포트</span>
-              <strong>1,900원</strong>
-            </a>
-            <a class="metric-card" href="index.html?reset=1">
-              <span>새로 시작</span>
-              <strong>홈으로 이동</strong>
-            </a>
-          </div>
+          <section class="sample-card">
+            <span class="badge dark">최근 리포트</span>
+            <ul id="recentReports" class="list"></ul>
+          </section>
         </section>
 
         <section class="card stack">
           <div class="section-head">
             <div>
-              <span class="badge dark">최근 리포트</span>
-              <h2 class="h2">열람 기록</h2>
-            </div>
-          </div>
-          <ul id="recentReports" class="list"></ul>
-        </section>
-
-        <section class="card stack">
-          <div class="section-head">
-            <div>
-              <span class="badge dark">서비스 고지</span>
+              <span class="badge dark">안내</span>
               <h2 class="h2">참고용 리포트</h2>
             </div>
           </div>
