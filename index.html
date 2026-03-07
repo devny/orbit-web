@@ -10,13 +10,15 @@
     <div class="app">
       <header class="topbar">
         <div class="topbar-inner">
-          <a href="/" class="brand">냥사주 990</a>
+          <a href="/" class="brand brand-mark" aria-label="냥사주 990 홈">
+            <img src="assets/illustrations/nyangsaju-wordmark.svg" alt="냥사주 990" />
+          </a>
           <div id="authActions" class="auth-actions"></div>
         </div>
       </header>
 
-      <main class="container stack">
-        <section class="hero hero-mobile stack">
+      <main class="container landing-stack">
+        <section class="hero hero-mobile hero-cat stack">
           <div class="hero-header">
             <div>
               <div class="hero-code">CAT FORTUNE CLUB</div>
@@ -25,51 +27,19 @@
             <div class="hero-state">즉시 열람</div>
           </div>
 
+          <img class="hero-wordmark" src="assets/illustrations/nyangsaju-wordmark.svg" alt="냥사주 990 손글씨 워드마크" />
           <div class="hero-bubble">말랑한 고양이 점술사가 오늘의 기분과 흐름을 대신 읽어주는 리포트</div>
-          <h1 class="h1">990원으로 보는<br />고양이 사주 리포트</h1>
-          <p class="p">생년월일만 입력하면 고양이 컨셉의 카드형 결과를 결제 후 바로 확인할 수 있습니다.</p>
+          <h1 class="h1">일러스트처럼 귀엽고<br />결과는 빠르게 보는 냥사주</h1>
+          <p class="p">생년월일만 입력하면 990원으로 카드형 결과를 바로 확인할 수 있습니다.</p>
 
           <div class="hero-price">
             <span class="price-main">990원</span>
             <span class="price-sub">오늘의 냥사주</span>
           </div>
 
-          <div class="hero-caption">냥사주 · 냥궁합 · 월간 냥리포트까지 같은 흐름으로 빠르게 확인</div>
-
-          <figure class="hero-illustration">
+          <figure class="hero-illustration hero-illustration-large">
             <img src="assets/illustrations/fortune-hero.svg" alt="고양이 점술사와 카드형 리포트를 보여주는 일러스트" />
           </figure>
-
-          <div class="proof-strip proof-strip-pastel" aria-label="핵심 정보">
-            <div class="proof-item">
-              <strong>100만+</strong>
-              <span>누적 이용 기준</span>
-            </div>
-            <div class="proof-item">
-              <strong>1분 입력</strong>
-              <span>생년월일만으로 시작</span>
-            </div>
-            <div class="proof-item">
-              <strong>바로 결과</strong>
-              <span>결제 후 즉시 열람</span>
-            </div>
-          </div>
-
-          <div class="button-row">
-            <a
-              id="startToday"
-              class="button"
-              data-product-id="today-990"
-              href="order.html?product=today-990"
-              >오늘의 냥사주 시작</a
-            >
-            <a
-              id="sampleReport"
-              class="button-secondary"
-              href="report.html?sample=1"
-              >고양이 리포트 샘플 보기</a
-            >
-          </div>
         </section>
 
         <section id="resumeCard" class="card stack" style="display: none">
@@ -89,89 +59,74 @@
           >
         </section>
 
-        <section class="card stack card-shop">
-          <div class="section-head">
-            <div>
-              <span class="badge dark">상품 선택</span>
-              <h2 class="h2">원하는 것만 바로 선택</h2>
+        <section class="story-card story-card-intro">
+          <span class="story-index">01</span>
+          <div class="stack">
+            <span class="badge dark">왜 냥사주?</span>
+            <h2 class="h2">무섭게 말하지 않고,<br />귀엽게 정리해서 보여줍니다</h2>
+            <p class="p">저가 운세 사이트처럼 빠르게 시작할 수 있지만, 결과는 고양이 캐릭터가 설명해주는 카드형 리포트로 읽히게 구성했습니다.</p>
+          </div>
+        </section>
+
+        <section class="story-card story-card-proof">
+          <span class="story-index">02</span>
+          <div class="stack">
+            <span class="badge dark">빠른 흐름</span>
+            <h2 class="h2">입력 1분, 결제 직후,<br />바로 결과 확인</h2>
+            <div class="proof-strip proof-strip-pastel" aria-label="핵심 정보">
+              <div class="proof-item">
+                <strong>100만+</strong>
+                <span>누적 이용 기준</span>
+              </div>
+              <div class="proof-item">
+                <strong>1분 입력</strong>
+                <span>생년월일만으로 시작</span>
+              </div>
+              <div class="proof-item">
+                <strong>즉시 열람</strong>
+                <span>결제 후 바로 확인</span>
+              </div>
             </div>
           </div>
-          <div class="product-shelf product-shelf-mobile">
-            <article class="product-tile">
-              <div class="product-head">
-                <span class="product-tag">BEST</span>
-                <span class="product-chip">즉시 확인</span>
-              </div>
-              <h3>오늘의 냥사주 리포트</h3>
-              <p>고양이 점술사가 오늘의 분위기와 감정선을 가장 빠르게 확인</p>
-              <div class="product-meta">
-                <strong>990원</strong>
-                <span>오늘 바로 확인</span>
-              </div>
-              <a
-                class="button"
-                data-product-id="today-990"
-                style="display:flex;align-items:center;justify-content:center;margin-top:14px"
-                href="order.html?product=today-990"
-                >오늘의 냥사주 시작</a
-              >
-            </article>
-            <article class="product-tile">
-              <div class="product-head">
-                <span class="product-tag">RELATION</span>
-                <span class="product-chip">관계 중심</span>
-              </div>
-              <h3>냥궁합 리포트</h3>
-              <p>고양이 점술사가 상대와의 흐름과 대화 포인트를 짧게 확인</p>
-              <div class="product-meta">
-                <strong>990원</strong>
-                <span>관계 흐름 중심</span>
-              </div>
-              <a
-                class="button-secondary"
-                data-product-id="match-990"
-                style="display:flex;align-items:center;justify-content:center;margin-top:14px"
-                href="order.html?product=match-990"
-                >냥궁합 리포트 보기</a
-              >
-            </article>
-            <article class="product-tile">
-              <div class="product-head">
-                <span class="product-tag">MONTHLY</span>
-                <span class="product-chip">한 달 정리</span>
-              </div>
-              <h3>월간 냥리포트</h3>
-              <p>한 달 흐름을 길게 보고 싶을 때 고양이 점술사가 정리해주는 확장 상품</p>
-              <div class="product-meta">
-                <strong>1,900원</strong>
-                <span>한 달 흐름 정리</span>
-              </div>
-              <a
-                class="button-secondary"
-                data-product-id="month-1900"
-                style="display:flex;align-items:center;justify-content:center;margin-top:14px"
-                href="order.html?product=month-1900"
-                >월간 냥리포트 보기</a
-              >
-            </article>
+        </section>
+
+        <section class="story-card story-card-report">
+          <span class="story-index">03</span>
+          <div class="stack">
+            <span class="badge dark">보는 재미</span>
+            <h2 class="h2">총평, 점수, 가이드를<br />한 장씩 넘기듯 읽습니다</h2>
+            <p class="p">결과 화면은 텍스트 뭉치 대신 요약 카드, 영역 점수, 행동 가이드 순서로 보여줘서 모바일에서 더 가볍게 읽힙니다.</p>
+            <a
+              id="sampleReport"
+              class="button-secondary"
+              style="display:flex;align-items:center;justify-content:center"
+              href="report.html?sample=1"
+              >샘플 리포트 보기</a
+            >
           </div>
         </section>
 
-        <section class="note-card">
+        <section class="note-card note-compact">
           <strong>냥집사 안내</strong>
-          <p>생년월일만 입력해도 주문할 수 있으며, 결제 후 고양이 컨셉의 결과 페이지로 바로 이동합니다.</p>
+          <p>생년월일만 입력해도 주문할 수 있으며, 리포트는 엔터테인먼트 및 참고용 콘텐츠입니다.</p>
         </section>
 
-        <section class="sticky-cta sticky-cta-mobile">
-          <a
-            class="button"
-            data-product-id="today-990"
-            href="order.html?product=today-990"
-            >오늘의 냥사주 990원으로 시작</a
-          >
-        </section>
+        <nav class="sticky-product-tabs" aria-label="상품 빠른 선택">
+          <a class="product-tab product-tab-active" data-product-id="today-990" href="order.html?product=today-990">
+            <span>오늘의 냥사주</span>
+            <strong>990원</strong>
+          </a>
+          <a class="product-tab" data-product-id="match-990" href="order.html?product=match-990">
+            <span>냥궁합</span>
+            <strong>990원</strong>
+          </a>
+          <a class="product-tab" data-product-id="month-1900" href="order.html?product=month-1900">
+            <span>월간 냥리포트</span>
+            <strong>1,900원</strong>
+          </a>
+        </nav>
 
-        <footer class="footer-links">
+        <footer class="footer-links footer-safe-space">
           <a href="policy/terms.html">이용약관</a>
           <a href="policy/privacy.html">개인정보처리방침</a>
           <a href="policy/refund.html">환불정책</a>

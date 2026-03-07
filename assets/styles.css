@@ -96,6 +96,21 @@ a {
   letter-spacing: -0.04em;
 }
 
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-mark::after {
+  content: none;
+}
+
+.brand-mark img {
+  display: block;
+  width: 132px;
+  height: auto;
+}
+
 .brand::after {
   content: ".";
   color: var(--primary);
@@ -167,6 +182,12 @@ a {
   gap: 14px;
 }
 
+.landing-stack {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 156px;
+}
+
 .hero-layout {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -188,6 +209,10 @@ a {
   border: 1px solid var(--line);
   box-shadow: 0 12px 34px rgba(42, 29, 31, 0.045);
   overflow: hidden;
+}
+
+.hero-cat {
+  gap: 12px;
 }
 
 .hero::before {
@@ -322,6 +347,13 @@ a {
   font-weight: 700;
 }
 
+.hero-wordmark {
+  display: block;
+  width: min(220px, 62vw);
+  height: auto;
+  margin-top: 2px;
+}
+
 .h2 {
   margin: 0;
   font-family: "Gowun Batang", serif;
@@ -398,6 +430,10 @@ a {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.hero-illustration-large {
+  margin-top: 6px;
 }
 
 .hero-board {
@@ -505,6 +541,10 @@ a {
   font-size: 13px;
   line-height: 1.6;
   color: var(--muted-strong);
+}
+
+.note-compact {
+  margin-top: -2px;
 }
 
 .hero-meta-card,
@@ -906,6 +946,99 @@ a {
   gap: 10px;
 }
 
+.story-card {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 22px 20px 20px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 10px 24px rgba(42, 29, 31, 0.04);
+}
+
+.story-card-intro {
+  background:
+    radial-gradient(circle at top right, rgba(255, 236, 242, 0.84), transparent 35%),
+    linear-gradient(180deg, #fffdfd 0%, #fff7f8 100%);
+}
+
+.story-card-proof {
+  background:
+    radial-gradient(circle at top right, rgba(244, 251, 239, 0.88), transparent 36%),
+    linear-gradient(180deg, #fffefd 0%, #fffaf7 100%);
+}
+
+.story-card-report {
+  background:
+    radial-gradient(circle at top right, rgba(246, 241, 255, 0.92), transparent 36%),
+    linear-gradient(180deg, #fffdfd 0%, #fff8fb 100%);
+}
+
+.story-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(236, 223, 217, 0.95);
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.sticky-product-tabs {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border-radius: 24px;
+  background: rgba(252, 247, 244, 0.94);
+  border: 1px solid rgba(236, 223, 217, 0.96);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 32px rgba(87, 53, 50, 0.12);
+}
+
+.product-tab {
+  display: grid;
+  gap: 4px;
+  min-height: 68px;
+  padding: 11px 10px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.82);
+  text-align: center;
+}
+
+.product-tab span {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.product-tab strong {
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.product-tab-active {
+  background: linear-gradient(180deg, #fff1f4 0%, #fff9fa 100%);
+  border-color: rgba(234, 143, 151, 0.28);
+}
+
+.footer-safe-space {
+  padding-bottom: 6px;
+}
+
 .social-button {
   width: 100%;
   min-height: 56px;
@@ -1139,7 +1272,7 @@ input[type="radio"] {
   }
 
   .container {
-    padding-bottom: 112px;
+    padding-bottom: 156px;
   }
 
   .hero,
@@ -1160,6 +1293,10 @@ input[type="radio"] {
 
   .brand {
     font-size: 16px;
+  }
+
+  .brand-mark img {
+    width: 118px;
   }
 
   .hero-mobile {
@@ -1234,6 +1371,11 @@ input[type="radio"] {
     border-radius: 20px;
   }
 
+  .story-card {
+    padding: 20px 16px 18px;
+    border-radius: 20px;
+  }
+
   .product-tile {
     padding: 15px;
   }
@@ -1258,19 +1400,24 @@ input[type="radio"] {
     border-radius: 18px;
   }
 
-  .sticky-cta-mobile {
-    position: fixed;
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    z-index: 30;
-    margin: 0;
-    padding: 10px;
-    border-radius: 18px;
-    background: rgba(252, 247, 244, 0.92);
-    border: 1px solid rgba(236, 223, 217, 0.95);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 16px 28px rgba(87, 53, 50, 0.1);
+  .sticky-product-tabs {
+    gap: 6px;
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  .product-tab {
+    min-height: 64px;
+    padding: 10px 8px;
+    border-radius: 16px;
+  }
+
+  .product-tab span {
+    font-size: 10px;
+  }
+
+  .product-tab strong {
+    font-size: 13px;
   }
 
   .auth-actions,
