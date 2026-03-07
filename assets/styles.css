@@ -827,6 +827,22 @@ a {
   background: linear-gradient(180deg, #fffefb 0%, #fff4ef 100%);
 }
 
+.selection-card-rose {
+  background: linear-gradient(180deg, #fff8fa 0%, #fffdfd 100%);
+}
+
+.selection-card-peach {
+  background: linear-gradient(180deg, #fff7f0 0%, #fffdfd 100%);
+}
+
+.selection-card-mint {
+  background: linear-gradient(180deg, #f7fbf1 0%, #fffdfd 100%);
+}
+
+.selection-card-lilac {
+  background: linear-gradient(180deg, #faf7ff 0%, #fffdfd 100%);
+}
+
 .selection-card strong {
   display: block;
   font-size: 15px;
@@ -1246,6 +1262,35 @@ a {
   color: var(--text);
 }
 
+.input:focus,
+.input:focus-visible {
+  border-color: rgba(234, 143, 151, 0.48);
+  box-shadow: 0 0 0 4px rgba(234, 143, 151, 0.1);
+  outline: none;
+}
+
+.field-card {
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
+
+.field-card-rose {
+  background: linear-gradient(180deg, #fff8fa 0%, #fffdfd 100%);
+}
+
+.field-card-peach {
+  background: linear-gradient(180deg, #fff7f0 0%, #fffdfd 100%);
+}
+
+.field-card-mint {
+  background: linear-gradient(180deg, #f7fbf1 0%, #fffdfd 100%);
+}
+
+.field-card-lilac {
+  background: linear-gradient(180deg, #faf7ff 0%, #fffdfd 100%);
+}
+
 .label {
   display: block;
   margin-bottom: 8px;
@@ -1296,6 +1341,10 @@ a {
   grid-template-columns: 72px 1fr 38px;
   gap: 10px;
   align-items: center;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(236, 223, 217, 0.95);
+  background: rgba(255, 255, 255, 0.8);
 }
 
 .score-row strong {
@@ -1306,7 +1355,7 @@ a {
   height: 10px;
   border-radius: 999px;
   overflow: hidden;
-  background: #ecf1f5;
+  background: #f2e8eb;
 }
 
 .score-bar span {
@@ -1364,6 +1413,17 @@ a {
   margin-top: 2px;
   font-size: 12px;
   color: var(--muted);
+}
+
+#recentReports.list {
+  gap: 10px;
+}
+
+#recentReports.list li {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(236, 223, 217, 0.95);
+  background: rgba(255, 255, 255, 0.72);
 }
 
 details {
