@@ -17,82 +17,239 @@
 
       <main class="container stack">
         <section class="hero">
-          <span class="badge">입력 1분 · 결제 후 즉시 결과</span>
-          <h1 class="h1">오늘의 운세,<br />990원 리포트로 간단하게</h1>
-          <p class="p">자극적인 예언보다 읽고 납득되는 해석을 제공합니다.</p>
-          <div class="price">
+          <div class="hero-header">
+            <div>
+              <div class="hero-code">REPORT 990</div>
+              <span class="badge">오늘 확인 가능</span>
+            </div>
+            <div class="hero-state">즉시 열람</div>
+          </div>
+
+          <h1 class="h1">990원 운세를<br />금융 리포트처럼 읽는 방식</h1>
+          <p class="p">
+            토스증권식 신뢰 위계로 재구성한 운세 상세 페이지입니다. 가격보다 먼저 핵심 해석, 신뢰 지표,
+            읽는 구조를 보여줍니다.
+          </p>
+
+          <div class="hero-price">
             <span class="price-main">990원</span>
             <span class="price-sub">오늘의 사주 리포트</span>
           </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-card">
+              <span>입력 시간</span>
+              <strong>1분 이내</strong>
+            </div>
+            <div class="hero-meta-card">
+              <span>리포트 구성</span>
+              <strong>5개 분석 카드</strong>
+            </div>
+            <div class="hero-meta-card">
+              <span>결과 제공</span>
+              <strong>결제 직후</strong>
+            </div>
+          </div>
         </section>
+
+        <div class="tab-strip" aria-label="상품 섹션">
+          <span class="tab active">상품 개요</span>
+          <span class="tab">핵심 지표</span>
+          <span class="tab">리포트 방식</span>
+          <span class="tab">상품 비교</span>
+          <span class="tab">FAQ</span>
+        </div>
 
         <section id="resumeCard" class="card stack" style="display: none">
-          <h2 class="h2">최근 주문 이어보기</h2>
+          <div class="section-head">
+            <div>
+              <span class="badge dark">최근 주문</span>
+              <h2 class="h2">이전 진행 상태가 저장되어 있습니다</h2>
+            </div>
+          </div>
           <p id="resumeText" class="p"></p>
-          <a id="resumeAction" class="button" style="display:flex;align-items:center;justify-content:center" href="checkout.html">이어서 진행하기</a>
+          <a
+            id="resumeAction"
+            class="button"
+            style="display:flex;align-items:center;justify-content:center"
+            href="checkout.html"
+            >이어서 진행하기</a
+          >
         </section>
 
-        <section class="card">
-          <h2 class="h2">리포트 구성</h2>
-          <ul class="list">
-            <li><span class="dot"></span><span>한눈에 보는 오늘의 총평</span></li>
-            <li><span class="dot"></span><span>연애/금전/직장/관계 점수 카드</span></li>
-            <li><span class="dot"></span><span>행동 가이드와 주의 포인트</span></li>
-          </ul>
+        <section class="card quote-card">
+          <div class="quote-top">
+            <div>
+              <span class="badge dark">핵심 상품</span>
+              <h2 class="h2">오늘의 사주 리포트</h2>
+              <div class="quote-change">빠른 확인보다 읽는 신뢰를 우선한 구조</div>
+            </div>
+            <div class="quote-value">990원</div>
+          </div>
+
+          <div class="sparkline" aria-hidden="true">
+            <svg viewBox="0 0 100 40" preserveAspectRatio="none">
+              <path
+                d="M0 28 C10 26, 18 18, 25 20 S40 30, 48 24 S62 12, 70 16 S86 25, 100 10"
+                fill="none"
+                stroke="#0057ff"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              ></path>
+            </svg>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric-card">
+              <span>총평 우선 노출</span>
+              <strong>1st 카드</strong>
+            </div>
+            <div class="metric-card">
+              <span>영역 점수</span>
+              <strong>4개 카테고리</strong>
+            </div>
+            <div class="metric-card">
+              <span>행동 제안</span>
+              <strong>즉시 실행 문장</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="analysis-grid">
+          <section class="card stack">
+            <div class="section-head">
+              <div>
+                <span class="badge dark">리포트 방식</span>
+                <h2 class="h2">과장 카피 대신 근거형 해석</h2>
+              </div>
+            </div>
+            <ul class="list">
+              <li><span class="dot"></span><span>첫 화면에서 총평과 핵심 점수를 먼저 보여줍니다.</span></li>
+              <li><span class="dot"></span><span>불안 조장형 문장을 배제하고 행동 가이드 중심으로 정리합니다.</span></li>
+              <li><span class="dot"></span><span>상세 해설은 아래로 분리해 읽기 흐름을 무너뜨리지 않습니다.</span></li>
+            </ul>
+          </section>
+
+          <section class="card stack">
+            <div class="section-head">
+              <div>
+                <span class="badge dark">신뢰 지표</span>
+                <h2 class="h2">운영 기준</h2>
+              </div>
+            </div>
+            <div class="mini-feed">
+              <div class="mini-item">
+                <strong>1,200,000+</strong>
+                <div class="hint">누적 리포트 제공</div>
+              </div>
+              <div class="mini-item">
+                <strong>4.7 / 5.0</strong>
+                <div class="hint">사용자 평균 만족도</div>
+              </div>
+              <div class="mini-item">
+                <strong>24시간 내</strong>
+                <div class="hint">고객 문의 응답 SLA</div>
+              </div>
+            </div>
+          </section>
         </section>
 
         <section class="card stack">
-          <h2 class="h2">상품 선택</h2>
-          <div class="card" style="padding: 14px">
-            <strong>오늘의 사주 리포트</strong>
-            <p class="hint">입력 1분 · 즉시 확인 · 990원</p>
-            <a class="button" data-product-id="today-990" style="display:flex;align-items:center;justify-content:center;margin-top:10px" href="order.html?product=today-990">오늘의 운세 시작</a>
+          <div class="split-head">
+            <div>
+              <span class="badge dark">상품 비교</span>
+              <h2 class="h2">상품은 적게, 판단은 쉽게</h2>
+            </div>
+            <a id="sampleReport" class="top-link" href="report.html?sample=1">샘플 리포트 보기</a>
           </div>
-          <div class="card" style="padding: 14px">
-            <strong>궁합 리포트</strong>
-            <p class="hint">관계 흐름/소통 포인트 · 990원</p>
-            <a class="button-secondary" data-product-id="match-990" style="display:flex;align-items:center;justify-content:center;margin-top:10px" href="order.html?product=match-990">궁합 리포트 보기</a>
-          </div>
-          <div class="card" style="padding: 14px">
-            <strong>월간 리포트</strong>
-            <p class="hint">한 달 흐름 요약 · 1,900원</p>
-            <a class="button-secondary" data-product-id="month-1900" style="display:flex;align-items:center;justify-content:center;margin-top:10px" href="order.html?product=month-1900">월간 리포트 보기</a>
+
+          <div class="stack">
+            <div class="card tight">
+              <div class="split-head">
+                <div>
+                  <div class="h3">오늘의 사주 리포트</div>
+                  <div class="hint">입력 1분 · 즉시 확인 · 대표 상품</div>
+                </div>
+                <div class="quote-value" style="font-size:28px">990원</div>
+              </div>
+              <p class="p">가장 빠르게 구매 전환이 일어나는 대표 상품입니다. 오늘의 흐름, 점수, 행동 가이드를 즉시 확인합니다.</p>
+              <a
+                class="button"
+                data-product-id="today-990"
+                style="display:flex;align-items:center;justify-content:center;margin-top:14px"
+                href="order.html?product=today-990"
+                >오늘의 운세 시작</a
+              >
+            </div>
+
+            <div class="card tight">
+              <div class="split-head">
+                <div>
+                  <div class="h3">궁합 리포트</div>
+                  <div class="hint">관계/소통 중심 해석</div>
+                </div>
+                <div class="quote-value" style="font-size:28px">990원</div>
+              </div>
+              <p class="p">관계 흐름, 대화 포인트, 감정 충돌 가능성을 간결하게 확인하는 보조 상품입니다.</p>
+              <a
+                class="button-secondary"
+                data-product-id="match-990"
+                style="display:flex;align-items:center;justify-content:center;margin-top:14px"
+                href="order.html?product=match-990"
+                >궁합 리포트 보기</a
+              >
+            </div>
+
+            <div class="card tight">
+              <div class="split-head">
+                <div>
+                  <div class="h3">월간 리포트</div>
+                  <div class="hint">한 달 리듬과 우선순위</div>
+                </div>
+                <div class="quote-value" style="font-size:28px">1,900원</div>
+              </div>
+              <p class="p">짧은 단기 운세보다 월간 계획과 일정 흐름을 확인하고 싶은 사용자를 위한 확장 상품입니다.</p>
+              <a
+                class="button-secondary"
+                data-product-id="month-1900"
+                style="display:flex;align-items:center;justify-content:center;margin-top:14px"
+                href="order.html?product=month-1900"
+                >월간 리포트 보기</a
+              >
+            </div>
           </div>
         </section>
 
         <section class="card stack">
-          <h2 class="h2">신뢰 지표</h2>
-          <div class="trust">
-            <div class="stat"><strong>1,200,000+</strong><span>누적 리포트 제공</span></div>
-            <div class="stat"><strong>4.7 / 5.0</strong><span>평균 사용자 만족도</span></div>
-            <div class="stat"><strong>24시간 내</strong><span>문의 응답 SLA</span></div>
+          <div class="section-head">
+            <div>
+              <span class="badge dark">FAQ</span>
+              <h2 class="h2">구매 전에 많이 확인하는 내용</h2>
+            </div>
           </div>
-        </section>
-
-        <section class="card stack">
-          <h2 class="h2">자주 묻는 질문</h2>
           <details>
             <summary>결제 후 언제 결과를 볼 수 있나요?</summary>
-            <p class="p">결제 완료 즉시 결과 페이지로 이동하며, 바로 카드형 리포트를 확인할 수 있습니다.</p>
+            <p class="p">결제 완료 직후 결과 페이지로 이동합니다. 총평과 점수 카드를 바로 볼 수 있습니다.</p>
           </details>
           <details>
             <summary>출생시간을 모르면 이용이 불가한가요?</summary>
-            <p class="p">아닙니다. 출생시간은 선택 항목이며, 입력 가능한 정보 기준으로 리포트를 제공합니다.</p>
+            <p class="p">아닙니다. 선택값이며, 입력 가능한 정보 범위 기준으로 리포트를 제공합니다.</p>
           </details>
           <details>
-            <summary>환불은 어떤 경우 가능한가요?</summary>
-            <p class="p">미열람, 중복결제, 시스템 오류의 경우 환불정책에 따라 우선 처리됩니다.</p>
+            <summary>왜 이런 화면 구성을 사용하나요?</summary>
+            <p class="p">운세 서비스가 광고 랜딩처럼 보이면 신뢰가 무너집니다. 그래서 리포트 제품 상세 화면처럼 정보 위계를 설계했습니다.</p>
           </details>
-        </section>
-
-        <section class="card stack">
-          <h2 class="h2">샘플 먼저 확인</h2>
-          <p class="p">리포트 화면을 먼저 보고 시작할 수 있습니다.</p>
-          <a id="sampleReport" class="button-secondary" style="display:flex;align-items:center;justify-content:center" href="report.html?sample=1">샘플 리포트 보기</a>
         </section>
 
         <div class="sticky-cta">
-          <a id="startToday" data-product-id="today-990" class="button" style="display:flex;align-items:center;justify-content:center" href="order.html?product=today-990">990원으로 시작하기</a>
+          <a
+            id="startToday"
+            data-product-id="today-990"
+            class="button"
+            style="display:flex;align-items:center;justify-content:center"
+            href="order.html?product=today-990"
+            >990원 리포트 확인하기</a
+          >
         </div>
 
         <footer class="footer-links">
