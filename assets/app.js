@@ -19,6 +19,24 @@
       google: { provider: "google", name: "구글 사용자", email: "google.user@example.com" },
     },
 
+    oauthProviders: {
+      naver: {
+        label: "네이버",
+        authUrl: "https://nid.naver.com/oauth2.0/authorize",
+        scope: "",
+      },
+      kakao: {
+        label: "카카오",
+        authUrl: "https://kauth.kakao.com/oauth/authorize",
+        scope: "profile_nickname account_email",
+      },
+      google: {
+        label: "구글",
+        authUrl: "https://accounts.google.com/o/oauth2/v2/auth",
+        scope: "openid email profile",
+      },
+    },
+
     track: function (event, payload) {
       var item = {
         event: event,
@@ -37,6 +55,89 @@
 
     getParams: function () {
       return new URLSearchParams(window.location.search);
+    },
+
+    getOAuthConfig: function () {
+      if (window.ORBIT_OAUTH_CONFIG && typeof window.ORBIT_OAUTH_CONFIG === "object") {
+        return window.ORBIT_OAUTH_CONFIG;
+      }
+      return {};
+    },
+
+    getProviderConfig: function (provider) {
+      var config = this.getOAuthConfig();
+      return config[provider] || null;
+    },
+
+    isRealOAuthEnabled: function (provider) {
+      var providerConfig = this.getProviderConfig(provider);
+      return !!(
+        providerConfig &&
+        providerConfig.enabled &&
+        providerConfig.clientId &&
+        providerConfig.redirectUri
+      );
+    },
+
+    createStateToken: function (payload) {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    },
+
+    parseStateToken: function (value) {
+      if (!value) {
+        return null;
+      }
+      try {
+        return JSON.parse(decodeURIComponent(escape(atob(value))));
+      } catch (e) {
+        return null;
+      }
+    },
+
+    buildOAuthUrl: function (provider, redirect) {
+      var base = this.oauthProviders[provider];
+      var providerConfig = this.getProviderConfig(provider);
+      if (!base || !providerConfig) {
+        return null;
+      }
+
+      var state = this.createStateToken({
+        provider: provider,
+        redirect: redirect || "index.html",
+        issuedAt: new Date().toISOString(),
+      });
+
+      var params = {
+        response_type: "code",
+        client_id: providerConfig.clientId,
+        redirect_uri: providerConfig.redirectUri,
+        state: state,
+      };
+
+      if (provider === "google") {
+        params.scope = base.scope;
+        params.access_type = "offline";
+        params.prompt = "consent";
+      }
+
+      if (provider === "kakao") {
+        params.scope = base.scope;
+      }
+
+      var query = new URLSearchParams(params);
+      return base.authUrl + "?" + query.toString();
+    },
+
+    callApi: function (url, options) {
+      return fetch(url, options || {}).then(function (response) {
+        return response.json().then(function (json) {
+          return {
+            ok: response.ok,
+            status: response.status,
+            json: json,
+          };
+        });
+      });
     },
 
     loadAuth: function () {
@@ -69,6 +170,27 @@
       this.saveAuth(auth);
       this.track("login_success", { provider: provider });
       return auth;
+    },
+
+    startProviderLogin: function (provider, redirect) {
+      if (this.isRealOAuthEnabled(provider)) {
+        var oauthUrl = this.buildOAuthUrl(provider, redirect);
+        if (oauthUrl) {
+          this.track("login_start", { provider: provider, mode: "oauth" });
+          window.location.href = oauthUrl;
+          return;
+        }
+      }
+
+      this.track("login_start", { provider: provider, mode: "mock" });
+      var auth = this.loginWithProvider(provider);
+      if (!auth) {
+        return;
+      }
+      this.showToast(auth.provider.toUpperCase() + " 로그인 완료");
+      setTimeout(function () {
+        window.location.href = redirect || "index.html";
+      }, 220);
     },
 
     logout: function () {
@@ -977,6 +1099,11 @@
       var redirect = params.get("redirect") || "index.html";
       var providerButtons = document.querySelectorAll("[data-login-provider]");
       var currentUser = document.getElementById("currentUserStatus");
+      var modeText = document.getElementById("loginModeText");
+      var providerStatus = document.getElementById("providerStatus");
+      var configuredProviders = Object.keys(this.oauthProviders).filter(function (provider) {
+        return App.isRealOAuthEnabled(provider);
+      });
 
       this.track("view_login", { redirect: redirect });
 
@@ -988,19 +1115,102 @@
         }
       }
 
+      if (modeText) {
+        modeText.textContent = configuredProviders.length
+          ? "설정된 공급자는 실제 OAuth로, 나머지는 mock 로그인으로 동작합니다."
+          : "현재는 mock 로그인 모드입니다. 앱키를 넣으면 실제 OAuth redirect로 전환됩니다.";
+      }
+
+      if (providerStatus) {
+        providerStatus.textContent = configuredProviders.length
+          ? "실 OAuth 구성 완료: " + configuredProviders.join(", ")
+          : "실 OAuth 미구성";
+      }
+
       providerButtons.forEach(function (button) {
         button.addEventListener("click", function () {
           var provider = button.dataset.loginProvider;
-          var nextAuth = App.loginWithProvider(provider);
-          if (!nextAuth) {
-            return;
-          }
-          App.showToast(nextAuth.provider.toUpperCase() + " 로그인 완료");
-          setTimeout(function () {
-            window.location.href = redirect;
-          }, 220);
+          App.startProviderLogin(provider, redirect);
         });
       });
+    },
+
+    initAuthCallback: function () {
+      var params = this.getParams();
+      var provider = params.get("provider");
+      var code = params.get("code");
+      var state = this.parseStateToken(params.get("state"));
+      var error = params.get("error");
+      var status = document.getElementById("callbackStatus");
+      var detail = document.getElementById("callbackDetail");
+
+      if (error) {
+        if (status) {
+          status.textContent = "로그인에 실패했습니다.";
+        }
+        if (detail) {
+          detail.textContent = "공급자 응답 오류: " + error;
+        }
+        this.track("login_error", { provider: provider || "unknown", error: error });
+        return;
+      }
+
+      if (!provider || !code) {
+        if (status) {
+          status.textContent = "유효하지 않은 로그인 응답입니다.";
+        }
+        if (detail) {
+          detail.textContent = "provider 또는 code 파라미터가 없습니다.";
+        }
+        return;
+      }
+
+      if (status) {
+        status.textContent = "로그인을 처리하는 중입니다.";
+      }
+      if (detail) {
+        detail.textContent = this.oauthProviders[provider]
+          ? this.oauthProviders[provider].label + " 인증 코드를 교환하고 있습니다."
+          : "공급자 인증 코드를 교환하고 있습니다.";
+      }
+
+      this.callApi("http://localhost:8787/api/auth/social-login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          provider: provider,
+          code: code,
+          state: params.get("state"),
+        }),
+      })
+        .then(function (result) {
+          if (!result.ok || !result.json.user) {
+            throw new Error(result.json && result.json.error ? result.json.error : "auth exchange failed");
+          }
+
+          App.saveAuth(result.json.user);
+          App.track("login_success", { provider: provider, mode: "oauth_callback" });
+          if (status) {
+            status.textContent = "로그인이 완료되었습니다.";
+          }
+          if (detail) {
+            detail.textContent = "잠시 후 다음 화면으로 이동합니다.";
+          }
+          setTimeout(function () {
+            window.location.href = (state && state.redirect) || "index.html";
+          }, 320);
+        })
+        .catch(function (exchangeError) {
+          if (status) {
+            status.textContent = "로그인 처리에 실패했습니다.";
+          }
+          if (detail) {
+            detail.textContent = exchangeError.message;
+          }
+          App.track("login_error", { provider: provider, error: exchangeError.message });
+        });
     },
 
     route: function () {
@@ -1014,6 +1224,10 @@
       }
       if (pathname.endsWith("login.html")) {
         this.initLogin();
+        return;
+      }
+      if (pathname.endsWith("auth-callback.html")) {
+        this.initAuthCallback();
         return;
       }
       if (pathname.endsWith("order.html")) {

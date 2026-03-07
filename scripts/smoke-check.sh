@@ -7,6 +7,7 @@ cd "$ROOT_DIR"
 required_files=(
   "index.html"
   "login.html"
+  "auth-callback.html"
   "order.html"
   "checkout.html"
   "report.html"
@@ -17,6 +18,8 @@ required_files=(
   "policy/refund.html"
   "assets/styles.css"
   "assets/app.js"
+  "assets/oauth-config.js"
+  "assets/oauth-config.example.js"
   "server/mock-api.js"
 )
 
