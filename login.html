@@ -10,13 +10,15 @@
     <div class="app">
       <header class="topbar">
         <div class="topbar-inner">
-          <a href="index.html" class="brand">냥사주 990</a>
+          <a href="index.html" class="brand brand-mark" aria-label="냥사주 990 홈">
+            <img src="assets/illustrations/nyangsaju-wordmark.svg" alt="냥사주 990" />
+          </a>
           <div id="authActions" class="auth-actions"></div>
         </div>
       </header>
 
       <main class="container stack">
-        <section class="hero">
+        <section class="hero stack">
           <div class="hero-header">
             <div>
               <div class="hero-code">SIGN IN</div>
@@ -24,6 +26,13 @@
             </div>
             <span class="badge">간편 로그인</span>
           </div>
+          <img class="hero-mini-mark" src="assets/illustrations/nyangsaju-wordmark.svg" alt="냥사주 990" />
+          <div class="hero-doodle-row" aria-hidden="true">
+            <span class="mini-doodle">🐾</span>
+            <span class="mini-doodle">✦</span>
+            <span class="mini-doodle">☾</span>
+          </div>
+          <div class="hero-bubble">최근 주문과 리포트를 고양이 점술 기록처럼 이어서 보는 계정 연결</div>
           <p class="p">
             복잡하게 느껴지지 않도록 간편 로그인부터 보여주는 화면입니다. 구성된 공급자는 실제 OAuth redirect를 사용하고,
             미구성 공급자는 개발용 로그인으로 동작합니다.
@@ -44,7 +53,7 @@
           </div>
         </section>
 
-        <section class="card stack">
+        <section class="card stack report-card report-card-actions">
           <div class="section-head">
             <div>
               <span class="badge dark">소셜 로그인</span>
@@ -59,31 +68,17 @@
           <p id="loginModeText" class="hint">로그인 모드를 확인하는 중입니다.</p>
         </section>
 
-        <section class="editorial-grid">
-          <article class="editorial-card">
-            <span class="eyebrow">SAVE</span>
-            <h3>최근 주문과 리포트를 내 계정 기준으로 저장합니다.</h3>
-            <p>다시 들어왔을 때 이어보기와 열람 기록을 자연스럽게 연결하기 위한 로그인입니다.</p>
-          </article>
-          <article class="editorial-card">
-            <span class="eyebrow">NEXT</span>
-            <h3>지금은 가볍게 로그인하고, 다음 단계에서 바로 결제로 이어집니다.</h3>
-            <p>실제 서비스 단계에서는 각 공급자 앱 등록과 서버 검증이 추가됩니다.</p>
-          </article>
-        </section>
-
-        <section class="card stack">
-          <div class="section-head">
-            <div>
-              <span class="badge dark">로그인 목적</span>
-              <h2 class="h2">왜 먼저 로그인하나요</h2>
-            </div>
+        <section class="story-card story-card-intro">
+          <div class="story-doodle" aria-hidden="true">
+            <span class="doodle-cat">🐱</span>
+            <span class="doodle-line doodle-line-pink"></span>
           </div>
-          <ul class="list">
-            <li><span class="dot"></span><span>주문/리포트 이력을 사용자 기준으로 저장하기 위해 필요합니다.</span></li>
-            <li><span class="dot"></span><span>재방문 시 최근 구매와 리포트 복구를 쉽게 만들 수 있습니다.</span></li>
-            <li><span class="dot"></span><span>향후 실제 PG/CS 연동 시 주문 식별 기준으로 사용할 수 있습니다.</span></li>
-          </ul>
+          <span class="story-index">01</span>
+          <div class="stack">
+            <span class="badge dark">로그인 목적</span>
+            <h2 class="h2">주문과 리포트 이력을<br />계정 기준으로 저장합니다</h2>
+            <p class="p">재방문 시 최근 구매와 리포트 복구를 쉽게 만들고, 이후 주문 식별 기준으로도 연결할 수 있습니다.</p>
+          </div>
         </section>
 
         <footer class="footer-links">
