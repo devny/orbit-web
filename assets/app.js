@@ -85,6 +85,19 @@
       localStorage.removeItem(this.eventKey);
     },
 
+    showToast: function (message) {
+      var toast = document.getElementById("appToast");
+      if (!toast) {
+        return;
+      }
+      toast.textContent = message;
+      toast.classList.add("visible");
+      clearTimeout(this._toastTimer);
+      this._toastTimer = setTimeout(function () {
+        toast.classList.remove("visible");
+      }, 1800);
+    },
+
     checksum: function (seed) {
       var s = (seed || "").replace(/\D/g, "");
       var sum = 0;
@@ -493,6 +506,7 @@
             return;
           }
           window.prompt("아래 링크를 복사해 공유해 주세요.", url);
+          App.showToast("공유 링크를 표시했습니다.");
         });
       }
       if (downloadReport) {
@@ -505,6 +519,7 @@
           anchor.download = "report-" + order.id + ".txt";
           anchor.click();
           URL.revokeObjectURL(url);
+          App.showToast("리포트를 다운로드했습니다.");
         });
       }
       if (copySummary) {
@@ -513,9 +528,11 @@
           App.track("click_copy_report", { orderId: order.id });
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(summaryText);
+            App.showToast("핵심요약을 복사했습니다.");
             return;
           }
           window.prompt("아래 텍스트를 복사해 주세요.", summaryText);
+          App.showToast("복사할 텍스트를 표시했습니다.");
         });
       }
 
@@ -633,13 +650,17 @@
           anchor.download = "orbit-admin-export.json";
           anchor.click();
           URL.revokeObjectURL(url);
+          App.showToast("JSON 내보내기를 완료했습니다.");
         });
       }
 
       if (resetButton) {
         resetButton.addEventListener("click", function () {
           App.clearAllData();
-          window.location.reload();
+          App.showToast("로컬 데이터를 초기화했습니다.");
+          setTimeout(function () {
+            window.location.reload();
+          }, 220);
         });
       }
     },
