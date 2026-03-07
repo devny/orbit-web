@@ -104,32 +104,77 @@
         "관계": 46 + ((base + 29) % 47),
       };
 
-      var summaries = [
-        "오늘은 속도보다 정확성이 성과를 만듭니다.",
-        "작은 정리가 큰 효율을 만드는 흐름입니다.",
-        "감정 반응보다 사실 확인이 좋은 결과를 만듭니다.",
-      ];
-      var guides = [
-        "오전에는 정리, 오후에는 실행 순서로 움직이면 좋습니다.",
-        "메시지는 짧고 명확하게 전달하면 오해를 줄일 수 있습니다.",
-        "결정 전 체크리스트를 한번 더 확인하면 실수를 줄일 수 있습니다.",
-      ];
-      var cautions = [
-        "확인되지 않은 정보로 판단을 서두르지 않는 것이 좋습니다.",
-        "일정 과밀 상태에서는 우선순위를 3개 이내로 줄이세요.",
-        "감정이 흔들릴 때는 즉답보다 보류가 유리합니다.",
-      ];
+      var templates = {
+        "today-990": {
+          summaries: [
+            "오늘은 속도보다 정확성이 성과를 만듭니다.",
+            "작은 정리가 큰 효율을 만드는 흐름입니다.",
+            "감정 반응보다 사실 확인이 좋은 결과를 만듭니다.",
+          ],
+          guides: [
+            "오전에는 정리, 오후에는 실행 순서로 움직이면 좋습니다.",
+            "메시지는 짧고 명확하게 전달하면 오해를 줄일 수 있습니다.",
+            "결정 전 체크리스트를 한번 더 확인하면 실수를 줄일 수 있습니다.",
+          ],
+          cautions: [
+            "확인되지 않은 정보로 판단을 서두르지 않는 것이 좋습니다.",
+            "일정 과밀 상태에서는 우선순위를 3개 이내로 줄이세요.",
+            "감정이 흔들릴 때는 즉답보다 보류가 유리합니다.",
+          ],
+          details:
+            "오늘의 흐름은 기본기에 집중할수록 안정적입니다. 중요한 대화에서는 결론을 먼저 전달하고, 이유를 덧붙이면 이해도가 높아집니다. 금전 판단은 즉흥 결정보다 기록 기반 검토가 유리합니다.",
+        },
+        "match-990": {
+          summaries: [
+            "관계에서는 표현의 타이밍이 분위기를 좌우합니다.",
+            "말의 양보다 핵심의 명확성이 관계 안정에 유리합니다.",
+            "상대의 관점을 먼저 확인하면 갈등을 줄일 수 있습니다.",
+          ],
+          guides: [
+            "먼저 공감 한 문장, 다음에 제안 한 문장 순서로 대화해 보세요.",
+            "문제를 바로 해결하려 하기보다 감정 상태를 먼저 확인하세요.",
+            "약속은 짧게 정리해 메시지로 남기면 신뢰가 높아집니다.",
+          ],
+          cautions: [
+            "추측성 표현은 관계 피로를 키울 수 있으니 피하는 것이 좋습니다.",
+            "답장을 재촉하기보다 여유 시간을 두는 편이 안정적입니다.",
+            "감정이 큰 상태에서는 결론보다 사실 정리가 먼저입니다.",
+          ],
+          details:
+            "궁합 흐름은 상호 리듬을 맞추는 방식에서 차이가 납니다. 오늘은 상대의 반응을 먼저 확인한 뒤 요청을 전달하면 소통 효율이 높아집니다. 오해 가능성이 있는 표현은 구체적 상황과 함께 설명하세요.",
+        },
+        "month-1900": {
+          summaries: [
+            "이번 달은 초반 정리, 중반 실행, 후반 점검 흐름이 유리합니다.",
+            "목표를 3개 이내로 압축하면 성과가 분산되지 않습니다.",
+            "중요 과제는 일정 선점이 핵심인 한 달입니다.",
+          ],
+          guides: [
+            "주간 단위로 우선순위를 재정렬하면 체감 효율이 높아집니다.",
+            "수입/지출 기록을 매주 동일한 시간에 점검해 보세요.",
+            "관계 이슈는 월 중반 이전에 먼저 조율하는 편이 좋습니다.",
+          ],
+          cautions: [
+            "한 번에 많은 변화를 시도하면 유지율이 떨어질 수 있습니다.",
+            "즉흥 지출은 월 후반 부담으로 이어지기 쉬우니 주의하세요.",
+            "중요 의사결정은 근거를 문서화해 검토하는 습관이 필요합니다.",
+          ],
+          details:
+            "월간 흐름은 단계별 속도 조절이 중요합니다. 시작 구간에서는 정리와 기준 수립, 중반은 실행 밀도 강화, 후반은 점검과 조정이 유리합니다. 특히 비용과 일정은 주 단위로 검토하세요.",
+        },
+      };
+
+      var template = templates[order.productId] || templates["today-990"];
 
       return {
         orderId: order.id,
         createdAt: new Date().toISOString(),
-        summary: summaries[base % summaries.length],
+        summary: template.summaries[base % template.summaries.length],
         cycle: cycle,
         scores: scores,
-        guide: guides[base % guides.length],
-        caution: cautions[base % cautions.length],
-        details:
-          "오늘의 흐름은 기본기에 집중할수록 안정적입니다. 중요한 대화에서는 결론을 먼저 전달하고, 이유를 덧붙이면 이해도가 높아집니다. 금전 판단은 즉흥 결정보다 기록 기반 검토가 유리합니다.",
+        guide: template.guides[base % template.guides.length],
+        caution: template.cautions[base % template.cautions.length],
+        details: template.details,
       };
     },
 
@@ -359,11 +404,15 @@
       var caution = document.getElementById("cautionText");
       var details = document.getElementById("detailText");
       var orderMeta = document.getElementById("orderMeta");
+      var reportTitle = document.getElementById("reportTitle");
 
       if (sample) {
         this.track("view_report", { mode: "sample" });
         if (orderMeta) {
           orderMeta.textContent = "샘플 리포트";
+        }
+        if (reportTitle) {
+          reportTitle.textContent = "샘플 리포트";
         }
         var sampleReport = {
           summary: "오늘은 균형 잡힌 리듬이 중요한 날입니다.",
@@ -391,6 +440,9 @@
 
       if (orderMeta) {
         orderMeta.textContent = order.id + " · " + order.productName;
+      }
+      if (reportTitle) {
+        reportTitle.textContent = order.productName;
       }
 
       summary.textContent = report.summary;
