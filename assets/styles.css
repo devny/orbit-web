@@ -1,4 +1,5 @@
 @import url("https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css");
+@import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap");
 
 :root {
   --bg: #fbfaf5;
@@ -91,6 +92,11 @@ a {
   letter-spacing: -0.04em;
 }
 
+.brand::after {
+  content: ".";
+  color: var(--primary);
+}
+
 .top-link {
   font-size: 14px;
   color: var(--muted);
@@ -130,7 +136,6 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #152033;
   background: #6f9500;
   color: #fff;
   font-size: 12px;
@@ -158,11 +163,21 @@ a {
   gap: 14px;
 }
 
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+}
+
+.hero-aside {
+  display: grid;
+  gap: 12px;
+}
+
 .hero {
   position: relative;
-  padding: 28px;
+  padding: 30px;
   border-radius: var(--radius-2xl);
-  background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
   background:
     radial-gradient(circle at top right, rgba(255, 107, 107, 0.08), transparent 28%),
     linear-gradient(180deg, #fffefb 0%, #fffdf8 100%);
@@ -189,6 +204,30 @@ a {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+}
+
+.category-rail {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.category-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.74);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted-strong);
+}
+
+.category-link::after {
+  content: ".";
+  margin-left: 2px;
+  color: var(--primary);
 }
 
 .hero-code {
@@ -234,18 +273,20 @@ a {
 
 .h1 {
   margin: 12px 0 0;
+  font-family: "Gowun Batang", serif;
   font-size: clamp(34px, 7vw, 48px);
-  line-height: 1.08;
-  letter-spacing: -0.06em;
-  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  font-weight: 700;
 }
 
 .h2 {
   margin: 0;
+  font-family: "Gowun Batang", serif;
   font-size: 23px;
-  line-height: 1.28;
-  letter-spacing: -0.04em;
-  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  font-weight: 700;
 }
 
 .h3 {
@@ -312,6 +353,28 @@ a {
   box-shadow: 0 12px 28px rgba(123, 132, 65, 0.08);
 }
 
+.note-card {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 12px 26px rgba(84, 79, 56, 0.06);
+}
+
+.note-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+
+.note-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted-strong);
+}
+
 .hero-meta-card,
 .metric-card,
 .stat {
@@ -369,6 +432,42 @@ a {
 
 .card.tight {
   padding: 18px;
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.editorial-card {
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #fffdfa 0%, #fff 100%);
+}
+
+.editorial-card .eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.06em;
+}
+
+.editorial-card h3 {
+  margin: 0;
+  font-family: "Gowun Batang", serif;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.editorial-card p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted-strong);
 }
 
 .quote-card {
@@ -630,6 +729,11 @@ a {
   gap: 10px;
 }
 
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--line) 18%, var(--line) 82%, transparent 100%);
+}
+
 .mini-item {
   padding: 14px;
 }
@@ -723,6 +827,8 @@ input[type="radio"] {
     flex-direction: column;
   }
 
+  .hero-layout,
+  .editorial-grid,
   .hero-meta,
   .metric-grid,
   .trust,
