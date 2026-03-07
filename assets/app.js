@@ -142,10 +142,12 @@
       }
       this.track("view_landing", { page: "landing" });
 
-      var startButton = document.getElementById("startToday");
-      if (startButton) {
-        startButton.addEventListener("click", function () {
-          App.track("click_primary_cta", { productId: "today-990" });
+      var productLinks = document.querySelectorAll("[data-product-id]");
+      if (productLinks && productLinks.length) {
+        productLinks.forEach(function (link) {
+          link.addEventListener("click", function () {
+            App.track("click_primary_cta", { productId: link.dataset.productId || "today-990" });
+          });
         });
       }
 
