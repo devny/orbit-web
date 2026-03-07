@@ -10,6 +10,7 @@
 - `report.html`: 결과 리포트
 - `policies/*.html`: 약관/개인정보/환불
 - `support.html`: 문의/사업자정보
+- `admin.html`: 로컬 운영자 콘솔(주문/이벤트/퍼널 요약)
 
 ## 실행 방법
 
@@ -32,6 +33,7 @@ python3 -m http.server 4173
 기본 이벤트는 브라우저 `localStorage`의 `orbit_events_v1` 키에 저장됩니다.
 
 - `view_landing`
+- `view_admin`
 - `click_primary_cta`
 - `start_input`
 - `submit_input`
