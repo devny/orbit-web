@@ -8,7 +8,7 @@
 - `order.html`: 사용자 정보 입력
 - `checkout.html`: 결제
 - `report.html`: 결과 리포트
-- `policies/*.html`: 약관/개인정보/환불
+- `policy/*.html`: 약관/개인정보/환불
 - `support.html`: 문의/사업자정보
 - `admin.html`: 로컬 운영자 콘솔(주문/이벤트/퍼널 요약)
 

@@ -11,9 +11,9 @@ required_files=(
   "report.html"
   "support.html"
   "admin.html"
-  "policies/terms.html"
-  "policies/privacy.html"
-  "policies/refund.html"
+  "policy/terms.html"
+  "policy/privacy.html"
+  "policy/refund.html"
   "assets/styles.css"
   "assets/app.js"
 )
