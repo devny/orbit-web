@@ -156,6 +156,31 @@
       }
       this.track("view_landing", { page: "landing" });
 
+      var recentOrder = this.loadOrder();
+      var resumeCard = document.getElementById("resumeCard");
+      var resumeText = document.getElementById("resumeText");
+      var resumeAction = document.getElementById("resumeAction");
+      if (recentOrder && resumeCard && resumeText && resumeAction) {
+        resumeCard.style.display = "grid";
+        if (recentOrder.paymentStatus === "paid") {
+          resumeText.textContent =
+            recentOrder.productName +
+            " 결제가 완료되었습니다. 결과를 다시 확인할 수 있습니다. (" +
+            recentOrder.id +
+            ")";
+          resumeAction.textContent = "결과 다시 보기";
+          resumeAction.href = "report.html?orderId=" + encodeURIComponent(recentOrder.id);
+        } else {
+          resumeText.textContent =
+            recentOrder.productName +
+            " 주문이 결제 대기 중입니다. 이어서 결제를 완료하세요. (" +
+            recentOrder.id +
+            ")";
+          resumeAction.textContent = "결제 이어서 하기";
+          resumeAction.href = "checkout.html";
+        }
+      }
+
       var productLinks = document.querySelectorAll("[data-product-id]");
       if (productLinks && productLinks.length) {
         productLinks.forEach(function (link) {
