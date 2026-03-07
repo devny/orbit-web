@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kim Saju - Your Fortune Guide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300..700,FILL@0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0051ff",
+                        "background-light": "#f2f4f6",
+                        "background-dark": "#0f1523",
+                        "card-bg": "#ffffff",
+                        "text-main": "#191f28",
+                        "text-sub": "#4e5968",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1.5rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-slate-100">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto bg-background-light dark:bg-background-dark overflow-x-hidden">
+<header class="sticky top-0 z-50 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-5 justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 shrink-0 overflow-hidden rounded-full bg-slate-200" data-alt="Professional profile photo of a man smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD7Ve0SNCevNDH181R9zO6wKFxiriksfpIjKJl583rsG2-ZjTgmU1OEV0IQofdaAsxaT1bO5US0EvCTdVUBYWpaLuEGPjEGV9GZS_NcREcIsDfpBfcLDK6kaJJLLRV3IaOPHYs_-HzTardMOhJqvMBQOg1-Xe81frpL8ktZL9AHBGusId2JTvSPbIV0Hlg9yo2Mi8ZZWh6DfD_zS3P2YCCN67gWo9oiJTHlpfL9iLI4g50iZ7njGfeKOJsv3DmSO1-CYOdWWhEdQ7SO"); background-size: cover;'></div>
+<div class="flex flex-col">
+<h2 class="text-text-main dark:text-white text-lg font-bold leading-tight">Kim Saju</h2>
+<p class="text-text-sub dark:text-slate-400 text-xs font-medium">Golden Dragon Year</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex size-10 items-center justify-center rounded-full bg-white dark:bg-slate-800 shadow-sm">
+<span class="material-symbols-outlined text-text-main dark:text-white text-[22px]">notifications</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-full bg-white dark:bg-slate-800 shadow-sm">
+<span class="material-symbols-outlined text-text-main dark:text-white text-[22px]">settings</span>
+</button>
+</div>
+</header>
+<main class="flex-1 px-5 pb-24">
+<section class="mt-2">
+<div class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 p-6 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary">TODAY</span>
+<h3 class="text-2xl font-bold mt-1">95 Points</h3>
+</div>
+<div class="size-14 flex items-center justify-center rounded-2xl bg-yellow-50 text-yellow-500">
+<span class="material-symbols-outlined text-[40px] fill-1">brightness_7</span>
+</div>
+</div>
+<p class="text-text-main dark:text-slate-200 text-lg font-semibold leading-snug mb-2">
+                        A golden opportunity is coming your way this afternoon!
+                    </p>
+<p class="text-text-sub dark:text-slate-400 text-sm mb-6">
+                        Your lucky color is <span class="text-primary font-bold">Royal Blue</span>. Perfect time to start new projects.
+                    </p>
+<button class="w-full py-4 bg-primary text-white font-bold rounded-2xl hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                        View Detailed Luck
+                        <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+<div class="absolute -right-4 -bottom-4 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]">stars</span>
+</div>
+</div>
+</section>
+<h2 class="text-text-main dark:text-white text-[20px] font-bold mt-8 mb-4">Core Services</h2>
+<div class="grid grid-cols-1 gap-4">
+<div class="group flex items-center justify-between p-5 rounded-3xl bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+<span class="material-symbols-outlined text-[28px]">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-bold text-base">Detailed Saju</h3>
+<p class="text-text-sub dark:text-slate-400 text-sm">Deep analysis of your destiny</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="group flex items-center justify-between p-5 rounded-3xl bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-2xl bg-rose-50 dark:bg-rose-900/30 flex items-center justify-center text-rose-600 dark:text-rose-400">
+<span class="material-symbols-outlined text-[28px]">favorite</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-bold text-base">Compatibility (Gunghap)</h3>
+<p class="text-text-sub dark:text-slate-400 text-sm">Check your chemistry with others</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+<div class="group flex items-center justify-between p-5 rounded-3xl bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-[28px]">calendar_today</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-bold text-base">2026 New Year Fortune</h3>
+<p class="text-text-sub dark:text-slate-400 text-sm">Year of the Fire Horse</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="mt-8 mb-4 flex items-center justify-between">
+<h2 class="text-text-main dark:text-white text-[20px] font-bold">Trending Content</h2>
+<a class="text-primary text-sm font-semibold" href="#">See all</a>
+</div>
+<div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4">
+<div class="min-w-[200px] flex flex-col gap-3">
+<div class="h-32 rounded-3xl bg-slate-300 overflow-hidden" data-alt="Abstract mystical night sky with stars" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC_qZJ4V-T_nabUR6pzs-ugGiTFVG1KwR85pqjRfT_BTy79aYNI2OjflqRCAnfJKt8fAHHsOOlfxkr54SiS7Syvn32VvNvtw5JouSVyLQUZZjROZIY6rYmCTCkZclIqQus6mJvLOE2DE6xWv0VGUUfiHZgyBBLfG34tU7CQ49BPdRXvKKU2V8JAcaZ2STGP6xn-Uy39rtuwwj-bdbzNNt3tk8GVCFuVlb_dVDWVmhDZFshBrqybAp4rd-o_jnWXwK7hDk40-XNZSjIa"); background-size: cover;'></div>
+<p class="font-bold text-sm leading-tight px-1">How to improve your wealth luck this month</p>
+</div>
+<div class="min-w-[200px] flex flex-col gap-3">
+<div class="h-32 rounded-3xl bg-slate-300 overflow-hidden" data-alt="Zen garden stones and calming water" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAmL7Ncbs0Q6PZAZtBVdGgWgyud7C8DvB-AbRsaEZdQhh2Li3zl02z7vhDlQCKnVA63R6e2NIkihyhpoLBR34v5P9Kcp_d2OIUNseEMFG0PQDN1PacrR5iHG787YlVhIC1d8rRnPWpxAnbIkWIedyZf9ZHKKI4gP_LsNsXunvJk6sE7GScojIWe5JTUrEsJg51mHI5XCzoYjjLgIFUpEl0wWVVhTG5rQWNvgiDyT6f868M-5Z15HVJHi62Rx1wuObaFxluhhwCHc__T"); background-size: cover;'></div>
+<p class="font-bold text-sm leading-tight px-1">Meditation tips for each zodiac sign</p>
+</div>
+</div>
+</main>
+<button class="fixed bottom-24 right-5 flex items-center justify-center gap-2 px-6 h-14 bg-primary text-white font-bold rounded-full shadow-lg shadow-primary/30 z-40">
+<span class="material-symbols-outlined">chat</span>
+<span>Quick Consultation</span>
+</button>
+<nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-50 border-t border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg px-6 py-3 flex justify-between items-center">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-sub dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-[10px] font-medium">Compatibility</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-sub dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">stars</span>
+<span class="text-[10px] font-medium">Fortune</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-sub dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

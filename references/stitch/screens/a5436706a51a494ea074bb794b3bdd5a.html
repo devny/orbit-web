@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .sticky-nav { position: sticky; top: 0; z-index: 50; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative mx-auto min-h-screen max-w-md bg-white dark:bg-slate-900 pb-24 shadow-xl">
+<!-- Header / Greeting -->
+<header class="sticky-nav bg-white/80 dark:bg-slate-900/80 backdrop-blur-md px-5 pt-6 pb-4 flex items-center justify-between transition-colors">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile picture smiling professionally" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACOOel680u4G0ohIwDih6HhCROkoIxaPh8YGq622jallv2N_NloUxs_Qt9Jtc3GNepslXB3_dVyCsCWbsDKTp-cEsDWoytcYQVqG5xMgb6LaxsEpK9vSiFIhX0vshw3BULSN0SiUJFDtdQUVNdbhR-RaF4-mRiI75EQHH4I2tLW3WYtNc82TY2hdD8ljMWZkwrCsgoXJ9vOuXMkdOy0dq_L5bNMYVlCp7eRaGtF4OWsrrzMNNc9IuTnOmxFtYxnk3AWmpK9Y7Ay3fF"/>
+</div>
+<div>
+<h1 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight">Good morning, Jiho</h1>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Your energy is high today ✨</p>
+</div>
+</div>
+<button class="text-slate-900 dark:text-slate-100 p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="px-5 space-y-6">
+<!-- Today's Fortune Card -->
+<section class="mt-2">
+<div class="relative overflow-hidden bg-primary/5 dark:bg-primary/10 rounded-xl p-6 flex items-center justify-between border border-primary/10">
+<div class="flex-1 space-y-2">
+<span class="inline-block px-2 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">Today's Luck</span>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-bold leading-tight">
+                            A lucky breeze is blowing <br/>your way today.
+                        </h2>
+<button class="mt-2 flex items-center gap-1 text-primary text-sm font-semibold">
+                            See details <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+<div class="relative size-24 flex items-center justify-center">
+<!-- 3D style icon representation -->
+<div class="absolute inset-0 bg-primary/20 rounded-full blur-2xl"></div>
+<span class="material-symbols-outlined text-6xl text-primary animate-pulse" style="font-variation-settings: 'FILL' 1">wb_sunny</span>
+</div>
+</div>
+</section>
+<!-- Special Offer Banner -->
+<section>
+<div class="flex items-center gap-4 p-4 rounded-xl bg-slate-900 text-white shadow-sm transition-transform active:scale-95 cursor-pointer">
+<div class="size-12 rounded-lg bg-yellow-400 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-900 text-3xl" style="font-variation-settings: 'FILL' 1">child_care</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-sm text-white">Saju Kid Special</h3>
+<span class="bg-red-500 text-[10px] font-black px-1.5 py-0.5 rounded italic">HOT</span>
+</div>
+<p class="text-slate-300 text-xs mt-0.5">Understand your child's innate talent</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-slate-400 line-through">₩15,000</p>
+<p class="font-bold text-yellow-400">₩990</p>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold">Premium Services</h2>
+<button class="text-slate-400 text-sm font-medium">View all</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Service 1 -->
+<div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl flex flex-col gap-3 group transition-all hover:bg-white hover:shadow-md border border-transparent hover:border-slate-100 dark:hover:border-slate-700">
+<div class="size-10 rounded-lg bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<p class="text-slate-900 dark:text-slate-100 font-bold text-sm">Birth Chart</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Detailed Saju Analysis</p>
+</div>
+</div>
+<!-- Service 2 -->
+<div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl flex flex-col gap-3 group transition-all hover:bg-white hover:shadow-md border border-transparent hover:border-slate-100 dark:hover:border-slate-700">
+<div class="size-10 rounded-lg bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center text-pink-600 dark:text-pink-400">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<div>
+<p class="text-slate-900 dark:text-slate-100 font-bold text-sm">Compatibility</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Gunghap &amp; Love</p>
+</div>
+</div>
+<!-- Service 3 -->
+<div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl flex flex-col gap-3 group transition-all hover:bg-white hover:shadow-md border border-transparent hover:border-slate-100 dark:hover:border-slate-700">
+<div class="size-10 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div>
+<p class="text-slate-900 dark:text-slate-100 font-bold text-sm">New Year Luck</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">2024 Year Fortune</p>
+</div>
+</div>
+<!-- Service 4 -->
+<div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl flex flex-col gap-3 group transition-all hover:bg-white hover:shadow-md border border-transparent hover:border-slate-100 dark:hover:border-slate-700">
+<div class="size-10 rounded-lg bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-amber-600 dark:text-amber-400">
+<span class="material-symbols-outlined">edit_square</span>
+</div>
+<div>
+<p class="text-slate-900 dark:text-slate-100 font-bold text-sm">Naming</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Professional Advice</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Community / Blog Section -->
+<section class="pb-8">
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold mb-4">Daily Tips</h2>
+<div class="flex overflow-x-auto gap-4 no-scrollbar pb-4 -mx-5 px-5">
+<div class="min-w-[200px] flex flex-col gap-2">
+<div class="w-full aspect-[4/3] rounded-xl bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Calm Zen landscape with mountain and sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGRDxVD3GKZhecHaifK21eTLX92a96Wa61_9RjjlPihLA3UtWjzIWJe_EEw2dd9Get7q2iiBP9p2x33U9ANB_z8Hww7_WiEqgbcUnlynI-uMqXspQKDTHVg-wHOPanc3Wv3_rnvcEJDZKKPs-9iUz-Q8iytx50gEH1aTnZ6aguggrTaZeDIRdZwFYPqRZDVdxRH0iVteWVqvQPJGex6n8AaUrR0Z7iwt4nyFsodI4gSZfXtQEV1463Gaggoq2EqaYxJRgIlgqtMESr"/>
+</div>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-semibold">How to clear negative energy</p>
+</div>
+<div class="min-w-[200px] flex flex-col gap-2">
+<div class="w-full aspect-[4/3] rounded-xl bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Person meditating in a bright modern room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASgYTZ-v2q9xbvWdYpz8GGzjEvFvABZrHL-dk0dEJV4vv-znyXp1vDyHhLrRHVUrsT0cOjnjQ7A8De6CuByXyc8B7ky2ACoIAsWrJgLlhkpwzNyFaGutOVCI_nlDdeuqIQQmbv16k8LU8wJNGtfIACGEKN_ebdXoW13si-fB-6ULFX3ihyFNUveGJyLtWgEg1m_-l5-k_CUxVsW1VwDTuAuWA5PAzA19mfO2wWZs9mLbwW5DUQI-GM9OwmYxsLekAkbe0MWMi3pTd2"/>
+</div>
+<p class="text-slate-800 dark:text-slate-200 text-sm font-semibold">Understanding your element</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border-t border-slate-100 dark:border-slate-800 flex items-center justify-around py-3 px-6 z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: 'FILL' 1">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined text-[26px]">history</span>
+<span class="text-[10px] font-medium">History</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="#">
+<span class="material-symbols-outlined text-[26px]">account_circle</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>
