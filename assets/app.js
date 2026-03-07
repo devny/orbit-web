@@ -54,6 +54,14 @@
       localStorage.setItem(this.storageKey, JSON.stringify(data));
     },
 
+    loadEvents: function () {
+      try {
+        return JSON.parse(localStorage.getItem(this.eventKey) || "[]");
+      } catch (e) {
+        return [];
+      }
+    },
+
     loadReport: function () {
       try {
         return JSON.parse(localStorage.getItem(this.reportKey) || "null");
@@ -69,6 +77,12 @@
     clearOrder: function () {
       localStorage.removeItem(this.storageKey);
       localStorage.removeItem(this.reportKey);
+    },
+
+    clearAllData: function () {
+      localStorage.removeItem(this.storageKey);
+      localStorage.removeItem(this.reportKey);
+      localStorage.removeItem(this.eventKey);
     },
 
     checksum: function (seed) {
@@ -373,6 +387,89 @@
       });
     },
 
+    initAdmin: function () {
+      this.track("view_admin", {});
+
+      var order = this.loadOrder();
+      var report = this.loadReport();
+      var events = this.loadEvents();
+
+      var orderBox = document.getElementById("adminOrder");
+      var eventCount = document.getElementById("adminEventCount");
+      var eventList = document.getElementById("adminEventList");
+      var reportMeta = document.getElementById("adminReportMeta");
+      var exportButton = document.getElementById("adminExport");
+      var resetButton = document.getElementById("adminReset");
+
+      if (orderBox) {
+        if (!order) {
+          orderBox.innerHTML = "<p class=\"p\">저장된 주문이 없습니다.</p>";
+        } else {
+          orderBox.innerHTML = [
+            "<p><strong>주문번호:</strong> " + order.id + "</p>",
+            "<p><strong>상품:</strong> " + order.productName + "</p>",
+            "<p><strong>결제상태:</strong> " + order.paymentStatus + "</p>",
+            "<p><strong>결제수단:</strong> " + (order.paymentMethod || "-") + "</p>",
+            "<p><strong>금액:</strong> " + this.formatPrice(order.amount) + "</p>",
+            "<p><strong>생성일:</strong> " + order.createdAt + "</p>",
+          ].join("");
+        }
+      }
+
+      if (reportMeta) {
+        reportMeta.textContent = report ? report.createdAt + " 생성" : "리포트 없음";
+      }
+
+      if (eventCount) {
+        eventCount.textContent = String(events.length);
+      }
+
+      if (eventList) {
+        if (!events.length) {
+          eventList.innerHTML = "<li class=\"hint\">이벤트 로그가 없습니다.</li>";
+        } else {
+          eventList.innerHTML = events
+            .slice(-30)
+            .reverse()
+            .map(function (event) {
+              return (
+                "<li><strong>" +
+                event.event +
+                "</strong> <span class=\"hint\">" +
+                event.timestamp +
+                "</span></li>"
+              );
+            })
+            .join("");
+        }
+      }
+
+      if (exportButton) {
+        exportButton.addEventListener("click", function () {
+          var payload = {
+            exportedAt: new Date().toISOString(),
+            order: order,
+            report: report,
+            events: events,
+          };
+          var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var anchor = document.createElement("a");
+          anchor.href = url;
+          anchor.download = "orbit-admin-export.json";
+          anchor.click();
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      if (resetButton) {
+        resetButton.addEventListener("click", function () {
+          App.clearAllData();
+          window.location.reload();
+        });
+      }
+    },
+
     route: function () {
       var pathname = window.location.pathname;
 
@@ -390,6 +487,10 @@
       }
       if (pathname.endsWith("report.html")) {
         this.initReport();
+        return;
+      }
+      if (pathname.endsWith("admin.html")) {
+        this.initAdmin();
       }
     },
   };

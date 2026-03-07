@@ -10,6 +10,7 @@ required_files=(
   "checkout.html"
   "report.html"
   "support.html"
+  "admin.html"
   "policies/terms.html"
   "policies/privacy.html"
   "policies/refund.html"
