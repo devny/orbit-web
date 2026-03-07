@@ -46,12 +46,12 @@
           <label><input id="simulateFail" type="checkbox" /> 결제 실패 시뮬레이션(테스트)</label>
           <div class="card" style="padding: 14px">
             <h3 style="margin:0 0 10px;font-size:16px">필수 동의</h3>
-            <label><input id="agreePurchase" type="checkbox" /> 구매조건 및 환불정책을 확인했습니다.</label>
-            <label><input id="agreePolicy" type="checkbox" /> 개인정보 수집 및 처리방침에 동의합니다.</label>
+            <label><input id="agreePurchase" type="checkbox" /> <span><a href="policies/terms.html">구매조건</a> 및 <a href="policies/refund.html">환불정책</a>을 확인했습니다.</span></label>
+            <label><input id="agreePolicy" type="checkbox" /> <span><a href="policies/privacy.html">개인정보 수집 및 처리방침</a>에 동의합니다.</span></label>
             <p class="hint">필수 동의 후 결제가 가능합니다.</p>
           </div>
-          <div id="consentError" class="error">필수 동의 항목을 체크해 주세요.</div>
-          <div id="failBox" class="error">결제가 실패했습니다. 결제 수단을 확인 후 다시 시도해 주세요.</div>
+          <div id="consentError" class="error" role="alert">필수 동의 항목을 체크해 주세요.</div>
+          <div id="failBox" class="error" role="alert">결제가 실패했습니다. 결제 수단을 확인 후 다시 시도해 주세요.</div>
           <button id="payButton" class="button" type="button">990원 결제하기</button>
         </section>
 

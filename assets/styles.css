@@ -346,6 +346,11 @@ label {
   gap: 8px;
 }
 
+label a {
+  color: #2459c5;
+  text-decoration: underline;
+}
+
 input[type="checkbox"],
 input[type="radio"] {
   width: 16px;
