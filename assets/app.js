@@ -513,6 +513,28 @@
             "작은 정리가 큰 효율을 만드는 흐름입니다.",
             "감정 반응보다 사실 확인이 좋은 결과를 만듭니다.",
           ],
+          energyKeywords: ["정리 우세", "사실 우세", "속도 조절"],
+          energyDescriptions: [
+            "오늘의 운은 감각보다 정리 능력에서 올라갑니다.",
+            "감정 해석보다 데이터와 맥락 확인이 더 잘 맞는 날입니다.",
+            "서두르기보다 호흡을 나누면 오히려 결과가 빨라집니다.",
+          ],
+          timingWindows: ["오전 9:00~11:00", "오후 1:00~3:00", "저녁 7:00 전"],
+          timingDescriptions: [
+            "중요한 결정은 오전 집중 시간대에 내리는 편이 유리합니다.",
+            "연락과 제안은 점심 이후가 반응이 부드럽습니다.",
+            "늦은 밤 결정보다는 오늘 안에 정리만 해두는 편이 낫습니다.",
+          ],
+          pushActions: [
+            "밀어도 되는 것: 미뤄둔 정리, 가격 비교, 확인 전화",
+            "밀어도 되는 것: 짧은 제안, 일정 확정, 할 일 구조화",
+            "밀어도 되는 것: 기준 정리, 문서화, 우선순위 재배치",
+          ],
+          holdActions: [
+            "미루는 게 나은 것: 감정적인 즉답, 충동 결제, 관계 단정",
+            "미루는 게 나은 것: 증거 없는 확신, 밤 시간대 큰 결정",
+            "미루는 게 나은 것: 한 번에 여러 약속 잡기, 무리한 낙관",
+          ],
           guides: [
             "오전에는 정리, 오후에는 실행 순서로 움직이면 좋습니다.",
             "메시지는 짧고 명확하게 전달하면 오해를 줄일 수 있습니다.",
@@ -532,6 +554,28 @@
             "말의 양보다 핵심의 명확성이 관계 안정에 유리합니다.",
             "상대의 관점을 먼저 확인하면 갈등을 줄일 수 있습니다.",
           ],
+          energyKeywords: ["대화 조율", "리듬 확인", "온도 조절"],
+          energyDescriptions: [
+            "궁합의 핵심은 감정의 크기보다 말의 순서를 맞추는 데 있습니다.",
+            "잘 맞는 관계도 오늘은 반응 속도보다 리듬이 중요합니다.",
+            "관계 운은 표현 강도보다 상대가 받아들이는 온도에서 갈립니다.",
+          ],
+          timingWindows: ["오후 12:00~2:00", "오후 6:00 전", "잠들기 전 대화는 보류"],
+          timingDescriptions: [
+            "먼저 가볍게 분위기를 풀고 본론으로 들어가면 흐름이 좋습니다.",
+            "관계 확인 대화는 피곤하기 전 타이밍이 안정적입니다.",
+            "늦은 밤의 대화는 감정 왜곡이 커질 수 있어 피하는 편이 좋습니다.",
+          ],
+          pushActions: [
+            "밀어도 되는 것: 안부 연락, 오해 정리, 짧은 약속 제안",
+            "밀어도 되는 것: 공감 표현, 관계의 기준 확인, 솔직한 요청",
+            "밀어도 되는 것: 먼저 듣기, 한 문장 요약, 다음 행동 제안",
+          ],
+          holdActions: [
+            "미루는 게 나은 것: 답을 재촉하는 말, 감정 검사, 단정적 표현",
+            "미루는 게 나은 것: 상대 의도를 추측해 결론내리는 행동",
+            "미루는 게 나은 것: 과거 이야기 재소환, 서운함 몰아붙이기",
+          ],
           guides: [
             "먼저 공감 한 문장, 다음에 제안 한 문장 순서로 대화해 보세요.",
             "문제를 바로 해결하려 하기보다 감정 상태를 먼저 확인하세요.",
@@ -550,6 +594,28 @@
             "이번 달은 초반 정리, 중반 실행, 후반 점검 흐름이 유리합니다.",
             "목표를 3개 이내로 압축하면 성과가 분산되지 않습니다.",
             "중요 과제는 일정 선점이 핵심인 한 달입니다.",
+          ],
+          energyKeywords: ["선점 운영", "분산 방지", "주간 리듬"],
+          energyDescriptions: [
+            "이번 달 운은 한 번에 많이 하기보다 먼저 잡아두는 힘에서 나옵니다.",
+            "월간 흐름은 선택이 많을수록 흐려지고, 기준이 적을수록 선명해집니다.",
+            "좋은 달도 관리 포인트를 놓치면 체감 효율이 떨어질 수 있습니다.",
+          ],
+          timingWindows: ["1주차 설계", "2~3주차 실행", "4주차 점검"],
+          timingDescriptions: [
+            "초반에 기준을 잡고 중반에 밀어붙일수록 성과가 납니다.",
+            "중요 관계와 일정을 월 중반 전에 배치하는 편이 유리합니다.",
+            "후반부는 확장보다 점검과 보완에 초점을 두는 게 맞습니다.",
+          ],
+          pushActions: [
+            "밀어도 되는 것: 선약 잡기, 목표 3개 선정, 고정비 점검",
+            "밀어도 되는 것: 주간 루틴 설정, 관계 조율, 일정 선점",
+            "밀어도 되는 것: 작은 실행 반복, 기록 습관, 우선순위 재배치",
+          ],
+          holdActions: [
+            "미루는 게 나은 것: 무리한 확장, 즉흥 소비, 목표 과다 설정",
+            "미루는 게 나은 것: 체계 없이 동시에 시작하는 새 계획",
+            "미루는 게 나은 것: 후반부의 큰 결단, 일정 과잉 수락",
           ],
           guides: [
             "주간 단위로 우선순위를 재정렬하면 체감 효율이 높아집니다.",
@@ -574,6 +640,12 @@
         summary: template.summaries[base % template.summaries.length],
         cycle: cycle,
         scores: scores,
+        energyKeyword: template.energyKeywords[base % template.energyKeywords.length],
+        energyDescription: template.energyDescriptions[base % template.energyDescriptions.length],
+        timingWindow: template.timingWindows[base % template.timingWindows.length],
+        timingDescription: template.timingDescriptions[base % template.timingDescriptions.length],
+        pushAction: template.pushActions[base % template.pushActions.length],
+        holdAction: template.holdActions[base % template.holdActions.length],
         guide: template.guides[base % template.guides.length],
         caution: template.cautions[base % template.cautions.length],
         details: template.details,
@@ -925,6 +997,12 @@
       var details = document.getElementById("detailText");
       var orderMeta = document.getElementById("orderMeta");
       var reportTitle = document.getElementById("reportTitle");
+      var energyKeyword = document.getElementById("energyKeyword");
+      var energyDescription = document.getElementById("energyDescription");
+      var timingWindow = document.getElementById("timingWindow");
+      var timingDescription = document.getElementById("timingDescription");
+      var pushAction = document.getElementById("pushAction");
+      var holdAction = document.getElementById("holdAction");
 
       if (sample) {
         this.track("view_report", { mode: "sample" });
@@ -939,12 +1017,24 @@
         var sampleReport = {
           summary: "오늘은 균형 잡힌 리듬이 중요한 날입니다.",
           scores: { "연애": 74, "금전": 67, "직장": 82, "관계": 71 },
+          energyKeyword: "판단 정리",
+          energyDescription: "좋고 나쁨보다 기준을 정리하는 데 운이 실리는 날입니다.",
+          timingWindow: "오전 10:00~12:00",
+          timingDescription: "중요한 선택은 오전 시간대가 가장 안정적입니다.",
+          pushAction: "밀어도 되는 것: 기준 정리, 핵심 연락, 짧은 제안",
+          holdAction: "미루는 게 나은 것: 늦은 밤의 즉흥 결정, 관계 단정",
           guide: "중요한 대화는 핵심부터 전달하면 효율이 좋습니다.",
           caution: "확정되지 않은 약속은 문서로 한번 더 확인하세요.",
           details: "샘플 리포트입니다. 실제 결제 후에는 입력 정보 기반 분석 리포트가 표시됩니다.",
         };
         summary.textContent = sampleReport.summary;
         this.renderScores(scoreContainer, sampleReport.scores);
+        if (energyKeyword) energyKeyword.textContent = sampleReport.energyKeyword;
+        if (energyDescription) energyDescription.textContent = sampleReport.energyDescription;
+        if (timingWindow) timingWindow.textContent = sampleReport.timingWindow;
+        if (timingDescription) timingDescription.textContent = sampleReport.timingDescription;
+        if (pushAction) pushAction.textContent = sampleReport.pushAction;
+        if (holdAction) holdAction.textContent = sampleReport.holdAction;
         guide.textContent = sampleReport.guide;
         caution.textContent = sampleReport.caution;
         details.textContent = sampleReport.details;
@@ -976,6 +1066,26 @@
 
         summary.textContent = resolvedReport.summary;
         App.renderScores(scoreContainer, resolvedReport.scores);
+        if (energyKeyword) {
+          energyKeyword.textContent = resolvedReport.energyKeyword || "해석 기준";
+        }
+        if (energyDescription) {
+          energyDescription.textContent =
+            resolvedReport.energyDescription || "오늘 흐름을 읽는 기준입니다.";
+        }
+        if (timingWindow) {
+          timingWindow.textContent = resolvedReport.timingWindow || "오늘 중";
+        }
+        if (timingDescription) {
+          timingDescription.textContent =
+            resolvedReport.timingDescription || "조금 더 안정적인 시간대를 참고하세요.";
+        }
+        if (pushAction) {
+          pushAction.textContent = resolvedReport.pushAction || "밀어도 되는 포인트를 정리합니다.";
+        }
+        if (holdAction) {
+          holdAction.textContent = resolvedReport.holdAction || "지금은 미루는 편이 나은 포인트를 정리합니다.";
+        }
         guide.textContent = resolvedReport.guide;
         caution.textContent = resolvedReport.caution;
         details.textContent = resolvedReport.details;

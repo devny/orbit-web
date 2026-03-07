@@ -450,6 +450,12 @@ button {
   gap: 14px;
 }
 
+.decision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
 .service-card,
 .metric-card,
 .info-card {
@@ -704,6 +710,37 @@ button {
 
 .selection-card-muted {
   background: var(--surface-soft);
+}
+
+.decision-card {
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+
+.decision-card span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.decision-card strong {
+  font-size: 17px;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+}
+
+.decision-card-go {
+  background: #eff8f3;
+  border-color: #cae8d4;
+}
+
+.decision-card-hold {
+  background: #fff5f5;
+  border-color: #ffd5d5;
 }
 
 .consent-row {
@@ -1044,6 +1081,7 @@ button {
 @media (max-width: 720px) {
   .service-grid,
   .metric-grid,
+  .decision-grid,
   .info-card-row,
   .split-fields,
   .order-summary-card {
