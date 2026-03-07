@@ -3,28 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>로그인 처리중 | 냥사주 990</title>
+    <title>로그인 처리중 | 사주 990</title>
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
   <body>
     <div class="app">
       <header class="topbar">
         <div class="topbar-inner">
-          <a href="index.html" class="brand">냥사주 990</a>
+          <a href="index.html" class="brand">사주 990</a>
           <div id="authActions" class="auth-actions"></div>
         </div>
       </header>
 
       <main class="container stack">
-        <section class="hero">
-          <div class="hero-header">
-            <div>
-              <div class="hero-code">OAUTH CALLBACK</div>
-              <h1 id="callbackStatus" class="h1" style="font-size:clamp(28px, 6vw, 40px)">로그인을 처리하는 중입니다.</h1>
-            </div>
-            <span class="badge">잠시만 기다려 주세요</span>
+        <section class="surface-panel loading-panel">
+          <div class="loading-orb">
+            <span class="material-symbols-outlined fill-icon">auto_awesome</span>
+            <div class="loading-check"><span class="material-symbols-outlined fill-icon">check_circle</span></div>
           </div>
-          <p id="callbackDetail" class="p">공급자 인증 응답을 확인한 뒤 세션을 생성합니다.</p>
+          <p class="eyebrow">OAuth Callback</p>
+          <h1 id="callbackStatus" class="section-title section-title-lg">로그인을 처리하는 중입니다</h1>
+          <p id="callbackDetail" class="section-copy">공급자 인증 응답을 확인한 뒤 세션을 생성합니다.</p>
         </section>
       </main>
     </div>

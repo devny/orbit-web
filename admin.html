@@ -3,85 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>운영자 콘솔 | 냥사주 990</title>
+    <title>운영자 콘솔 | 사주 990</title>
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
   <body>
     <div class="app">
       <header class="topbar">
         <div class="topbar-inner">
-          <a href="index.html" class="brand brand-mark" aria-label="냥사주 990 홈">
-            <img src="assets/illustrations/nyangsaju-wordmark.svg" alt="냥사주 990" />
-          </a>
+          <a href="index.html" class="brand" aria-label="사주 990 홈">사주 990</a>
           <div id="authActions" class="auth-actions"></div>
         </div>
       </header>
 
       <main class="container stack">
-        <section class="hero stack">
-          <div class="hero-header">
-            <div>
-              <div class="hero-code">ADMIN CONSOLE</div>
-              <span class="badge">로컬 MVP 운영</span>
-            </div>
-            <div class="hero-state">데이터 확인</div>
-          </div>
-          <img class="hero-mini-mark" src="assets/illustrations/nyangsaju-wordmark.svg" alt="냥사주 990" />
-          <div class="hero-doodle-row" aria-hidden="true">
-            <span class="mini-doodle">📊</span>
-            <span class="mini-doodle">🐾</span>
-            <span class="mini-doodle">✦</span>
-          </div>
-          <div class="hero-bubble">주문, 리포트, 이벤트 흐름을 한 번에 확인하는 내부 화면</div>
-          <h1 class="h1" style="font-size:clamp(28px, 6vw, 40px)">운영자 콘솔</h1>
-          <p class="p">브라우저 localStorage 기준 주문/리포트/이벤트 상태를 확인합니다.</p>
+        <section class="surface-panel stack">
+          <p class="eyebrow">Admin Console</p>
+          <h1 class="section-title section-title-lg">주문, 리포트, 이벤트 흐름을<br />한 번에 확인합니다</h1>
+          <p class="section-copy">브라우저 저장 데이터와 서버 API 응답을 기준으로 운영 현황을 점검하는 내부 화면입니다.</p>
         </section>
 
-        <section class="story-card story-card-intro">
-          <div class="story-doodle" aria-hidden="true">
-            <span class="doodle-cat">📦</span>
-            <span class="doodle-line doodle-line-pink"></span>
-          </div>
-          <span class="story-index">01</span>
-          <div class="stack">
-            <span class="badge dark">주문 상태</span>
-          <p class="p">총 주문 <strong id="adminOrderCount">0</strong>건 · 총 리포트 <strong id="adminReportCount">0</strong>건</p>
-          </div>
+        <section class="surface-panel stack">
+          <h2 class="section-title">주문 상태</h2>
+          <p class="section-copy">총 주문 <strong id="adminOrderCount">0</strong>건 · 총 리포트 <strong id="adminReportCount">0</strong>건</p>
           <div id="adminOrder" class="stack"></div>
           <p id="adminReportMeta" class="hint">리포트 상태 확인 중</p>
           <ul id="adminRecentOrders" class="list"></ul>
         </section>
 
-        <section class="story-card story-card-proof">
-          <div class="story-doodle" aria-hidden="true">
-            <span class="doodle-cat">📝</span>
-            <span class="doodle-line doodle-line-green"></span>
-          </div>
-          <span class="story-index">02</span>
-          <div class="stack">
-            <span class="badge dark">이벤트 로그</span>
-          <p class="p">총 이벤트: <strong id="adminEventCount">0</strong></p>
-          </div>
+        <section class="surface-panel stack">
+          <h2 class="section-title">이벤트 로그</h2>
+          <p class="section-copy">총 이벤트 <strong id="adminEventCount">0</strong>건</p>
           <ul id="adminEventList" class="list"></ul>
         </section>
 
-        <section class="story-card story-card-report">
-          <div class="story-doodle" aria-hidden="true">
-            <span class="doodle-cat">📈</span>
-            <span class="doodle-line doodle-line-lilac"></span>
-          </div>
-          <span class="story-index">03</span>
-          <div class="stack">
-            <span class="badge dark">퍼널 요약</span>
+        <section class="surface-panel stack">
+          <h2 class="section-title">퍼널 요약</h2>
           <ul id="adminFunnel" class="list"></ul>
-          </div>
         </section>
 
-        <section class="card stack report-card report-card-actions">
-          <div class="report-note-head">
-            <span class="report-mini-badge">⚙️</span>
-            <strong>운영 작업</strong>
-          </div>
+        <section class="surface-panel stack">
+          <h2 class="section-title">운영 작업</h2>
           <div class="button-row">
             <button id="adminExport" class="button-secondary" type="button">주문/로그 JSON 내보내기</button>
             <button id="adminReset" class="button" type="button">로컬 데이터 초기화</button>

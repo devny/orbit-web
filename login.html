@@ -3,82 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>로그인 | 냥사주 990</title>
+    <title>로그인 | 사주 990</title>
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
   <body>
     <div class="app">
       <header class="topbar">
         <div class="topbar-inner">
-          <a href="index.html" class="brand brand-mark" aria-label="냥사주 990 홈">
-            <img src="assets/illustrations/nyangsaju-wordmark.svg" alt="냥사주 990" />
-          </a>
+          <a href="index.html" class="brand" aria-label="사주 990 홈">사주 990</a>
           <div id="authActions" class="auth-actions"></div>
         </div>
       </header>
 
       <main class="container stack">
-        <section class="hero stack">
-          <div class="hero-header">
-            <div>
-              <div class="hero-code">SIGN IN</div>
-              <h1 class="h1" style="font-size:clamp(30px, 6vw, 44px)">냥사주 기록 이어서 보기</h1>
-            </div>
-            <span class="badge">간편 로그인</span>
-          </div>
-          <img class="hero-mini-mark" src="assets/illustrations/nyangsaju-wordmark.svg" alt="냥사주 990" />
-          <div class="hero-doodle-row" aria-hidden="true">
-            <span class="mini-doodle">🐾</span>
-            <span class="mini-doodle">✦</span>
-            <span class="mini-doodle">☾</span>
-          </div>
-          <div class="hero-bubble">최근 주문과 리포트를 고양이 점술 기록처럼 이어서 보는 계정 연결</div>
-          <p class="p">
-            복잡하게 느껴지지 않도록 간편 로그인부터 보여주는 화면입니다. 구성된 공급자는 실제 OAuth redirect를 사용하고,
-            미구성 공급자는 개발용 로그인으로 동작합니다.
-          </p>
-          <div class="hero-meta">
-            <div class="hero-meta-card">
-              <span>지원 제공자</span>
-              <strong>네이버 · 카카오 · 구글</strong>
-            </div>
-            <div class="hero-meta-card">
-              <span>세션 저장</span>
-              <strong>브라우저 세션 저장</strong>
-            </div>
-            <div class="hero-meta-card">
-              <span id="currentUserStatus">로그인 상태 확인 중</span>
+        <section class="surface-panel stack">
+          <p class="eyebrow">Sign In</p>
+          <h1 class="section-title section-title-lg">기록을 이어서 보려면<br />로그인이 필요합니다</h1>
+          <p class="section-copy">주문, 결제, 리포트 이력을 계정 기준으로 복구할 수 있게 연결합니다.</p>
+          <div class="info-card-row">
+            <article class="info-card">
+              <strong>지원 제공자</strong>
+              <span>네이버 · 카카오 · 구글</span>
+            </article>
+            <article class="info-card">
               <strong id="providerStatus">공급자 상태 확인 중</strong>
-            </div>
+              <span id="currentUserStatus">로그인 상태 확인 중</span>
+            </article>
           </div>
         </section>
 
-        <section class="card stack report-card report-card-actions">
-          <div class="section-head">
+        <section class="surface-panel stack">
+          <div class="section-head compact-head">
             <div>
-              <span class="badge dark">소셜 로그인</span>
-              <h2 class="h2">원하는 계정으로 계속</h2>
+              <p class="eyebrow">Social Login</p>
+              <h2 class="section-title">원하는 계정으로 계속</h2>
             </div>
           </div>
           <div class="button-row">
-            <button class="social-button social-naver" data-login-provider="naver" type="button">네이버로 계속</button>
-            <button class="social-button social-kakao" data-login-provider="kakao" type="button">카카오로 계속</button>
-            <button class="social-button social-google" data-login-provider="google" type="button">구글로 계속</button>
+            <button class="social-button" data-login-provider="naver" type="button">네이버로 계속</button>
+            <button class="social-button" data-login-provider="kakao" type="button">카카오로 계속</button>
+            <button class="social-button" data-login-provider="google" type="button">구글로 계속</button>
           </div>
           <p id="loginModeText" class="hint">로그인 모드를 확인하는 중입니다.</p>
-        </section>
-
-        <section class="story-card story-card-intro">
-          <div class="story-doodle" aria-hidden="true">
-            <span class="doodle-cat">🐱</span>
-            <span class="doodle-line doodle-line-pink"></span>
-          </div>
-          <span class="story-index">01</span>
-          <div class="stack">
-            <span class="badge dark">로그인 목적</span>
-            <h2 class="h2">주문과 리포트 이력을<br />계정 기준으로 저장합니다</h2>
-            <p class="p">재방문 시 최근 구매와 리포트 복구를 쉽게 만들고, 이후 주문 식별 기준으로도 연결할 수 있습니다.</p>
-          </div>
         </section>
 
         <footer class="footer-links">
