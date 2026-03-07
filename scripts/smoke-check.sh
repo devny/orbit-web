@@ -16,6 +16,7 @@ required_files=(
   "policy/refund.html"
   "assets/styles.css"
   "assets/app.js"
+  "server/mock-api.js"
 )
 
 for f in "${required_files[@]}"; do

@@ -22,6 +22,20 @@ python3 -m http.server 4173
 
 브라우저에서 `http://localhost:4173` 접속 후 퍼널을 테스트합니다.
 
+## Mock API 서버 (선택)
+
+결제/주문/리포트 흐름을 HTTP API로 테스트하려면 아래 서버를 실행합니다.
+
+```bash
+node server/mock-api.js
+```
+
+- 기본 주소: `http://localhost:8787`
+- 헬스체크: `GET /health`
+- 주문 생성: `POST /api/orders`
+- 결제 처리: `POST /api/orders/:orderId/pay`
+- 리포트 조회: `GET /api/reports/:orderId`
+
 ## 스모크 체크
 
 ```bash
