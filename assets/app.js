@@ -8,9 +8,9 @@
     eventKey: "orbit_events_v1",
 
     products: {
-      "today-990": { id: "today-990", name: "오늘의 사주 리포트", price: 990 },
-      "match-990": { id: "match-990", name: "궁합 리포트", price: 990 },
-      "month-1900": { id: "month-1900", name: "월간 리포트", price: 1900 },
+      "today-990": { id: "today-990", name: "오늘의 냥사주 리포트", price: 990 },
+      "match-990": { id: "match-990", name: "냥궁합 리포트", price: 990 },
+      "month-1900": { id: "month-1900", name: "월간 냥리포트", price: 1900 },
     },
 
     authProfiles: {
@@ -834,7 +834,7 @@
       var copySummary = document.getElementById("copySummary");
       var recentReports = document.getElementById("recentReports");
       var reportText = [
-        "리포트운세 990",
+        "냥사주 990",
         "",
         "총평",
         report.summary,
@@ -861,10 +861,10 @@
       if (shareReport) {
         shareReport.addEventListener("click", function () {
           App.track("click_share", { source: "report", orderId: order.id });
-          var text = "리포트운세 990에서 오늘의 운세 리포트를 확인했어요.";
+          var text = "냥사주 990에서 고양이가 봐주는 오늘의 운세 리포트를 확인했어요.";
           var url = window.location.origin + window.location.pathname + "?sample=1";
           if (navigator.share) {
-            navigator.share({ title: "리포트운세 990", text: text, url: url }).catch(function () {
+            navigator.share({ title: "냥사주 990", text: text, url: url }).catch(function () {
               // user canceled share
             });
             return;
