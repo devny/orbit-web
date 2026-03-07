@@ -492,6 +492,7 @@
       var orderBox = document.getElementById("adminOrder");
       var eventCount = document.getElementById("adminEventCount");
       var eventList = document.getElementById("adminEventList");
+      var funnelList = document.getElementById("adminFunnel");
       var reportMeta = document.getElementById("adminReportMeta");
       var exportButton = document.getElementById("adminExport");
       var resetButton = document.getElementById("adminReset");
@@ -537,6 +538,32 @@
             })
             .join("");
         }
+      }
+
+      if (funnelList) {
+        var counts = {};
+        events.forEach(function (event) {
+          counts[event.event] = (counts[event.event] || 0) + 1;
+        });
+
+        var viewLanding = counts.view_landing || 0;
+        var startInput = counts.start_input || 0;
+        var purchaseSuccess = counts.purchase_success || 0;
+        var viewReport = counts.view_report || 0;
+
+        var ratio = function (num, den) {
+          if (!den) {
+            return "0.0%";
+          }
+          return ((num / den) * 100).toFixed(1) + "%";
+        };
+
+        funnelList.innerHTML = [
+          "<li><span class=\"dot\"></span><span>랜딩 진입: <strong>" + viewLanding + "</strong></span></li>",
+          "<li><span class=\"dot\"></span><span>입력 시작: <strong>" + startInput + "</strong> (진입 대비 " + ratio(startInput, viewLanding) + ")</span></li>",
+          "<li><span class=\"dot\"></span><span>결제 성공: <strong>" + purchaseSuccess + "</strong> (입력 대비 " + ratio(purchaseSuccess, startInput) + ")</span></li>",
+          "<li><span class=\"dot\"></span><span>리포트 열람: <strong>" + viewReport + "</strong> (결제 대비 " + ratio(viewReport, purchaseSuccess) + ")</span></li>",
+        ].join("");
       }
 
       if (exportButton) {
