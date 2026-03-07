@@ -249,6 +249,10 @@
       var payButton = document.getElementById("payButton");
       var payFail = document.getElementById("simulateFail");
       var failBox = document.getElementById("failBox");
+      var consentError = document.getElementById("consentError");
+      var agreePurchase = document.getElementById("agreePurchase");
+      var agreePolicy = document.getElementById("agreePolicy");
+      var paying = false;
 
       if (orderIdEl) {
         orderIdEl.textContent = order.id;
@@ -268,6 +272,22 @@
       }
 
       payButton.addEventListener("click", function () {
+        if (paying) {
+          return;
+        }
+
+        var consentAccepted = agreePurchase && agreePurchase.checked && agreePolicy && agreePolicy.checked;
+        if (!consentAccepted) {
+          if (consentError) {
+            consentError.classList.add("visible");
+          }
+          App.track("purchase_blocked", { orderId: order.id, reason: "missing_consent" });
+          return;
+        }
+        if (consentError) {
+          consentError.classList.remove("visible");
+        }
+
         var method = document.querySelector('input[name="method"]:checked');
         var methodValue = method ? method.value : "card";
 
@@ -275,22 +295,32 @@
 
         if (payFail && payFail.checked) {
           if (failBox) {
-            failBox.style.display = "block";
+            failBox.classList.add("visible");
           }
           App.track("purchase_fail", { orderId: order.id, reason: "simulated" });
           return;
         }
 
-        order.paymentStatus = "paid";
-        order.paymentMethod = methodValue;
-        order.paidAt = new Date().toISOString();
-        App.saveOrder(order);
+        if (failBox) {
+          failBox.classList.remove("visible");
+        }
 
-        var report = App.generateReport(order);
-        App.saveReport(report);
+        paying = true;
+        payButton.disabled = true;
+        payButton.textContent = "결제 처리 중...";
 
-        App.track("purchase_success", { orderId: order.id, amount: order.amount });
-        window.location.href = "report.html?orderId=" + encodeURIComponent(order.id);
+        setTimeout(function () {
+          order.paymentStatus = "paid";
+          order.paymentMethod = methodValue;
+          order.paidAt = new Date().toISOString();
+          App.saveOrder(order);
+
+          var report = App.generateReport(order);
+          App.saveReport(report);
+
+          App.track("purchase_success", { orderId: order.id, amount: order.amount });
+          window.location.href = "report.html?orderId=" + encodeURIComponent(order.id);
+        }, 1000);
       });
     },
 

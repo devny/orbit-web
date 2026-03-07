@@ -213,6 +213,11 @@ a {
   background: var(--primary-strong);
 }
 
+.button:disabled {
+  background: #9bbcf1;
+  cursor: not-allowed;
+}
+
 .button-secondary {
   background: #eff3f8;
   color: #303b47;
@@ -326,6 +331,20 @@ summary {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+}
+
+label {
+  font-size: 15px;
+  color: #2d3642;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 16px;
+  height: 16px;
 }
 
 @media (max-width: 480px) {

@@ -39,6 +39,7 @@ python3 -m http.server 4173
 - `click_pay`
 - `purchase_success`
 - `purchase_fail`
+- `purchase_blocked`
 - `view_report`
 - `scroll_depth_report`
 - `click_upsell`
