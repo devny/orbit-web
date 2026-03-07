@@ -27,7 +27,7 @@
         <section class="hero surface-panel">
           <p class="eyebrow">Compatibility / Saju Input</p>
           <h1 class="section-title section-title-lg">누구의 흐름을 확인할까요?</h1>
-          <p class="section-copy">궁합 상품은 두 사람의 정보를 함께 받고, 일반 사주 상품은 본인 정보만으로 바로 결과를 만듭니다.</p>
+          <p class="section-copy">궁합 상품은 두 사람의 흐름 차이를 읽고, 일반 사주 상품은 지금 밀 것과 미룰 것을 바로 번역하는 방식으로 결과를 만듭니다.</p>
 
           <div class="chip-row" id="relationTypeGroup">
             <button class="chip-button active" data-relation-value="lover" type="button">연인</button>
@@ -36,6 +36,33 @@
             <button class="chip-button" data-relation-value="colleague" type="button">동료</button>
           </div>
           <input id="relationType" name="relationType" type="hidden" value="lover" />
+        </section>
+
+        <section class="surface-panel stack">
+          <div class="section-head compact-head">
+            <div>
+              <p class="eyebrow">Report Preview</p>
+              <h2 class="section-title">입력 후 바로 보게 될 내용</h2>
+            </div>
+          </div>
+          <div class="info-card-row">
+            <article class="info-card">
+              <strong>흐름 키워드</strong>
+              <span>오늘 운을 어떤 렌즈로 읽어야 하는지</span>
+            </article>
+            <article class="info-card">
+              <strong>유리한 시간대</strong>
+              <span>언제 움직일수록 반응이 좋은지</span>
+            </article>
+            <article class="info-card">
+              <strong>밀 것 / 미룰 것</strong>
+              <span>지금 바로 실행할 것과 보류할 것</span>
+            </article>
+            <article class="info-card">
+              <strong>판단 기준</strong>
+              <span>연애, 금전, 관계에서 해석할 기준</span>
+            </article>
+          </div>
         </section>
 
         <form id="orderForm" class="stack" novalidate>
@@ -107,21 +134,6 @@
             </article>
           </section>
         </form>
-
-        <nav class="sticky-product-tabs" aria-label="상품 빠른 선택">
-          <a class="product-tab" data-product-id="today-990" href="order.html?product=today-990">
-            <span>오늘의 사주</span>
-            <strong>990원</strong>
-          </a>
-          <a class="product-tab" data-product-id="match-990" href="order.html?product=match-990">
-            <span>궁합</span>
-            <strong>990원</strong>
-          </a>
-          <a class="product-tab" data-product-id="month-1900" href="order.html?product=month-1900">
-            <span>2026 신년운세</span>
-            <strong>1,900원</strong>
-          </a>
-        </nav>
 
         <footer class="footer-links footer-with-button">
           <a href="policy/terms.html">이용약관</a>

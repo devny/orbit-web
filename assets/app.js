@@ -668,6 +668,22 @@
       container.innerHTML = html;
     },
 
+    renderSummaryCards: function (container, scores) {
+      var labels = Object.keys(scores || {});
+      container.innerHTML = labels
+        .slice(0, 3)
+        .map(function (label) {
+          var value = scores[label];
+          return [
+            '<article class="metric-card metric-card-accent">',
+            "<span>" + label + "</span>",
+            "<strong>" + value + "%</strong>",
+            "</article>",
+          ].join("");
+        })
+        .join("");
+    },
+
     initLanding: function () {
       var params = this.getParams();
       if (params.get("reset") === "1") {
@@ -680,6 +696,37 @@
       var resumeCard = document.getElementById("resumeCard");
       var resumeText = document.getElementById("resumeText");
       var resumeAction = document.getElementById("resumeAction");
+      var landingHeadline = document.getElementById("landingHeadline");
+      var landingCopy = document.getElementById("landingCopy");
+      var landingScore = document.getElementById("landingScore");
+      var auth = this.loadAuth();
+      var latestPaidReport = this.loadReports().slice(-1)[0];
+      if (landingHeadline) {
+        landingHeadline.innerHTML = auth
+          ? auth.name + "님,<br />오늘은 침착함이 운을 만듭니다"
+          : "오늘은 침착함이<br />운을 만듭니다";
+      }
+      if (landingCopy && latestPaidReport) {
+        landingCopy.textContent =
+          "최근 리포트 기준 핵심 흐름은 '" +
+          (latestPaidReport.energyKeyword || "판단 정리") +
+          "' 입니다. 오늘 무엇을 밀고 무엇을 미룰지까지 번역해 줍니다.";
+      }
+      if (landingScore) {
+        if (latestPaidReport && latestPaidReport.scores) {
+          var scoreValues = Object.keys(latestPaidReport.scores).map(function (key) {
+            return latestPaidReport.scores[key];
+          });
+          var avg = Math.round(
+            scoreValues.reduce(function (sum, value) {
+              return sum + value;
+            }, 0) / scoreValues.length
+          );
+          landingScore.textContent = String(avg);
+        } else {
+          landingScore.textContent = "87";
+        }
+      }
       if (recentOrder && resumeCard && resumeText && resumeAction) {
         resumeCard.style.display = "grid";
         if (recentOrder.paymentStatus === "paid") {
@@ -827,7 +874,17 @@
           return;
         }
 
+        if (product.id === "match-990" && (!partnerName || !partnerBirthDate)) {
+          if (errorEl) {
+            errorEl.textContent = "궁합 리포트는 상대 이름과 생년월일이 필요합니다.";
+            errorEl.classList.add("visible");
+          }
+          App.track("input_validation_error", { field: "partner" });
+          return;
+        }
+
         if (errorEl) {
+          errorEl.textContent = "생년월일을 입력해 주세요.";
           errorEl.classList.remove("visible");
         }
 
@@ -991,12 +1048,15 @@
       }
 
       var summary = document.getElementById("summaryText");
+      var summaryCards = document.getElementById("reportSummaryCards");
       var scoreContainer = document.getElementById("scoreRows");
       var guide = document.getElementById("guideText");
       var caution = document.getElementById("cautionText");
       var details = document.getElementById("detailText");
       var orderMeta = document.getElementById("orderMeta");
       var reportTitle = document.getElementById("reportTitle");
+      var reportErrorState = document.getElementById("reportErrorState");
+      var reportErrorMessage = document.getElementById("reportErrorMessage");
       var energyKeyword = document.getElementById("energyKeyword");
       var energyDescription = document.getElementById("energyDescription");
       var timingWindow = document.getElementById("timingWindow");
@@ -1029,6 +1089,9 @@
         };
         summary.textContent = sampleReport.summary;
         this.renderScores(scoreContainer, sampleReport.scores);
+        if (summaryCards) {
+          this.renderSummaryCards(summaryCards, sampleReport.scores);
+        }
         if (energyKeyword) energyKeyword.textContent = sampleReport.energyKeyword;
         if (energyDescription) energyDescription.textContent = sampleReport.energyDescription;
         if (timingWindow) timingWindow.textContent = sampleReport.timingWindow;
@@ -1066,6 +1129,9 @@
 
         summary.textContent = resolvedReport.summary;
         App.renderScores(scoreContainer, resolvedReport.scores);
+        if (summaryCards) {
+          App.renderSummaryCards(summaryCards, resolvedReport.scores);
+        }
         if (energyKeyword) {
           energyKeyword.textContent = resolvedReport.energyKeyword || "해석 기준";
         }
@@ -1209,7 +1275,12 @@
       }
 
       if (!requestedOrderId) {
-        window.location.href = "index.html";
+        if (reportErrorState) {
+          reportErrorState.style.display = "grid";
+        }
+        if (reportErrorMessage) {
+          reportErrorMessage.textContent = "주문번호가 없어 결과를 불러올 수 없습니다.";
+        }
         return;
       }
 
@@ -1225,7 +1296,13 @@
           hydrateReport(remoteOrder, remoteReport);
         })
         .catch(function () {
-          window.location.href = "index.html";
+          if (reportErrorState) {
+            reportErrorState.style.display = "grid";
+          }
+          if (reportErrorMessage) {
+            reportErrorMessage.textContent =
+              "결과를 불러오지 못했습니다. 주문번호를 다시 확인하거나 고객문의로 연결해 주세요.";
+          }
         });
     },
 
