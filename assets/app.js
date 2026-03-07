@@ -2,6 +2,8 @@
   var App = {
     storageKey: "orbit_order_v1",
     reportKey: "orbit_report_v1",
+    ordersKey: "orbit_orders_v1",
+    reportsKey: "orbit_reports_v1",
     eventKey: "orbit_events_v1",
 
     products: {
@@ -42,16 +44,122 @@
       return "ORD-" + Date.now();
     },
 
-    loadOrder: function () {
+    loadOrders: function () {
       try {
-        return JSON.parse(localStorage.getItem(this.storageKey) || "null");
+        var orders = JSON.parse(localStorage.getItem(this.ordersKey) || "[]");
+        if (Array.isArray(orders) && orders.length) {
+          return orders;
+        }
       } catch (e) {
+        // fallback to legacy key
+      }
+      var legacy = localStorage.getItem(this.storageKey);
+      if (!legacy) {
+        return [];
+      }
+      try {
+        var order = JSON.parse(legacy);
+        return order ? [order] : [];
+      } catch (e) {
+        return [];
+      }
+    },
+
+    loadOrder: function (orderId) {
+      var orders = this.loadOrders();
+      if (!orders.length) {
         return null;
+      }
+      if (!orderId) {
+        return orders[orders.length - 1];
+      }
+      return (
+        orders.find(function (order) {
+          return order.id === orderId;
+        }) || null
+      );
+    },
+
+    saveOrders: function (orders) {
+      localStorage.setItem(this.ordersKey, JSON.stringify(orders));
+      if (orders.length) {
+        localStorage.setItem(this.storageKey, JSON.stringify(orders[orders.length - 1]));
       }
     },
 
     saveOrder: function (data) {
-      localStorage.setItem(this.storageKey, JSON.stringify(data));
+      var orders = this.loadOrders();
+      var found = false;
+      var next = orders.map(function (order) {
+        if (order.id === data.id) {
+          found = true;
+          return data;
+        }
+        return order;
+      });
+      if (!found) {
+        next.push(data);
+      }
+      this.saveOrders(next);
+    },
+
+    loadReports: function () {
+      try {
+        var reports = JSON.parse(localStorage.getItem(this.reportsKey) || "[]");
+        if (Array.isArray(reports) && reports.length) {
+          return reports;
+        }
+      } catch (e) {
+        // fallback to legacy key
+      }
+      var legacy = localStorage.getItem(this.reportKey);
+      if (!legacy) {
+        return [];
+      }
+      try {
+        var report = JSON.parse(legacy);
+        return report ? [report] : [];
+      } catch (e) {
+        return [];
+      }
+    },
+
+    loadReport: function (orderId) {
+      var reports = this.loadReports();
+      if (!reports.length) {
+        return null;
+      }
+      if (!orderId) {
+        return reports[reports.length - 1];
+      }
+      return (
+        reports.find(function (report) {
+          return report.orderId === orderId;
+        }) || null
+      );
+    },
+
+    saveReports: function (reports) {
+      localStorage.setItem(this.reportsKey, JSON.stringify(reports));
+      if (reports.length) {
+        localStorage.setItem(this.reportKey, JSON.stringify(reports[reports.length - 1]));
+      }
+    },
+
+    saveReport: function (report) {
+      var reports = this.loadReports();
+      var found = false;
+      var next = reports.map(function (item) {
+        if (item.orderId === report.orderId) {
+          found = true;
+          return report;
+        }
+        return item;
+      });
+      if (!found) {
+        next.push(report);
+      }
+      this.saveReports(next);
     },
 
     loadEvents: function () {
@@ -62,26 +170,18 @@
       }
     },
 
-    loadReport: function () {
-      try {
-        return JSON.parse(localStorage.getItem(this.reportKey) || "null");
-      } catch (e) {
-        return null;
-      }
-    },
-
-    saveReport: function (report) {
-      localStorage.setItem(this.reportKey, JSON.stringify(report));
-    },
-
     clearOrder: function () {
       localStorage.removeItem(this.storageKey);
       localStorage.removeItem(this.reportKey);
+      localStorage.removeItem(this.ordersKey);
+      localStorage.removeItem(this.reportsKey);
     },
 
     clearAllData: function () {
       localStorage.removeItem(this.storageKey);
       localStorage.removeItem(this.reportKey);
+      localStorage.removeItem(this.ordersKey);
+      localStorage.removeItem(this.reportsKey);
       localStorage.removeItem(this.eventKey);
     },
 
@@ -410,6 +510,7 @@
     initReport: function () {
       var params = this.getParams();
       var sample = params.get("sample") === "1";
+      var requestedOrderId = params.get("orderId");
 
       var summary = document.getElementById("summaryText");
       var scoreContainer = document.getElementById("scoreRows");
@@ -442,8 +543,8 @@
         return;
       }
 
-      var order = this.loadOrder();
-      var report = this.loadReport();
+      var order = this.loadOrder(requestedOrderId || undefined);
+      var report = this.loadReport((order && order.id) || requestedOrderId || undefined);
       if (!order || !report || order.paymentStatus !== "paid") {
         window.location.href = "index.html";
         return;
@@ -554,11 +655,16 @@
     initAdmin: function () {
       this.track("view_admin", {});
 
-      var order = this.loadOrder();
-      var report = this.loadReport();
+      var orders = this.loadOrders();
+      var reports = this.loadReports();
+      var order = orders.length ? orders[orders.length - 1] : null;
+      var report = reports.length ? reports[reports.length - 1] : null;
       var events = this.loadEvents();
 
       var orderBox = document.getElementById("adminOrder");
+      var orderCountEl = document.getElementById("adminOrderCount");
+      var reportCountEl = document.getElementById("adminReportCount");
+      var recentOrdersEl = document.getElementById("adminRecentOrders");
       var eventCount = document.getElementById("adminEventCount");
       var eventList = document.getElementById("adminEventList");
       var funnelList = document.getElementById("adminFunnel");
@@ -583,6 +689,34 @@
 
       if (reportMeta) {
         reportMeta.textContent = report ? report.createdAt + " 생성" : "리포트 없음";
+      }
+
+      if (orderCountEl) {
+        orderCountEl.textContent = String(orders.length);
+      }
+      if (reportCountEl) {
+        reportCountEl.textContent = String(reports.length);
+      }
+      if (recentOrdersEl) {
+        if (!orders.length) {
+          recentOrdersEl.innerHTML = "<li class=\"hint\">최근 주문이 없습니다.</li>";
+        } else {
+          recentOrdersEl.innerHTML = orders
+            .slice(-5)
+            .reverse()
+            .map(function (item) {
+              return (
+                "<li><span class=\"dot\"></span><span><strong>" +
+                item.id +
+                "</strong> · " +
+                item.productName +
+                " · " +
+                item.paymentStatus +
+                "</span></li>"
+              );
+            })
+            .join("");
+        }
       }
 
       if (eventCount) {
@@ -641,6 +775,8 @@
             exportedAt: new Date().toISOString(),
             order: order,
             report: report,
+            orders: orders,
+            reports: reports,
             events: events,
           };
           var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
