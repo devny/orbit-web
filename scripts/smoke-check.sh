@@ -6,6 +6,7 @@ cd "$ROOT_DIR"
 
 required_files=(
   "index.html"
+  "login.html"
   "order.html"
   "checkout.html"
   "report.html"

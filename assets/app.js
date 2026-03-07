@@ -4,12 +4,19 @@
     reportKey: "orbit_report_v1",
     ordersKey: "orbit_orders_v1",
     reportsKey: "orbit_reports_v1",
+    authKey: "orbit_auth_v1",
     eventKey: "orbit_events_v1",
 
     products: {
       "today-990": { id: "today-990", name: "오늘의 사주 리포트", price: 990 },
       "match-990": { id: "match-990", name: "궁합 리포트", price: 990 },
       "month-1900": { id: "month-1900", name: "월간 리포트", price: 1900 },
+    },
+
+    authProfiles: {
+      naver: { provider: "naver", name: "네이버 사용자", email: "naver.user@example.com" },
+      kakao: { provider: "kakao", name: "카카오 사용자", email: "kakao.user@example.com" },
+      google: { provider: "google", name: "구글 사용자", email: "google.user@example.com" },
     },
 
     track: function (event, payload) {
@@ -30,6 +37,95 @@
 
     getParams: function () {
       return new URLSearchParams(window.location.search);
+    },
+
+    loadAuth: function () {
+      try {
+        return JSON.parse(localStorage.getItem(this.authKey) || "null");
+      } catch (e) {
+        return null;
+      }
+    },
+
+    saveAuth: function (auth) {
+      localStorage.setItem(this.authKey, JSON.stringify(auth));
+    },
+
+    clearAuth: function () {
+      localStorage.removeItem(this.authKey);
+    },
+
+    loginWithProvider: function (provider) {
+      var profile = this.authProfiles[provider];
+      if (!profile) {
+        return null;
+      }
+      var auth = {
+        provider: profile.provider,
+        name: profile.name,
+        email: profile.email,
+        loggedInAt: new Date().toISOString(),
+      };
+      this.saveAuth(auth);
+      this.track("login_success", { provider: provider });
+      return auth;
+    },
+
+    logout: function () {
+      var auth = this.loadAuth();
+      this.clearAuth();
+      this.track("logout", { provider: auth ? auth.provider : "unknown" });
+    },
+
+    requireAuth: function () {
+      var auth = this.loadAuth();
+      if (auth) {
+        return auth;
+      }
+      var redirectTarget = window.location.pathname.split("/").pop() || "index.html";
+      var query = window.location.search || "";
+      window.location.href = "login.html?redirect=" + encodeURIComponent(redirectTarget + query);
+      return null;
+    },
+
+    renderAuthUI: function () {
+      var slot = document.getElementById("authActions");
+      if (!slot) {
+        return;
+      }
+
+      var auth = this.loadAuth();
+      if (!auth) {
+        slot.innerHTML =
+          '<a class="auth-link" href="login.html">로그인</a>' +
+          '<a class="auth-link auth-link-primary" href="login.html">회원가입</a>';
+        return;
+      }
+
+      slot.innerHTML =
+        '<div class="auth-user">' +
+        '<span class="auth-avatar">' +
+        auth.provider.charAt(0).toUpperCase() +
+        "</span>" +
+        '<div class="auth-meta">' +
+        "<strong>" +
+        auth.name +
+        "</strong>" +
+        "<span>" +
+        auth.provider.toUpperCase() +
+        "</span>" +
+        "</div>" +
+        '<button id="logoutButton" class="auth-link" type="button">로그아웃</button>' +
+        "</div>";
+
+      var logoutButton = document.getElementById("logoutButton");
+      if (logoutButton) {
+        logoutButton.addEventListener("click", function () {
+          App.logout();
+          App.showToast("로그아웃되었습니다.");
+          App.renderAuthUI();
+        });
+      }
     },
 
     productById: function (productId) {
@@ -182,6 +278,7 @@
       localStorage.removeItem(this.reportKey);
       localStorage.removeItem(this.ordersKey);
       localStorage.removeItem(this.reportsKey);
+      localStorage.removeItem(this.authKey);
       localStorage.removeItem(this.eventKey);
     },
 
@@ -357,6 +454,10 @@
     },
 
     initOrder: function () {
+      var auth = this.requireAuth();
+      if (!auth) {
+        return;
+      }
       var params = this.getParams();
       var product = this.productById(params.get("product") || "today-990");
       var productName = document.getElementById("productName");
@@ -422,6 +523,11 @@
           productId: product.id,
           productName: product.name,
           amount: product.price,
+          user: {
+            provider: auth.provider,
+            name: auth.name,
+            email: auth.email,
+          },
           paymentStatus: "pending",
           createdAt: new Date().toISOString(),
           input: {
@@ -439,6 +545,10 @@
     },
 
     initCheckout: function () {
+      var auth = this.requireAuth();
+      if (!auth) {
+        return;
+      }
       var order = this.loadOrder();
       if (!order) {
         window.location.href = "order.html";
@@ -532,6 +642,13 @@
       var params = this.getParams();
       var sample = params.get("sample") === "1";
       var requestedOrderId = params.get("orderId");
+
+      if (!sample) {
+        var auth = this.requireAuth();
+        if (!auth) {
+          return;
+        }
+      }
 
       var summary = document.getElementById("summaryText");
       var scoreContainer = document.getElementById("scoreRows");
@@ -702,6 +819,10 @@
     },
 
     initAdmin: function () {
+      var auth = this.requireAuth();
+      if (!auth) {
+        return;
+      }
       this.track("view_admin", {});
 
       var orders = this.loadOrders();
@@ -850,11 +971,49 @@
       }
     },
 
+    initLogin: function () {
+      var auth = this.loadAuth();
+      var params = this.getParams();
+      var redirect = params.get("redirect") || "index.html";
+      var providerButtons = document.querySelectorAll("[data-login-provider]");
+      var currentUser = document.getElementById("currentUserStatus");
+
+      this.track("view_login", { redirect: redirect });
+
+      if (currentUser) {
+        if (auth) {
+          currentUser.textContent = auth.name + " · " + auth.provider.toUpperCase() + " 로그인 상태";
+        } else {
+          currentUser.textContent = "로그인 후 주문과 리포트 저장이 가능합니다.";
+        }
+      }
+
+      providerButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var provider = button.dataset.loginProvider;
+          var nextAuth = App.loginWithProvider(provider);
+          if (!nextAuth) {
+            return;
+          }
+          App.showToast(nextAuth.provider.toUpperCase() + " 로그인 완료");
+          setTimeout(function () {
+            window.location.href = redirect;
+          }, 220);
+        });
+      });
+    },
+
     route: function () {
       var pathname = window.location.pathname;
 
+      this.renderAuthUI();
+
       if (pathname === "/" || pathname.endsWith("index.html")) {
         this.initLanding();
+        return;
+      }
+      if (pathname.endsWith("login.html")) {
+        this.initLogin();
         return;
       }
       if (pathname.endsWith("order.html")) {

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>로그인 | 리포트운세 990</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a href="index.html" class="brand">리포트운세 990</a>
+          <div id="authActions" class="auth-actions"></div>
+        </div>
+      </header>
+
+      <main class="container stack">
+        <section class="hero">
+          <div class="hero-header">
+            <div>
+              <div class="hero-code">LOGIN</div>
+              <h1 class="h1" style="font-size:clamp(30px, 6vw, 44px)">소셜 로그인</h1>
+            </div>
+            <span class="badge">로컬 테스트 가능</span>
+          </div>
+          <p class="p">
+            네이버, 카카오, 구글 로그인을 먼저 붙였습니다. 현재 로컬 개발 단계이므로 mock OAuth 방식으로 세션을 생성합니다.
+          </p>
+          <div class="hero-meta">
+            <div class="hero-meta-card">
+              <span>지원 제공자</span>
+              <strong>네이버 · 카카오 · 구글</strong>
+            </div>
+            <div class="hero-meta-card">
+              <span>세션 저장</span>
+              <strong>브라우저 localStorage</strong>
+            </div>
+            <div class="hero-meta-card">
+              <span id="currentUserStatus">로그인 상태 확인 중</span>
+              <strong>테스트 계정 자동 생성</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="card stack">
+          <div class="section-head">
+            <div>
+              <span class="badge dark">소셜 로그인</span>
+              <h2 class="h2">원하는 계정으로 계속</h2>
+            </div>
+          </div>
+          <div class="button-row">
+            <button class="social-button social-naver" data-login-provider="naver" type="button">네이버로 계속</button>
+            <button class="social-button social-kakao" data-login-provider="kakao" type="button">카카오로 계속</button>
+            <button class="social-button social-google" data-login-provider="google" type="button">구글로 계속</button>
+          </div>
+          <p class="hint">실서비스에서는 각 공급자 앱 등록, Redirect URI, 서버 검증이 추가로 필요합니다.</p>
+        </section>
+
+        <section class="card stack">
+          <div class="section-head">
+            <div>
+              <span class="badge dark">로그인 목적</span>
+              <h2 class="h2">왜 먼저 로그인하나요</h2>
+            </div>
+          </div>
+          <ul class="list">
+            <li><span class="dot"></span><span>주문/리포트 이력을 사용자 기준으로 저장하기 위해 필요합니다.</span></li>
+            <li><span class="dot"></span><span>재방문 시 최근 구매와 리포트 복구를 쉽게 만들 수 있습니다.</span></li>
+            <li><span class="dot"></span><span>향후 실제 PG/CS 연동 시 주문 식별 기준으로 사용할 수 있습니다.</span></li>
+          </ul>
+        </section>
+
+        <footer class="footer-links">
+          <a href="policy/terms.html">이용약관</a>
+          <a href="policy/privacy.html">개인정보처리방침</a>
+          <a href="policy/refund.html">환불정책</a>
+          <a href="support.html">문의/사업자정보</a>
+        </footer>
+      </main>
+    </div>
+    <div id="appToast" class="toast" aria-live="polite"></div>
+
+    <script src="assets/app.js" defer></script>
+  </body>
+</html>

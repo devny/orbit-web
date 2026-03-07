@@ -101,6 +101,10 @@ function nextOrderId() {
   return "ORD-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
 }
 
+function nextSessionId() {
+  return "SES-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     if (req.method === "OPTIONS") {
@@ -136,6 +140,31 @@ const server = http.createServer(async (req, res) => {
       db.orders.push(order);
       writeDb(db);
       json(res, 201, { order });
+      return;
+    }
+
+    if (req.method === "POST" && pathname === "/api/auth/social-login") {
+      const body = await parseBody(req);
+      const provider = body.provider;
+      const supported = {
+        naver: { name: "네이버 사용자", email: "naver.user@example.com" },
+        kakao: { name: "카카오 사용자", email: "kakao.user@example.com" },
+        google: { name: "구글 사용자", email: "google.user@example.com" },
+      };
+      if (!supported[provider]) {
+        json(res, 400, { error: "unsupported provider" });
+        return;
+      }
+
+      json(res, 200, {
+        sessionId: nextSessionId(),
+        user: {
+          provider,
+          name: supported[provider].name,
+          email: supported[provider].email,
+          loggedInAt: new Date().toISOString(),
+        },
+      });
       return;
     }
 

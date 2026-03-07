@@ -8,6 +8,7 @@
 - `order.html`: 사용자 정보 입력
 - `checkout.html`: 결제
 - `report.html`: 결과 리포트
+- `login.html`: 네이버/카카오/구글 로그인(mock OAuth)
 - `policy/*.html`: 약관/개인정보/환불
 - `support.html`: 문의/사업자정보
 - `admin.html`: 로컬 운영자 콘솔(주문/이벤트/퍼널 요약)
@@ -33,6 +34,7 @@ node server/mock-api.js
 - 기본 주소: `http://localhost:8787`
 - 헬스체크: `GET /health`
 - 주문 생성: `POST /api/orders`
+- 소셜 로그인: `POST /api/auth/social-login`
 - 결제 처리: `POST /api/orders/:orderId/pay`
 - 리포트 조회: `GET /api/reports/:orderId`
 
@@ -47,6 +49,7 @@ node server/mock-api.js
 기본 이벤트는 브라우저 `localStorage`의 `orbit_events_v1` 키에 저장됩니다.
 
 - `view_landing`
+- `view_login`
 - `view_admin`
 - `click_primary_cta`
 - `start_input`
@@ -64,3 +67,5 @@ node server/mock-api.js
 - `click_share`
 - `click_copy_report`
 - `click_download_report`
+- `login_success`
+- `logout`
