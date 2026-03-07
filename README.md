@@ -1,1 +1,39 @@
 # orbit-web
+
+저가 운세 리포트 웹 MVP 프로토타입입니다.
+
+## 페이지 구성
+
+- `index.html`: 랜딩
+- `order.html`: 사용자 정보 입력
+- `checkout.html`: 결제
+- `report.html`: 결과 리포트
+- `policies/*.html`: 약관/개인정보/환불
+- `support.html`: 문의/사업자정보
+
+## 실행 방법
+
+정적 파일 기반 프로젝트이므로 아무 정적 서버로 실행할 수 있습니다.
+
+```bash
+python3 -m http.server 4173
+```
+
+브라우저에서 `http://localhost:4173` 접속 후 퍼널을 테스트합니다.
+
+## 이벤트 로그
+
+기본 이벤트는 브라우저 `localStorage`의 `orbit_events_v1` 키에 저장됩니다.
+
+- `view_landing`
+- `click_primary_cta`
+- `start_input`
+- `submit_input`
+- `view_checkout`
+- `click_pay`
+- `purchase_success`
+- `purchase_fail`
+- `view_report`
+- `scroll_depth_report`
+- `click_upsell`
+- `click_share`

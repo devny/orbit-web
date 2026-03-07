@@ -330,6 +330,7 @@
 
       var upsellMatch = document.getElementById("upsellMatch");
       var upsellMonth = document.getElementById("upsellMonth");
+      var shareReport = document.getElementById("shareReport");
       if (upsellMatch) {
         upsellMatch.addEventListener("click", function () {
           App.track("click_upsell", { type: "match-990", source: "report" });
@@ -338,6 +339,20 @@
       if (upsellMonth) {
         upsellMonth.addEventListener("click", function () {
           App.track("click_upsell", { type: "month-1900", source: "report" });
+        });
+      }
+      if (shareReport) {
+        shareReport.addEventListener("click", function () {
+          App.track("click_share", { source: "report", orderId: order.id });
+          var text = "리포트운세 990에서 오늘의 운세 리포트를 확인했어요.";
+          var url = window.location.origin + window.location.pathname + "?sample=1";
+          if (navigator.share) {
+            navigator.share({ title: "리포트운세 990", text: text, url: url }).catch(function () {
+              // user canceled share
+            });
+            return;
+          }
+          window.prompt("아래 링크를 복사해 공유해 주세요.", url);
         });
       }
 
